@@ -175,3 +175,13 @@ details[open] summary::after{content:"−"}
 .tool-l{display:flex;flex-wrap:wrap;gap:8px;margin:0}
 .tool-l a{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;text-decoration:none;font-size:15px}
 .tool .empty{margin:0;color:var(--muted)}
+
+/* Nyt i byggeriet */
+.news{list-style:none;padding:0;margin:8px 0 24px;border-left:2px solid var(--line)}
+.news > li{position:relative;padding:0 0 28px 24px;margin:0;scroll-margin-top:80px}
+.news > li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px #fff}
+.news time{display:block;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-ink)}
+.news h3{margin:4px 0 8px;font-size:20px}
+.news p,.news ul{margin:0 0 10px}
+.news-links{font-size:15px}
+.news-src{font-size:14px;color:var(--muted)}

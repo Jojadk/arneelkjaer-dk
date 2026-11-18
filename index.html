@@ -156,6 +156,14 @@
   .hero-cta{margin:24px 0 0}
   .btn-cta{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;border-radius:12px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
   .btn-cta:hover{background:var(--accent-ink);color:#fff}
+  .latest{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+  .latest h2{margin-bottom:8px}
+  .latest ul{list-style:none;padding:0;margin:0}
+  .latest li{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
+  .latest time{font-size:13px;font-weight:600;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+  .latest a{font-weight:500}
+  .latest p{margin:12px 0 0}
+  @media (max-width:520px){.latest li{grid-template-columns:1fr}}
   footer{background:var(--tint);border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color:var(--muted)}
 </style>
 <link rel="stylesheet" href="/assets/ui.css">
@@ -204,6 +212,7 @@
             <div class="mn-col">
               <p class="mn-h">Regler og krav</p>
               <ul>
+              <li><a class="mn-item" href="/nyt-i-byggeriet.html"><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-calendar"/></svg></span><span><strong>Nyt i byggeriet</strong><small>Lovforslag og ændringer</small></span></a></li>
               <li><a class="mn-item" href="/bygningsreglementet.html"><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-paragraph"/></svg></span><span><strong>Bygningsreglementet</strong><small>Overblik over BR18</small></span></a></li>
               <li><a class="mn-item" href="/ibrugtagning.html"><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-door"/></svg></span><span><strong>Færdigmelding og ibrugtagning</strong><small>BR18 § 40, § 43 og BBR</small></span></a></li>
               <li><a class="mn-item" href="/energimaerke.html"><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-energy-label"/></svg></span><span><strong>Energimærke</strong><small>Skalaen fra A til G</small></span></a></li>
@@ -285,6 +294,16 @@
       <a class="node" href="/karriere.html"><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-users"/></svg></span><span class="tagline">Guide · Karriere</span><strong>Karriere i byggerådgivning</strong><span class="d">Uddannelser, specialer, løn og arbejdspladser.</span><span class="go">Læs guiden</span></a>
       <a class="node" href="/ordbog.html"><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-book"/></svg></span><span class="tagline">Opslag</span><strong>Ordbog over byggeord</strong><span class="d">Over 145 fagudtryk fra A til Å.</span><span class="go">Åbn ordbogen</span></a>
     </div>
+  </section>
+
+  <section id="nyt" class="latest">
+    <h2 class="h-ico"><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-calendar"/></svg></span>Nyt i byggeriet</h2>
+    <ul>
+      <li><time datetime="2026-10">Okt. 2026</time><a href="/nyt-i-byggeriet.html#2026-10-lovprogram">Tre lovforslag rammer byggeriet: bygningsdirektivet, energimærkning og udfasning af byggeskadeforsikring</a></li>
+      <li><time datetime="2026-05-27">27. maj 2026</time><a href="/nyt-i-byggeriet.html#2026-05-udskudt">Bygningsdirektivet bliver forsinket i Danmark, nye krav indfases fra 2027</a></li>
+      <li><time datetime="2026-02">Feb. 2026</time><a href="/nyt-i-byggeriet.html#2026-02-omnibus">EU's forenkling af bæredygtighedsrapportering endeligt godkendt</a></li>
+    </ul>
+    <p><a href="/nyt-i-byggeriet.html">Se alle nyheder</a></p>
   </section>
 
   <section id="hvad">
@@ -414,6 +433,7 @@
       <h3 style="font-size:15px;margin:0 0 4px">På denne side</h3>
       <ul class="toc">
         <li><a href="#emner">Artikler</a></li>
+        <li><a href="#nyt">Nyt i byggeriet</a></li>
         <li><a href="#hvad">Hvad er byggerådgivning?</a></li>
         <li><a href="/ordbog.html">Ordbog ↗</a></li>
         <li><a href="#raadgivere">Rådgiverne</a></li>
@@ -440,7 +460,7 @@
     <p><strong>Om siden:</strong> arneelkjaer.dk er en uafhængig informationsside om byggerådgivning. Siden har ingen tilknytning til Arne Elkjær A/S og udfører, sælger eller formidler ikke rådgivningsydelser. Indholdet er generel vejledning og ikke professionel rådgivning.</p>
     <p><strong>Annoncer og cookies:</strong> Siden finansieres af annoncer, bl.a. fra Google AdSense, som kan bruge cookies. Læs mere i vores <a href="/privatlivspolitik.html">privatlivspolitik</a> og om <a href="https://policies.google.com/technologies/ads?hl=da" rel="noopener">Googles brug af annoncecookies</a>.</p>
     <p><strong>Om indholdet:</strong> Teksterne er skrevet med hjælp fra kunstig intelligens (AI) ud fra prompts, og siden hostes via GitHub Pages. Fejl kan forekomme, så tjek altid gældende regler hos myndighederne eller en rådgiver.</p>
-    <p>Kontakt: <a class="js-mail" data-show href="#">[aktivér JavaScript for at se e-mail]</a> · <a href="/sitemap.html">Sitemap</a> · <a href="/hurtige-svar.html">Hurtige svar</a> · <a href="/om-os/">Om siden</a> · <a href="/privatlivspolitik.html">Privatlivspolitik</a></p>
+    <p>Kontakt: <a class="js-mail" data-show href="#">[aktivér JavaScript for at se e-mail]</a> · <a href="/sitemap.html">Sitemap</a> · <a href="/hurtige-svar.html">Hurtige svar</a> · <a href="/nyt-i-byggeriet.html">Nyt i byggeriet</a> · <a href="/om-os/">Om siden</a> · <a href="/privatlivspolitik.html">Privatlivspolitik</a></p>
   </div>
 </footer>
 
