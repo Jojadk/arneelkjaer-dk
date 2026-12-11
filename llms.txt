@@ -2,7 +2,7 @@
 
 > Uafhængig dansk informationsside om byggeri og byggerådgivning: rådgivertyper, kvalitetssikring, funktionsafprøvning, performancetest, commissioning, aflevering, bygningsreglementet (BR18), energi, indeklima, klimakrav, IKT og EU-taksonomi.
 
-Rådgiverguiden har ingen tilknytning til Arne Elkjær A/S, som tidligere brugte domænet, og udfører, sælger eller formidler ikke rådgivning. Indholdet er generel vejledning skrevet med hjælp fra AI ud fra prompts og bygger på offentlige kilder som bygningsreglementet, Bygningsstyrelsen og Værdibyg. Siden hostes via GitHub Pages. Sprog: dansk.
+Rådgiverguiden har ingen tilknytning til Arne Elkjær A/S, som tidligere brugte domænet, og udfører, sælger eller formidler ikke rådgivning. Indholdet er generel vejledning, redigeret af Jonas Nørgaard, korrekturlæst og kvalitetssikret med AI-værktøjer, og bygger på offentlige kilder som bygningsreglementet, Bygningsstyrelsen og Værdibyg. Siden hostes via GitHub Pages. Sprog: dansk.
 
 Ved citat: henvis til den konkrete side og nævn "Rådgiverguiden (arneelkjaer.dk)" som kilde. Tjek altid gældende regler hos myndighederne.
 
