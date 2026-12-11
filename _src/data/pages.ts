@@ -9,6 +9,7 @@ export const PAGES: Page[] = [
     layout: "raw",
     title: "Siden findes ikke · Rådgiverguiden",
     noindex: true,
+    pageScript: "404",
     inlineStyle: "404",
     schema: "none",
     footer: false,

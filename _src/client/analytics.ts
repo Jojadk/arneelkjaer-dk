@@ -1,3 +1,4 @@
+import { isProbe } from './probe';
 /*
   Trafikmåling med Google Analytics 4
   -----------------------------------
@@ -26,7 +27,8 @@ gtag('consent', 'default', {
   wait_for_update: 500,
 });
 
-if (/^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID)) {
+// Scannere, der leder efter sårbare filer, måles ikke (holder statistikken ren).
+if (!isProbe() && /^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID)) {
   const s = document.createElement('script');
   s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID;
