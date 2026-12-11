@@ -1,0 +1,12 @@
+  .nf{max-width:760px;margin:0 auto;padding:48px 16px 72px}
+  .nf .code{font:600 13px "IBM Plex Sans";letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
+  .nf h1{max-width:none}
+  .nf .box{display:flex;gap:14px;align-items:flex-start;background:var(--accent-soft);border-radius:14px;padding:18px 20px;margin:24px 0 32px}
+  .nf .box .ico{color:var(--accent-ink);margin-top:3px}
+  .nf .box p{margin:0}
+  .lks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+  .lk{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:#fff}
+  .lk:hover{border-color:var(--accent);color:var(--ink)}
+  .lk strong{display:block} .lk small{display:block;color:var(--muted);font-size:14px}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;margin-top:28px}
+  .btn:hover{background:var(--accent-ink);color:#fff}

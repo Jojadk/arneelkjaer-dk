@@ -168,3 +168,7 @@ article, main, .nf{overflow-wrap:anywhere}
   body.bt-printing .bt-out{position:absolute;left:0;top:0;width:100%;background:#fff;border:0}
   body.bt-printing .bt-act{display:none}
 }
+
+/* Logo: fælles for alle sider (også sider uden article.css) */
+.brand{font:600 18px/1 "IBM Plex Serif",Georgia,serif;color:var(--ink);text-decoration:none}
+.brand span{color:var(--accent)}

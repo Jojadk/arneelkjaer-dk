@@ -178,9 +178,7 @@
     <div class="kicker">Værktøj</div>
     <h1>Hvilken rådgiver skal jeg bruge?</h1>
     <p class="lead">Vælg dit projekt og hvem du er, og se med det samme, hvilke rådgivere og krav der typisk er relevante, og hvad dine næste skridt er.</p>
-    <p class="meta" style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:14px;font-size:14px;color:var(--muted)"><span style="display:inline-flex;gap:6px;align-items:center"><svg class="ico ico-sm" aria-hidden="true"><use href="/assets/icons.svg#i-calendar"/></svg>Opdateret 4. november 2026</span><span style="display:inline-flex;gap:6px;align-items:center"><svg class="ico ico-sm" aria-hidden="true"><use href="/assets/icons.svg#i-users"/></svg>Redaktør: <a href="/om-os/#redaktion">Jonas Nørgaard</a></span></p>
-    
-    
+    <p class="meta" style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center"><span style="display:inline-flex;gap:6px;align-items:center"><svg class="ico ico-sm" aria-hidden="true"><use href="/assets/icons.svg#i-calendar"/></svg>Opdateret 4. november 2026</span><span style="display:inline-flex;gap:6px;align-items:center"><svg class="ico ico-sm" aria-hidden="true"><use href="/assets/icons.svg#i-users"/></svg>Redaktør: <a href="/om-os/#redaktion">Jonas Nørgaard</a></span></p>
   </div>
 </header>
 
@@ -194,7 +192,6 @@
 
 <div class="wrap layout">
 <article id="indhold" tabindex="-1">
-
   <div class="tool" id="tool">
     <section class="tool-step" aria-labelledby="t1">
       <h2 id="t1" class="th"><span class="tool-n">1</span>Hvad skal du i gang med?</h2>
@@ -227,85 +224,12 @@
   <details><summary>Hvornår har jeg brug for en bygherrerådgiver?</summary><p>Især ved større projekter, ved totalentreprise og når du ikke selv har byggefaglig erfaring. Bygherrerådgiveren varetager dine interesser uden selv at projektere.</p></details>
   <details><summary>Er værktøjets resultat bindende?</summary><p>Nej. Det er en vejledende tommelfingerregel. Kommunen afgør, hvad der kræver byggetilladelse, og en rådgiver skal vurdere de konkrete tekniske forhold.</p></details>
 
-<script>
-(function(){
-  var ICON=function(i){return '<span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#'+i+'"/></svg></span>';};
-  var R={
-    ing:{t:'Rådgivende ingeniør (konstruktioner)',i:'i-beam',h:'/raadgivning/konstruktioner/',d:'Beregner bærende konstruktioner og laver statisk dokumentation.'},
-    ark:{t:'Arkitekt',i:'i-compass',h:'/#raadgivere',d:'Former byggeriet, planløsningen og myndighedsprojektet.'},
-    inst:{t:'Installationsingeniør',i:'i-pipe',h:'/raadgivning/installationsteknik/',d:'Projekterer varme, ventilation, vand, afløb og el.'},
-    energi:{t:'Energirådgiver eller energikonsulent',i:'i-energy-label',h:'/raadgivning/energi-og-indeklima/',d:'Energiberegninger, energimærke og forslag til forbedringer.'},
-    lca:{t:'LCA- og bæredygtighedsrådgiver',i:'i-cycle',h:'/klimakrav-lca.html',d:'Beregner klimaaftrykket og hjælper med at nå grænseværdien.'},
-    land:{t:'Landinspektør',i:'i-pin',h:'/#raadgivere',d:'Skel, opmåling, udstykning og afsætning af byggeriet.'},
-    geo:{t:'Geoteknisk rådgiver',i:'i-drill',h:'/raadgivning/byggemodning/#faser',d:'Undersøger jorden, så fundamenterne kan dimensioneres.'},
-    fysik:{t:'Ingeniør eller bygningskonstruktør med bygningsfysik',i:'i-house-search',h:'/indeklima.html',d:'Finder årsagen til fugt, skimmel og revner og foreslår udbedring.'},
-    tdd:{t:'Rådgiver til teknisk due diligence',i:'i-house-search',h:'/teknisk-due-diligence.html',d:'Gennemgår ejendommens stand, risici og fremtidige udgifter før køb.'},
-    syn:{t:'Byggesagkyndig til bygningssyn',i:'i-clip-check',h:'/bygningssyn-vedligeholdelsesplan.html',d:'Registrerer bygningens tilstand og laver vedligeholdelsesplan.'},
-    bhr:{t:'Bygherrerådgiver',i:'i-briefcase',h:'/raadgivning/bygherreraadgivning/',d:'Varetager dine interesser med byggeprogram, udbud og kontrol.'},
-    brand:{t:'Certificeret brandrådgiver',i:'i-flame',h:'/brandraadgivning.html',d:'Krævet i brandklasse 2–4.'},
-    cx:{t:'Commissioning-leder',i:'i-gauge',h:'/commissioning.html',d:'Sikrer, at de tekniske anlæg testes og virker sammen.'},
-    anlaeg:{t:'Anlægsingeniør',i:'i-map',h:'/raadgivning/byggemodning/',d:'Projekterer veje, kloak og regnvandshåndtering.'},
-    konstruktoer:{t:'Bygningskonstruktør',i:'i-helmet',h:'/karriere.html#uddannelser',d:'Detailprojektering, udbud og byggeledelse ved mindre projekter.'}
-  };
-  var P=[
-    {id:'vaeg',t:'Fjerne eller ændre bærende væg',i:'i-beam',r:['ing'],req:['Ofte krav om byggetilladelse eller anmeldelse og statisk dokumentation.'],links:[['/raadgivning/konstruktioner/#vaeg','Når du vil fjerne en bærende væg']]},
-    {id:'tilbyg',t:'Tilbygning eller ny etage',i:'i-roof',r:['ark','ing','energi'],req:['Kræver normalt byggetilladelse.','Tjek lokalplan, bebyggelsesprocent og afstand til skel.','Konstruktionsklasse og evt. statiker afgøres af ingeniøren.'],links:[['/bygningsreglementet.html#bebyggelse','Bebyggelsesregler']]},
-    {id:'nyt',t:'Bygge nyt hus eller ny bygning',i:'i-house-bolt',r:['ark','ing','inst','lca','geo','land'],req:['Byggetilladelse er nødvendig.','Livscyklusvurdering (LCA) og grænseværdi for klimaaftryk.','Energiramme og energimærke ved ibrugtagning.','Færdigmelding og ibrugtagningstilladelse.'],links:[['/klimakrav-lca.html','Klimakrav og LCA'],['/ibrugtagning.html','Færdigmelding og ibrugtagning']]},
-    {id:'energi',t:'Energirenovering',i:'i-energy-label',r:['energi','inst'],req:['Sjældent krav om byggetilladelse, men tjek ved ændring af facader eller tag.','Ved udskiftning af bygningsdele gælder bygningsreglementets energikrav.','Tænk ventilation med, så indeklimaet ikke forringes.'],links:[['/energimaerke.html','Energimærke'],['/raadgivning/energi-og-indeklima/#renovering','Energirenovering']]},
-    {id:'fugt',t:'Fugt, skimmel eller revner',i:'i-crack',r:['fysik'],req:['Find årsagen før udbedring, ellers kommer skaden ofte igen.','Ved revner i bærende dele bør en konstruktionsingeniør se på det.'],links:[['/indeklima.html#forbedr','Godt indeklima']]},
-    {id:'inst',t:'Nyt varme- eller ventilationsanlæg',i:'i-pipe',r:['inst'],req:['Nye anlæg skal funktionsafprøves før ibrugtagning.','Indregulering er afgørende for komfort og energiforbrug.'],links:[['/funktionsafproevning.html','Funktionsafprøvning']]},
-    {id:'koeb',t:'Køb af ejendom',i:'i-key',r:['tdd'],req:['Tjek BBR, byggesager og eventuelle uafsluttede tilladelser.','Ved private boliger: læs tilstandsrapporten og overvej en købergennemgang.'],links:[['/teknisk-due-diligence.html','Teknisk due diligence'],['/ibrugtagning.html#bbr','BBR']]},
-    {id:'drift',t:'Vedligeholdelse af ejendom eller forening',i:'i-clip-check',r:['syn'],req:['Lav en vedligeholdelsesplan, så de store udgifter kan forudses.'],links:[['/bygningssyn-vedligeholdelsesplan.html','Bygningssyn og vedligeholdelsesplan']]},
-    {id:'byggemodning',t:'Udstykning eller byggemodning',i:'i-map',r:['land','anlaeg','geo'],req:['Afklar lokalplan og zonestatus.','Planlæg regnvand og kloak tidligt, fx med LAR.'],links:[['/raadgivning/byggemodning/','Byggemodning']]},
-    {id:'stort',t:'Større byggeri eller ombygning',i:'i-building',r:['bhr','ark','ing','inst','brand','cx'],req:['Valg af entrepriseform og udbud.','Kvalitetssikring med udbudskontrolplan og fagtilsyn.','Brandklasse og konstruktionsklasse afgør krav til certificerede rådgivere.','Funktionsafprøvning, aflevering og færdigmelding skal planlægges.'],links:[['/entrepriseformer.html','Entrepriseformer'],['/kvalitetssikring.html','Kvalitetssikring']]}
-  ];
-  var O=[
-    {id:'privat',t:'Privat boligejer',i:'i-owner'},
-    {id:'forening',t:'Ejer-, andels- eller boligforening',i:'i-users'},
-    {id:'prof',t:'Virksomhed eller professionel bygherre',i:'i-briefcase'},
-    {id:'off',t:'Offentlig bygherre',i:'i-stamp'}
-  ];
-  var sel={}, owner='privat';
-  var pEl=document.getElementById('projects'), oEl=document.getElementById('owners'), out=document.getElementById('result');
-  P.forEach(function(p){
-    var b=document.createElement('button'); b.type='button'; b.className='topt'; b.setAttribute('aria-pressed','false');
-    b.innerHTML=ICON(p.i)+'<span>'+p.t+'</span>';
-    b.addEventListener('click',function(){ sel[p.id]=!sel[p.id]; b.setAttribute('aria-pressed',sel[p.id]?'true':'false'); render(); });
-    pEl.appendChild(b);
-  });
-  O.forEach(function(o){
-    var b=document.createElement('button'); b.type='button'; b.className='topt'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',o.id===owner?'true':'false');
-    b.innerHTML=ICON(o.i)+'<span>'+o.t+'</span>';
-    b.addEventListener('click',function(){ owner=o.id; [].forEach.call(oEl.children,function(c){c.setAttribute('aria-checked','false');}); b.setAttribute('aria-checked','true'); render(); });
-    oEl.appendChild(b);
-  });
-  function render(){
-    var ch=P.filter(function(p){return sel[p.id];});
-    if(!ch.length){ out.innerHTML='<p class="empty">Vælg mindst ét projekt for at se, hvilke rådgivere og krav der typisk er relevante.</p>'; return; }
-    var rs=[], req=[], links=[];
-    ch.forEach(function(p){ p.r.forEach(function(k){ if(rs.indexOf(k)<0) rs.push(k); }); p.req.forEach(function(x){ if(req.indexOf(x)<0) req.push(x); }); p.links.forEach(function(l){ links.push(l); }); });
-    if(owner==='privat' && rs.indexOf('bhr')<0 && ch.length>1) req.push('Har du flere projekter på én gang, kan det betale sig at samle rådgivningen hos én rådgiver.');
-    if(owner==='forening'){ if(rs.indexOf('syn')<0) rs.push('syn'); req.push('Almene boligafdelinger har faste krav om bygningssyn og en vedligeholdelsesplan over mindst 30 år.'); }
-    if(owner==='prof'||owner==='off'){ if(rs.indexOf('bhr')<0) rs.unshift('bhr'); if(rs.indexOf('cx')<0 && ch.some(function(p){return ['nyt','stort','inst'].indexOf(p.id)>-1;})) rs.push('cx'); req.push('Stil krav til kvalitetssikring, funktionsafprøvning og dokumentation allerede i udbuddet.'); links.push(['/kvalitetssikring.html#udbudskontrolplan','Udbudskontrolplan']); }
-    if(owner==='off'){ req.push('IKT-bekendtgørelsen gælder ved entreprisesummer over 5 mio. kr. (statsligt) eller 20 mio. kr. (kommunalt og regionalt).'); req.push('I statens byggeri bruges ofte Bygningsstyrelsens performancetest.'); links.push(['/ikt.html#projekt','IKT i offentligt byggeri']); links.push(['/performancetest.html','Performancetest']); }
-    var seen={}; links=links.filter(function(l){ if(seen[l[0]]) return false; seen[l[0]]=1; return true; });
-    var h='<h3 class="tool-h">Rådgivere, du sandsynligvis får brug for</h3><ul class="tool-r">';
-    rs.forEach(function(k){ var r=R[k]; h+='<li><a href="'+r.h+'">'+ICON(r.i)+'<span><strong>'+r.t+'</strong><small>'+r.d+'</small></span></a></li>'; });
-    h+='</ul><h3 class="tool-h">Det skal du være opmærksom på</h3><ul class="tool-q">';
-    req.forEach(function(x){ h+='<li>'+x+'</li>'; });
-    h+='</ul><h3 class="tool-h">Næste skridt</h3><ol class="tool-s"><li>Beskriv projektet kort: hvad, hvor, hvornår og dit budget.</li><li>Find tegninger, BBR-oplysninger og fotos frem.</li><li>Spørg kommunen, om projektet kræver byggetilladelse eller anmeldelse.</li><li>Indhent 2–3 tilbud på samme grundlag. Se <a href="/hvad-koster-raadgivning.html">hvad rådgivning koster</a>.</li></ol>';
-    h+='<h3 class="tool-h">Læs videre</h3><p class="tool-l">'+links.map(function(l){return '<a href="'+l[0]+'">'+l[1]+'</a>';}).join('')+'</p>';
-    out.innerHTML=h;
-  }
-})();
-</script>
 
   <h2 id="laes-ogsaa">Læs også</h2>
   <div class="related">
     <a href="/hvad-koster-raadgivning.html"><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-coins"/></svg></span><strong>Hvad koster rådgivning?</strong><span>Priser og honorarformer</span></a>
     <a href="/raadgivning/"><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-users"/></svg></span><strong>Rådgivning</strong><span>Alle fagområder</span></a>
   </div>
-
 </article>
 
 <aside>
@@ -329,12 +253,13 @@
 <footer>
   <div class="wrap">
     <p><strong>Om siden:</strong> arneelkjaer.dk er en uafhængig informationsside om byggerådgivning. Siden har ingen tilknytning til Arne Elkjær A/S og udfører, sælger eller formidler ikke rådgivningsydelser. Indholdet er generel vejledning og ikke professionel rådgivning.</p>
-    <p><strong>Annoncer og cookies:</strong> Siden finansieres af annoncer, bl.a. fra Google AdSense, som kan bruge cookies. Læs mere i vores <a href="/privatlivspolitik.html">privatlivspolitik</a>.</p>
+    <p><strong>Annoncer og cookies:</strong> Siden finansieres af annoncer, bl.a. fra Google AdSense, som kan bruge cookies. Læs mere i vores <a href="/privatlivspolitik.html">privatlivspolitik</a> og om <a href="https://policies.google.com/technologies/ads?hl=da" rel="noopener">Googles brug af annoncecookies</a>.</p>
     <p><strong>Om indholdet:</strong> Indholdet er generel vejledning, redigeret af <a href="/om-os/#redaktion">Jonas Nørgaard</a>, og er korrekturlæst og kvalitetssikret mod kilderne med hjælp fra AI-værktøjer. Tjek altid gældende regler hos myndighederne eller en rådgiver.</p>
     <p>Kontakt: <a class="js-mail" data-show href="#">[aktivér JavaScript for at se e-mail]</a> · <a href="/sitemap.html">Sitemap</a> · <a href="/hurtige-svar.html">Hurtige svar</a> · <a href="/nyt-i-byggeriet.html">Nyt i byggeriet</a> · <a href="/om-os/">Om siden</a> · <a href="/privatlivspolitik.html">Privatlivspolitik</a></p>
   </div>
 </footer>
 
 <script src="/assets/site.js"></script>
+<script src="/assets/pages/vaelg-raadgiver.js"></script>
 </body>
 </html>

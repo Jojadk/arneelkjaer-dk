@@ -1,0 +1,193 @@
+{
+ "kilde": "https://arneelkjaer.dk",
+ "genereret": "2026-12-11",
+ "licens": "Fri brug med kildeangivelse (Rådgiverguiden, arneelkjaer.dk)",
+ "grupper": [
+  {
+   "id": "kvalitet",
+   "titel": "Kvalitet, test og aflevering",
+   "svar": [
+    {
+     "id": "commissioning",
+     "spoergsmaal": "Hvad er commissioning?",
+     "svar": "Commissioning (Cx) er en kvalitetsproces, der sikrer, at en bygnings tekniske anlæg bliver projekteret, installeret, testet og overdraget, så de virker sammen og opfylder bygherrens krav. I Danmark beskrives processen i standarden DS 3090. Den starter i programfasen og slutter med opfølgning i det første driftsår.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#commissioning",
+     "guide": "https://arneelkjaer.dk/commissioning.html"
+    },
+    {
+     "id": "funktionsafproevning",
+     "spoergsmaal": "Hvad er funktionsafprøvning?",
+     "svar": "Funktionsafprøvning er en systematisk test af, at en teknisk installation, fx ventilation, varme eller belysning, fungerer som projekteret i alle driftssituationer. Bygningsreglementet har siden 1. juli 2017 krævet funktionsafprøvning af en række installationer før ibrugtagning. Den kommer efter FAT og SAT og før systemintegrationstest og performancetest.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#funktionsafproevning",
+     "guide": "https://arneelkjaer.dk/funktionsafproevning.html"
+    },
+    {
+     "id": "performancetest",
+     "spoergsmaal": "Hvad er Bygningsstyrelsens performancetest?",
+     "svar": "Performancetesten er Bygningsstyrelsens metode til at efterprøve, at statens byggerier lever op til kravene til især energi og indeklima. Den består af testprotokoller fordelt på fem milepæle: aktive hovedforsyninger, mekanisk og elektrisk komplet, brand/indregulering/CTS, energi/indeklima/klimaskærm og prøvedrift. Dele af entreprenørens betaling frigives først, når testene er bestået.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#performancetest",
+     "guide": "https://arneelkjaer.dk/performancetest.html"
+    },
+    {
+     "id": "fat-sat-sit",
+     "spoergsmaal": "Hvad står FAT, SAT og SIT for?",
+     "svar": "FAT er Factory Acceptance Test, en test hos leverandøren før levering. SAT er Site Acceptance Test, en kontrol af anlægget på byggepladsen efter montage. SIT er System Integration Test, en test af, at forbundne anlæg virker sammen, fx at ventilation og brandspjæld reagerer korrekt på brandalarm.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#fat-sat-sit",
+     "guide": "https://arneelkjaer.dk/funktionsafproevning.html#niveauer"
+    },
+    {
+     "id": "udbudskontrolplan",
+     "spoergsmaal": "Hvad er en udbudskontrolplan?",
+     "svar": "En udbudskontrolplan er rådgiverens beskrivelse af de kontroller, entreprenøren mindst skal udføre under byggeriet. Den indgår i udbudsmaterialet, så kontrollerne bliver en del af kontrakten. Entreprenøren laver ud fra den sin egen kontrolplan med modtage-, udførelses- og slutkontrol.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#udbudskontrolplan",
+     "guide": "https://arneelkjaer.dk/kvalitetssikring.html#udbudskontrolplan"
+    },
+    {
+     "id": "fagtilsyn",
+     "spoergsmaal": "Hvad laver et fagtilsyn?",
+     "svar": "Fagtilsynet er rådgiverens stikprøvekontrol på byggepladsen af, at arbejdet udføres efter projektet. Det gennemgår entreprenørens kontrolplan og KS-dokumentation, overværer test og registrerer afvigelser. Fagtilsynet projekterer ikke og overtager ikke entreprenørens ansvar for egen kvalitet.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#fagtilsyn",
+     "guide": "https://arneelkjaer.dk/kvalitetssikring.html#fagtilsyn"
+    },
+    {
+     "id": "foergennemgang",
+     "spoergsmaal": "Hvad er en før-gennemgang?",
+     "svar": "En før-gennemgang er en struktureret gennemgang mellem bygherre, rådgivere og entreprenører inden den formelle aflevering. Den anbefales af branchens udviklingsprojekt Værdibyg og skal sikre, at mangler findes og udbedres, mens håndværkerne stadig er på pladsen.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#foergennemgang",
+     "guide": "https://arneelkjaer.dk/aflevering.html#foergennemgang"
+    }
+   ]
+  },
+  {
+   "id": "regler",
+   "titel": "Regler og krav",
+   "svar": [
+    {
+     "id": "br18-40",
+     "spoergsmaal": "Hvad står der i BR18 § 40?",
+     "svar": "BR18 § 40 handler om afslutning af byggesag. Byggearbejder, der kræver byggetilladelse, skal færdigmeldes til kommunen med dokumentation for byggeskadeforsikring (når den kræves, dvs. for sager med byggetilladelse søgt før 1. januar 2027), en erklæring om overensstemmelse, dokumentation for, at bygningsreglementet er overholdt, og en drifts- og vedligeholdelsesmanual for installationerne. Ejeren skal også give oplysninger til BBR.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#br18-40",
+     "guide": "https://arneelkjaer.dk/ibrugtagning.html#paragraf-40"
+    },
+    {
+     "id": "ibrugtagningstilladelse",
+     "spoergsmaal": "Hvornår skal man have ibrugtagningstilladelse?",
+     "svar": "Efter BR18 § 43 må byggearbejder, der kræver byggetilladelse, ikke tages i brug uden kommunens ibrugtagningstilladelse. Fritliggende garager og carporte, udhuse, hønsehuse og drivhuse er undtaget. Kommunen kontrollerer først den dokumentation, der er indsendt ved færdigmeldingen.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#ibrugtagningstilladelse",
+     "guide": "https://arneelkjaer.dk/ibrugtagning.html#paragraf-43"
+    },
+    {
+     "id": "klimakrav",
+     "spoergsmaal": "Hvilke klimakrav gælder for nybyggeri?",
+     "svar": "Alt nybyggeri skal have en livscyklusvurdering (LCA) over 50 år. Fra 1. juli 2025 er den generelle grænseværdi 7,1 kg CO₂e pr. m² pr. år, for enfamiliehuse, rækkehuse og sommerhuse over 150 m² 6,7 kg, faldende til 6,0 i 2027 og 5,4 i 2029. Byggeprocessen har en særskilt grænse på 1,5 kg.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#klimakrav",
+     "guide": "https://arneelkjaer.dk/klimakrav-lca.html#graensevaerdier"
+    },
+    {
+     "id": "brandklasser",
+     "spoergsmaal": "Hvad er brandklasser?",
+     "svar": "Bygningsreglementet inddeler byggerier i brandklasse 1–4 efter brandrisiko. I brandklasse 1 kan bygherren selv dokumentere brandsikkerheden. Brandklasse 2–4 kræver en certificeret brandrådgiver, og brandklasse 4 kræver desuden certificeret tredjepartskontrol.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#brandklasser",
+     "guide": "https://arneelkjaer.dk/brandraadgivning.html#brandklasser"
+    },
+    {
+     "id": "konstruktionsklasser",
+     "spoergsmaal": "Hvad er konstruktionsklasser?",
+     "svar": "Konstruktionsklasse 1–4 angiver, hvor komplekse og kritiske de bærende konstruktioner er. Klassen styrer kravene til statisk dokumentation. Konstruktionsklasse 3 og 4 kræver en certificeret statiker, og klasse 4 kræver desuden uafhængig tredjepartskontrol.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#konstruktionsklasser",
+     "guide": "https://arneelkjaer.dk/raadgivning/konstruktioner/#konstruktionsklasser"
+    },
+    {
+     "id": "ikt-bekendtgoerelsen",
+     "spoergsmaal": "Hvornår gælder IKT-bekendtgørelsen?",
+     "svar": "Bekendtgørelsen om IKT i offentligt byggeri gælder, når staten er bygherre eller finansierer byggeriet væsentligt, og entreprisesummen er mindst 5 mio. kr. ekskl. moms, og for regioner og kommuner ved mindst 20 mio. kr. Den kræver bl.a. IKT-koordinering, bygningsmodeller i IFC, digitalt udbud og digital aflevering.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#ikt-bekendtgoerelsen",
+     "guide": "https://arneelkjaer.dk/ikt.html#projekt"
+    },
+    {
+     "id": "energimaerke",
+     "spoergsmaal": "Hvor længe gælder et energimærke?",
+     "svar": "Et energimærke gælder i 10 år, medmindre bygningen ændres væsentligt. Det skal udarbejdes af en certificeret energikonsulent og bruger en skala fra A2020 til G. Der skal foreligge et gyldigt energimærke ved salg og udlejning.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#energimaerke",
+     "guide": "https://arneelkjaer.dk/energimaerke.html"
+    },
+    {
+     "id": "dagslys",
+     "spoergsmaal": "Hvad er dagslyskravet i bygningsreglementet?",
+     "svar": "Arbejdsrum, undervisningslokaler, beboelsesrum og køkkener skal have tilstrækkeligt dagslys. Det kan dokumenteres med et glasareal på mindst 10 % af gulvarealet, korrigeret for skygger og glassets lystransmittans, eller ved at dagslyset giver mindst 300 lux på mindst halvdelen af gulvarealet i mindst halvdelen af dagslystimerne.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#dagslys",
+     "guide": "https://arneelkjaer.dk/indeklima.html#br18"
+    },
+    {
+     "id": "indeklimaklasser",
+     "spoergsmaal": "Hvad er indeklimaklasse I–IV?",
+     "svar": "Den europæiske standard DS/EN 16798-1 inddeler indeklimaet i fire kategorier: I (højt forventningsniveau, fx for sårbare personer), II (normalt for nye og renoverede bygninger), III (moderat) og IV (lavt, kun i begrænsede perioder). Kategorien bruges til at dimensionere ventilation og varme.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#indeklimaklasser",
+     "guide": "https://arneelkjaer.dk/indeklima.html#klasser"
+    }
+   ]
+  },
+  {
+   "id": "raadgivning",
+   "titel": "Rådgivning og ejendomme",
+   "svar": [
+    {
+     "id": "bygherreraadgiver",
+     "spoergsmaal": "Hvad laver en bygherrerådgiver?",
+     "svar": "En bygherrerådgiver varetager bygherrens interesser i et byggeprojekt uden selv at projektere. Rådgiveren hjælper med behovsafklaring, byggeprogram, udbud, kvalitetssikringskrav, opfølgning på projektering og udførelse samt aflevering. Rollen er særligt udbredt ved totalentreprise.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#bygherreraadgiver",
+     "guide": "https://arneelkjaer.dk/raadgivning/bygherreraadgivning/"
+    },
+    {
+     "id": "entreprise",
+     "spoergsmaal": "Hvad er forskellen på hovedentreprise og totalentreprise?",
+     "svar": "I hovedentreprise udarbejder bygherrens egne rådgivere projektet, og én hovedentreprenør udfører det. I totalentreprise står totalentreprenøren for både projektering og udførelse ud fra bygherrens byggeprogram. Aftalerne indgås normalt på AB 18 og ABT 18.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#entreprise",
+     "guide": "https://arneelkjaer.dk/entrepriseformer.html#former"
+    },
+    {
+     "id": "tdd",
+     "spoergsmaal": "Hvad er teknisk due diligence?",
+     "svar": "Teknisk due diligence (TDD) er en teknisk gennemgang af en ejendom før køb. Den omfatter konstruktioner, klimaskærm, installationer, brand, myndighedsforhold, miljø og energi og munder ud i en rapport med prioriterede fund og et budget for vedligehold.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#tdd",
+     "guide": "https://arneelkjaer.dk/teknisk-due-diligence.html"
+    },
+    {
+     "id": "eu-taksonomi",
+     "spoergsmaal": "Hvornår er en bygning grøn efter EU-taksonomien?",
+     "svar": "En bygningsaktivitet er taksonomi-forenelig, hvis den bidrager væsentligt til et miljømål, ikke gør væsentlig skade på de andre og overholder minimumsgarantier. For nybyggeri skal energibehovet være mindst 10 % under kravet til næsten energineutrale bygninger. Ældre bygninger kræver energimærke A eller at tilhøre de 15 % bedste.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#eu-taksonomi",
+     "guide": "https://arneelkjaer.dk/eu-taksonomi.html#bygninger"
+    },
+    {
+     "id": "strategisk-ikt",
+     "spoergsmaal": "Hvad er forskellen på strategisk IKT og projekt-IKT?",
+     "svar": "Strategisk IKT fastlægger bygherrens informationsbehov og standarder på tværs af organisation og hele porteføljen af bygninger, fx klassifikation og datamodel. Projekt-IKT er den IKT, der leveres i det enkelte projekt efter disse krav, typisk via IKT-aftale, IKT-specifikation, bygningsmodeller og digital aflevering.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#strategisk-ikt",
+     "guide": "https://arneelkjaer.dk/ikt.html#niveauer"
+    },
+    {
+     "id": "bbr",
+     "spoergsmaal": "Hvad er BBR?",
+     "svar": "BBR er Bygnings- og Boligregistret, det offentlige register over danske bygninger og boliger med oplysninger om fx anvendelse, areal, opførelsesår og varmeinstallation. Kommunen registrerer oplysningerne, men ejeren har efter BR18 § 40, stk. 3, pligt til at give de oplysninger, der har betydning for BBR.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#bbr",
+     "guide": "https://arneelkjaer.dk/ibrugtagning.html#bbr"
+    },
+    {
+     "id": "bygningssyn",
+     "spoergsmaal": "Hvor ofte skal almene boliger have bygningssyn?",
+     "svar": "Almene boligafdelinger skal hvert år have gennemgået ejendommens vedligeholdelsestilstand. Vedligeholdelses- og fornyelsesplanen skal siden 2024 dække mindst 30 år, og hvert femte år skal en ekstern, uvildig byggesagkyndig gennemgå tilstandsrapport og plan.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#bygningssyn",
+     "guide": "https://arneelkjaer.dk/bygningssyn-vedligeholdelsesplan.html#almene"
+    },
+    {
+     "id": "lar",
+     "spoergsmaal": "Hvad er LAR?",
+     "svar": "LAR står for lokal afledning af regnvand. Regnvandet håndteres, hvor det falder, fx i regnbede, grøfter, bassiner og permeable belægninger, i stedet for at blive ledt direkte i kloakken. Løsningen skal passe til jordbunden og grundvandet.",
+     "url": "https://arneelkjaer.dk/hurtige-svar.html#lar",
+     "guide": "https://arneelkjaer.dk/raadgivning/byggemodning/#kloak"
+    }
+   ]
+  }
+ ]
+}

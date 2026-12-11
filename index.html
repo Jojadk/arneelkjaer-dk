@@ -6,23 +6,12 @@
 <script>document.documentElement.classList.add('js')</script>
 <title>Rådgiverguiden – uafhængig guide til byggerådgivning</title>
 <meta name="description" content="Forstå byggerådgivning: rådgivertyper, kvalitetssikring, commissioning, BR18, energi og indeklima. Uafhængig dansk guide med 140+ byggeord forklaret.">
-
 <link rel="canonical" href="https://arneelkjaer.dk/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rådgiverguiden – uafhængig guide til byggerådgivning">
 <meta property="og:description" content="Forstå byggerådgivning: rådgivertyper, kvalitetssikring, commissioning, BR18, energi og indeklima. Uafhængig dansk guide med 140+ byggeord forklaret.">
 <meta property="og:url" content="https://arneelkjaer.dk/">
 <meta property="og:locale" content="da_DK">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
- {"@type":"WebSite","name":"Rådgiverguiden","url":"https://arneelkjaer.dk/","inLanguage":"da-DK"},
- {"@type":"FAQPage","mainEntity":[
-  {"@type":"Question","name":"Hvad er forskellen på en ingeniør og en arkitekt?","acceptedAnswer":{"@type":"Answer","text":"Arkitekten former byggeriet, rummene og udtrykket. Ingeniøren sørger for, at det kan bære, holde tæt og fungere teknisk."}},
-  {"@type":"Question","name":"Hvad er en totalrådgiver?","acceptedAnswer":{"@type":"Answer","text":"En rådgiver, der påtager sig hele rådgivningen, fx både arkitekt- og ingeniørdelen, så bygherren kun har én kontrakt."}},
-  {"@type":"Question","name":"Hvad koster rådgivning?","acceptedAnswer":{"@type":"Answer","text":"Det afhænger af opgavens omfang. Mindre opgaver laves ofte til fast pris, større projekter afregnes efter timer eller som procent af byggesummen."}}
- ]}
-]}
-</script>
 
 <script src="/assets/analytics.js"></script>
 <!-- Google AdSense -->
@@ -169,6 +158,81 @@
   footer{background:var(--tint);border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color:var(--muted)}
 </style>
 <link rel="stylesheet" href="/assets/ui.css">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "name": "Rådgiverguiden",
+   "url": "https://arneelkjaer.dk/",
+   "inLanguage": "da-DK"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Hvad er forskellen på en ingeniør og en arkitekt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Arkitekten former byggeriet, rummene og udtrykket. Ingeniøren sørger for, at det kan bære, holde tæt og fungere teknisk. Til større projekter arbejder de ofte sammen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hvad er en totalrådgiver?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "En rådgiver, der påtager sig hele rådgivningen, fx både arkitekt- og ingeniørdelen, så bygherren kun har én kontrakt. Det er udbredt ved større byggerier."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hvad er en certificeret statiker?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "En ingeniør, der er certificeret til at udarbejde eller kontrollere statisk dokumentation. Efter bygningsreglementet kræves det ved konstruktionsklasse 3 og 4."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hvad koster rådgivning?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Det afhænger af opgavens omfang og kompleksitet. Mindre opgaver laves ofte til fast pris, mens større projekter afregnes efter timer eller som en procentdel af byggesummen. Bed altid om et skriftligt tilbud."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hvem kan føre byggetilsyn?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Typisk en ingeniør, arkitekt eller bygningskonstruktør, der aftaler tilsynet med bygherren. Tilsynet er bygherrens øjne på byggepladsen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hvor søger man byggetilladelse?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Digitalt via Byg og Miljø . Kommunens byggesagsafdeling kan svare på, hvad et konkret projekt kræver."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hvor finder jeg rådgivende virksomheder?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Brancheforeningerne for rådgivende ingeniører og arkitekter har oversigter over deres medlemmer. Du kan også spørge kommunen eller andre bygherrer om erfaringer."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#indhold">Spring til indhold</a>
@@ -479,72 +543,8 @@
   </div>
 </footer>
 
-<script>
-(function(){
-  /* ---------- Rådgivertyper ---------- */
-  var areas = [
-    {ic:'i-beam',t:'Ingeniør', h:'Rådgivende ingeniør', p:'Står for de tekniske løsninger: konstruktioner, installationer, energi, brand og indeklima.',
-     what:['Statiske beregninger og konstruktioner','VVS, ventilation og el','Energi- og klimaberegninger','Brandteknisk dimensionering'],
-     when:['Ombygning af bærende dele','Nybyggeri og tilbygning','Energirenovering','Større renoveringer']},
-    {ic:'i-compass',t:'Arkitekt', h:'Arkitekt', p:'Former byggeriet: planløsning, udseende, lys, materialer og samspillet med omgivelserne.',
-     what:['Skitser og planløsninger','Tegninger til byggetilladelse','Materiale- og farvevalg','Lokalplaner og arkitektonisk kvalitet'],
-     when:['Nyt hus eller tilbygning','Ændring af facader','Større indretningsprojekter','Projekter i bevaringsværdige områder']},
-    {ic:'i-helmet',t:'Bygningskonstruktør', h:'Bygningskonstruktør', p:'Bindeleddet mellem tegnebord og byggeplads, med fokus på detaljer og praktisk udførelse.',
-     what:['Detailtegninger og beskrivelser','Byggeledelse og tilsyn','Udbud og tilbudsindhentning','Økonomistyring'],
-     when:['Mindre ombygninger','Renovering af boliger','Tilsyn med håndværkere','Projekter, der skal i udbud']},
-    {ic:'i-pin',t:'Landinspektør', h:'Landinspektør', p:'Ekspert i grunde, skel og matrikler.',
-     what:['Skelafsætning og opmåling','Udstykning og sammenlægning','Servitutter og tinglysning','Afsætning af byggeriet på grunden'],
-     when:['Byggeri tæt på skel','Udstykning af grund','Tvivl om skellets placering','Nybyggeri på ny grund']},
-    {ic:'i-leaf',t:'Energi', h:'Energi- og bæredygtighedsrådgiver', p:'Regner på energiforbrug, klimaaftryk og driftsøkonomi.',
-     what:['Energimærkning','Livscyklusvurdering (LCA)','Valg af varmekilde','Bæredygtighedscertificering'],
-     when:['Nybyggeri med klimakrav','Energirenovering','Salg af bolig (energimærke)','Ønske om lavere driftsudgifter']},
-    {ic:'i-briefcase',t:'Bygherrerådgiver', h:'Bygherrerådgiver', p:'Varetager bygherrens interesser og styrer projektet på bygherrens vegne, især ved større byggerier.',
-     what:['Byggeprogram og behovsanalyse','Valg og udbud af rådgivere','Projekt- og økonomistyring','Kvalitetssikring'],
-     when:['Større eller komplekse projekter','Offentlige byggerier','Bygherrer uden byggefaglig erfaring','Projekter med mange parter']}
-  ];
-  var tabs=document.getElementById('tabs'), panel=document.getElementById('tabpanel');
-  function svg(id){return '<svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#'+id+'"/></svg>';}
-  function li(a){return a.map(function(x){return '<li>'+x+'</li>';}).join('');}
-  function showTab(i){
-    Array.prototype.forEach.call(tabs.children,function(b,j){ b.setAttribute('aria-selected', j===i?'true':'false'); b.tabIndex = j===i?0:-1; });
-    var a=areas[i];
-    panel.innerHTML='<div class="h-ico"><span class="ico-badge">'+svg(a.ic)+'</span><h3>'+a.h+'</h3></div><p style="margin:0;color:var(--muted)">'+a.p+'</p>'+
-      '<div class="two"><div><div class="lbl">Typiske opgaver</div><ul>'+li(a.what)+'</ul></div>'+
-      '<div><div class="lbl">Relevant ved</div><ul>'+li(a.when)+'</ul></div></div>';
-  }
-  areas.forEach(function(a,i){
-    var b=document.createElement('button'); b.className='tab'; b.type='button'; b.setAttribute('role','tab'); b.innerHTML=svg(a.ic)+'<span>'+a.t+'</span>';
-    b.addEventListener('click',function(){showTab(i);});
-    b.addEventListener('keydown',function(e){
-      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ var n=(i+(e.key==='ArrowRight'?1:-1)+areas.length)%areas.length; showTab(n); tabs.children[n].focus(); }
-    });
-    tabs.appendChild(b);
-  });
-  showTab(0);
-
-  /* ---------- Tjekliste ---------- */
-  var items=['Beskrivelse af projektet og dine ønsker','Budget og ønsket tidsplan','Adresse og BBR-oplysninger','Eksisterende tegninger','Billeder af bygningen','Spørgsmål til rådgiveren','Overvejelse om hvilke faser rådgiveren skal med i'];
-  var KEY='rg_checklist', saved={};
-  try{ saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ saved={}; }
-  var cl=document.getElementById('cl');
-  items.forEach(function(t,i){
-    var el=document.createElement('li');
-    el.innerHTML='<label><input type="checkbox"'+(saved[i]?' checked':'')+'><span>'+t+'</span></label>';
-    el.querySelector('input').addEventListener('change',function(e){
-      saved[i]=e.target.checked; try{ localStorage.setItem(KEY,JSON.stringify(saved)); }catch(err){}
-      upd();
-    });
-    cl.appendChild(el);
-  });
-  function upd(){
-    var n=cl.querySelectorAll('input:checked').length;
-    document.getElementById('clCount').textContent=n+' af '+items.length;
-    document.getElementById('clBar').style.width=(n/items.length*100)+'%';
-  }
-  upd();
-})();
-</script>
 <script src="/assets/site.js"></script>
+<script src="/assets/pages/index.js"></script>
 <script src="/assets/byggetjek.js" defer></script>
 </body>
 </html>

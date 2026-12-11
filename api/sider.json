@@ -1,0 +1,205 @@
+{
+ "kilde": "https://arneelkjaer.dk",
+ "genereret": "2026-12-11",
+ "licens": "Fri brug med kildeangivelse (Rådgiverguiden, arneelkjaer.dk)",
+ "sider": [
+  {
+   "url": "https://arneelkjaer.dk/aflevering.html",
+   "titel": "Aflevering: fra byggeplads til velfungerende drift",
+   "beskrivelse": "Planlæg afleveringen: før-gennemgang efter Værdibyg, afleveringsforretning, mangelliste, D&V-dokumentation og et- og femårsgennemgang.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/brandraadgivning.html",
+   "titel": "Brandrådgivning: brandklasser og certificerede brandrådgivere",
+   "beskrivelse": "Brandklasse 1–4 forklaret: hvornår du skal bruge en certificeret brandrådgiver, tredjepartskontrol, flugtveje, brandadskillelser og drift.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/bygningsreglementet.html",
+   "titel": "Bygningsreglementet: overblik over BR18",
+   "beskrivelse": "Overblik over BR18: byggetilladelse, konstruktions- og brandklasser, energi, indeklima, klimakrav, bebyggelsesregler og det nye reglement.",
+   "opdateret": "2026-11-18"
+  },
+  {
+   "url": "https://arneelkjaer.dk/bygningssyn-vedligeholdelsesplan.html",
+   "titel": "Bygningssyn og vedligeholdelsesplan: undgå de dyre overraskelser",
+   "beskrivelse": "Sådan laves et bygningssyn og en vedligeholdelsesplan, krav i almene boliger, henlæggelser og råd til ejerforeninger, andelsboliger og udlejere.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/commissioning.html",
+   "titel": "Commissioning: sådan sikrer du, at bygningen virker som bestilt",
+   "beskrivelse": "Sådan sikrer commissioning, at bygningens tekniske anlæg virker sammen. Faser, roller, dokumenter, pris og hvornår Cx efter DS 3090 betaler sig.",
+   "opdateret": "2026-11-03"
+  },
+  {
+   "url": "https://arneelkjaer.dk/energimaerke.html",
+   "titel": "Energimærke: hvad fortæller det, og hvornår skal du have et?",
+   "beskrivelse": "Hvad energimærket fortæller, hvornår du skal have et, hvem der må lave det, typiske forbedringer og hvad mærket betyder for boligens værdi.",
+   "opdateret": "2026-11-18"
+  },
+  {
+   "url": "https://arneelkjaer.dk/entrepriseformer.html",
+   "titel": "Entrepriseformer og aftalegrundlag forklaret",
+   "beskrivelse": "Forskellen på fagentreprise, hovedentreprise og totalentreprise, partnering og OPP, og hvad AB 18, ABT 18 og ABR 18 betyder for bygherren.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/eu-taksonomi.html",
+   "titel": "EU-taksonomien: hvornår er en bygning bæredygtig?",
+   "beskrivelse": "Hvornår er en bygning grøn efter EU-taksonomien? Seks miljømål, krav til nybyggeri, renovering og ejerskab, DNSH og rapportering efter CSRD.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/funktionsafproevning.html",
+   "titel": "Funktionsafprøvning: bevis for, at installationerne virker",
+   "beskrivelse": "Krav i BR18 til funktionsafprøvning, forløbet fra FAT og SAT til SIT, fagtilsynets rolle og eksempler på test af ventilation, varme, CTS og brand.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/hurtige-svar.html",
+   "titel": "Hurtige svar om byggeri og byggerådgivning",
+   "beskrivelse": "Korte, præcise svar på de mest stillede spørgsmål om byggerådgivning, BR18, commissioning, kvalitetssikring, energimærke, LCA og BBR.",
+   "opdateret": "2026-12-11"
+  },
+  {
+   "url": "https://arneelkjaer.dk/hvad-koster-raadgivning.html",
+   "titel": "Hvad koster en ingeniør, arkitekt eller rådgiver?",
+   "beskrivelse": "Timepriser for ingeniører, priser på bærende væg, tilbygning og statiske beregninger, honorarformer og de ekstra udgifter, du skal regne med.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/ibrugtagning.html",
+   "titel": "Færdigmelding og ibrugtagning: BR18 § 40, § 43 og BBR",
+   "beskrivelse": "Hvad BR18 § 40 kræver ved færdigmelding, hvornår du skal have ibrugtagningstilladelse, stikprøvekontrol efter § 46 og hvorfor BBR skal passe.",
+   "opdateret": "2026-12-11"
+  },
+  {
+   "url": "https://arneelkjaer.dk/ikt.html",
+   "titel": "IKT i byggeriet: fra strategi til projekt og drift",
+   "beskrivelse": "Strategisk IKT på tværs af portefølje og den IKT, projekter leverer: IKT-bekendtgørelsen, IKT-aftale, IKT-specifikation, BIM og digital aflevering.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/indeklima.html",
+   "titel": "Indeklima: standarder, klasser og krav",
+   "beskrivelse": "Termisk, atmosfærisk, akustisk og visuelt indeklima, indeklimaklasse I–IV og BR18-krav til dagslys, temperatur, CO₂ og lyd forklaret.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/",
+   "titel": "Rådgiverguiden – uafhængig guide til byggerådgivning",
+   "beskrivelse": "Forstå byggerådgivning: rådgivertyper, kvalitetssikring, commissioning, BR18, energi og indeklima. Uafhængig dansk guide med 140+ byggeord forklaret.",
+   "opdateret": "2026-12-11"
+  },
+  {
+   "url": "https://arneelkjaer.dk/karriere.html",
+   "titel": "Karriere i byggerådgivning: uddannelser, specialer og løn",
+   "beskrivelse": "Bliv ingeniør, bygningskonstruktør eller arkitekt i byggerådgivning: uddannelser, specialer, startløn, arbejdspladser og efterspurgte kompetencer.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/klimakrav-lca.html",
+   "titel": "Klimakrav og LCA: sådan overholder du grænseværdierne",
+   "beskrivelse": "Livscyklusvurdering forklaret: grænseværdier for nybyggeri fra 2025, hvem der har ansvaret, hvornår der skal regnes, og hvordan CO₂ kan sænkes.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/kontakt-os/",
+   "titel": "Kontakt Rådgiverguiden",
+   "beskrivelse": "Skriv til Rådgiverguiden om indhold, fejl, forslag til nye emner eller annoncering. Siden har ingen tilknytning til Arne Elkjær A/S.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/kvalitetssikring.html",
+   "titel": "Kvalitetssikring: kontrolplaner fra udbud til aflevering",
+   "beskrivelse": "Udbudskontrolplan, entreprenørens kontrolplan, modtage- og slutkontrol, projektgennemgang og fagtilsyn. Sådan planlægges kvalitet i byggeriet.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/nyt-i-byggeriet.html",
+   "titel": "Nyt i byggeriet: regler, lovforslag og ændringer",
+   "beskrivelse": "Seneste ændringer for byggeriet med dato og kilde: byggeskadeforsikringen (L 77), klimatilpasning (L 22), bygningsdirektivet, energimærkning og BR27.",
+   "opdateret": "2026-12-11"
+  },
+  {
+   "url": "https://arneelkjaer.dk/om-os/",
+   "titel": "Om Rådgiverguiden",
+   "beskrivelse": "Rådgiverguiden er en uafhængig informationsside om byggerådgivning uden tilknytning til Arne Elkjær A/S. Læs, hvordan indholdet bliver til.",
+   "opdateret": "2026-12-11"
+  },
+  {
+   "url": "https://arneelkjaer.dk/ordbog.html",
+   "titel": "Ordbog over byggeord",
+   "beskrivelse": "Søgbar ordbog over byggeord og forkortelser: AB 18, BBR, CTS, DGNB, FAT og SAT, LCA, U-værdi og mange flere forklaret på almindeligt dansk.",
+   "opdateret": "2026-12-11"
+  },
+  {
+   "url": "https://arneelkjaer.dk/performancetest.html",
+   "titel": "Performancetest: når kravene bliver testet og koblet til betalingen",
+   "beskrivelse": "Sådan virker Bygningsstyrelsens performancetest: fem milepæle, testprotokoller, et eksempel på test af regulering og milepælsbetalinger.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/privatlivspolitik.html",
+   "titel": "Privatlivspolitik – Rådgiverguiden",
+   "beskrivelse": "Sådan behandler Rådgiverguiden data: cookies og samtykke, annoncer fra Google AdSense, besøgsstatistik, hosting på GitHub og dine rettigheder.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/raadgivning/byggemodning/",
+   "titel": "Byggemodning: infrastrukturen før husene",
+   "beskrivelse": "Byggemodning trin for trin: planlægning, geoteknik, kloak og lokal afledning af regnvand, veje, forsyning, jord og rådgiverens rolle.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/raadgivning/bygherreraadgivning/",
+   "titel": "Bygherrerådgivning: din uafhængige sparringspartner i byggeriet",
+   "beskrivelse": "Hvad en bygherrerådgiver laver fra byggeprogram og udbud til kontrol og aflevering, forskellen på totalrådgiver og hvordan du vælger den rette.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/raadgivning/energi-og-indeklima/",
+   "titel": "Energi og indeklima: lavt forbrug og et sundt indeklima",
+   "beskrivelse": "Sådan hænger energi og indeklima sammen: energirammen i BR18, de vigtigste greb, simuleringer og energirenovering uden fugt og overophedning.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/raadgivning/",
+   "titel": "Rådgivning i byggeriet: alle fagområder samlet",
+   "beskrivelse": "Overblik over byggerådgivningens fagområder: bygherrerådgivning, konstruktioner, installationer, energi, indeklima, byggemodning og meget mere.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/raadgivning/installationsteknik/",
+   "titel": "Installationsteknik: bygningens tekniske systemer",
+   "beskrivelse": "Guide til bygningens tekniske installationer: varme, ventilation, vand og afløb, el og CTS, samspillet mellem dem og energiforbruget.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/raadgivning/konstruktioner/",
+   "titel": "Konstruktioner: bygningens bærende skelet",
+   "beskrivelse": "Konstruktionsklasser, certificeret statiker, fundering, materialevalg og hvad du skal vide, før du fjerner en bærende væg i din bolig.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/sitemap.html",
+   "titel": "Sitemap",
+   "beskrivelse": "Oversigt over alle guider på Rådgiverguiden: fokusområder, rådgivningsområder, regler og krav, ordbog og information om siden samlet ét sted.",
+   "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/teknisk-due-diligence.html",
+   "titel": "Teknisk due diligence: kend ejendommen, før du køber den",
+   "beskrivelse": "Hvad en teknisk due diligence afdækker før ejendomskøb: konstruktioner, installationer, myndighedsforhold, miljø og et budget for vedligehold.",
+   "opdateret": "2026-11-03"
+  },
+  {
+   "url": "https://arneelkjaer.dk/vaelg-raadgiver.html",
+   "titel": "Hvilken rådgiver skal jeg bruge?",
+   "beskrivelse": "Vælg dit byggeprojekt og se, hvilke rådgivere og krav der typisk er relevante: ingeniør, arkitekt, brandrådgiver, bygherrerådgiver og mere.",
+   "opdateret": "2026-11-04"
+  }
+ ]
+}

@@ -1,0 +1,890 @@
+{
+ "kilde": "https://arneelkjaer.dk",
+ "genereret": "2026-12-11",
+ "licens": "Fri brug med kildeangivelse (Rådgiverguiden, arneelkjaer.dk)",
+ "antal": 147,
+ "ord": [
+  {
+   "id": "ab18",
+   "ord": "AB 18",
+   "forklaring": "Almindelige betingelser for arbejder og leverancer i bygge- og anlægsvirksomhed. Standardvilkår for aftaler mellem bygherre og entreprenør.",
+   "url": "https://arneelkjaer.dk/ordbog.html#ab18"
+  },
+  {
+   "id": "abr18",
+   "ord": "ABR 18",
+   "forklaring": "Almindelige bestemmelser for rådgivning. Standardvilkår for aftaler mellem bygherre og rådgiver.",
+   "url": "https://arneelkjaer.dk/ordbog.html#abr18"
+  },
+  {
+   "id": "abt18",
+   "ord": "ABT 18",
+   "forklaring": "Almindelige betingelser for totalentreprise, hvor entreprenøren både projekterer og udfører.",
+   "url": "https://arneelkjaer.dk/ordbog.html#abt18"
+  },
+  {
+   "id": "aflevering",
+   "ord": "Aflevering",
+   "forklaring": "Tidspunktet, hvor entreprenøren overdrager byggeriet til bygherren. Mangler registreres ofte ved en afleveringsforretning.",
+   "url": "https://arneelkjaer.dk/ordbog.html#aflevering"
+  },
+  {
+   "id": "anvendelseskategori",
+   "ord": "Anvendelseskategori",
+   "forklaring": "Beskriver i bygningsreglementets brandregler, hvordan en bygning bruges, og hvem der opholder sig i den.",
+   "url": "https://arneelkjaer.dk/ordbog.html#anvendelseskategori"
+  },
+  {
+   "id": "bbr",
+   "ord": "BBR",
+   "forklaring": "Bygnings- og Boligregistret. Offentligt register med oplysninger om bygningers areal, anvendelse, opførelsesår, materialer og installationer.",
+   "url": "https://arneelkjaer.dk/ordbog.html#bbr"
+  },
+  {
+   "id": "bim",
+   "ord": "BIM",
+   "forklaring": "Bygningsinformationsmodellering. Digitale 3D-modeller, der samler information om bygningens dele og bruges til projektering, koordinering og drift.",
+   "url": "https://arneelkjaer.dk/ordbog.html#bim"
+  },
+  {
+   "id": "br18",
+   "ord": "BR18",
+   "forklaring": "Bygningsreglementet fra 2018, der indeholder de danske krav til byggeri, fx konstruktioner, brand, energi, indeklima og klimapåvirkning.",
+   "url": "https://arneelkjaer.dk/ordbog.html#br18"
+  },
+  {
+   "id": "brandklasse",
+   "ord": "Brandklasse",
+   "forklaring": "Inddeling af byggerier i fire klasser efter brandrisiko. Afgør, om der skal bruges certificeret brandrådgiver.",
+   "url": "https://arneelkjaer.dk/ordbog.html#brandklasse"
+  },
+  {
+   "id": "byggeprogram",
+   "ord": "Byggeprogram",
+   "forklaring": "Bygherrens beskrivelse af krav, ønsker, økonomi og tidsplan for et byggeri. Særligt vigtigt ved totalentreprise.",
+   "url": "https://arneelkjaer.dk/ordbog.html#byggeprogram"
+  },
+  {
+   "id": "byggetilladelse",
+   "ord": "Byggetilladelse",
+   "forklaring": "Kommunens tilladelse til at bygge. Søges digitalt via Byg og Miljø.",
+   "url": "https://arneelkjaer.dk/ordbog.html#byggetilladelse"
+  },
+  {
+   "id": "bygherre",
+   "ord": "Bygherre",
+   "forklaring": "Den, der får opført eller ombygget en bygning og betaler for det. Bygherren er rådgivernes og entreprenørernes kunde.",
+   "url": "https://arneelkjaer.dk/ordbog.html#bygherre"
+  },
+  {
+   "id": "bygherreraadgiver",
+   "ord": "Bygherrerådgiver",
+   "forklaring": "Rådgiver, der varetager bygherrens interesser, fx med byggeprogram, udbud og kontrol af totalentreprenøren.",
+   "url": "https://arneelkjaer.dk/ordbog.html#bygherreraadgiver"
+  },
+  {
+   "id": "bygningssyn",
+   "ord": "Bygningssyn",
+   "forklaring": "Systematisk gennemgang af en bygnings tilstand som grundlag for vedligeholdelsesplanen.",
+   "url": "https://arneelkjaer.dk/ordbog.html#bygningssyn"
+  },
+  {
+   "id": "commissioning",
+   "ord": "Commissioning (Cx)",
+   "forklaring": "Kvalitetssikringsproces, der sikrer, at bygningens tekniske systemer fungerer sammen og opfylder bygherrens krav. Omfatter blandt andet funktionsafprøvning.",
+   "url": "https://arneelkjaer.dk/ordbog.html#commissioning"
+  },
+  {
+   "id": "co2e",
+   "ord": "CO₂-ækvivalent (CO₂e)",
+   "forklaring": "Fælles mål for drivhusgasser, hvor fx metan omregnes til den mængde CO₂, der har samme klimaeffekt.",
+   "url": "https://arneelkjaer.dk/ordbog.html#co2e"
+  },
+  {
+   "id": "cts",
+   "ord": "CTS",
+   "forklaring": "Centralt Tekniske Styringssystem. Overvåger og styrer bygningens installationer som varme, ventilation og lys.",
+   "url": "https://arneelkjaer.dk/ordbog.html#cts"
+  },
+  {
+   "id": "dgnb",
+   "ord": "DGNB",
+   "forklaring": "Certificeringsordning for bæredygtigt byggeri, der vurderer miljø, økonomi, social kvalitet, teknik og proces.",
+   "url": "https://arneelkjaer.dk/ordbog.html#dgnb"
+  },
+  {
+   "id": "dispositionsforslag",
+   "ord": "Dispositionsforslag",
+   "forklaring": "Tidlig projektfase med skitser, der viser de overordnede løsninger og et første økonomisk overslag.",
+   "url": "https://arneelkjaer.dk/ordbog.html#dispositionsforslag"
+  },
+  {
+   "id": "dv",
+   "ord": "DV-plan",
+   "forklaring": "Drifts- og vedligeholdelsesplan. Beskriver, hvilke arbejder der skal udføres hvornår, og hvad de koster.",
+   "url": "https://arneelkjaer.dk/ordbog.html#dv"
+  },
+  {
+   "id": "energimaerke",
+   "ord": "Energimærke",
+   "forklaring": "Vurdering af en bygnings energiforbrug på en skala fra A til G med forslag til forbedringer. Kræves blandt andet ved salg.",
+   "url": "https://arneelkjaer.dk/ordbog.html#energimaerke"
+  },
+  {
+   "id": "fagentreprise",
+   "ord": "Fagentreprise",
+   "forklaring": "Entrepriseform, hvor bygherren har en kontrakt med hver faggruppe.",
+   "url": "https://arneelkjaer.dk/ordbog.html#fagentreprise"
+  },
+  {
+   "id": "fagtilsyn",
+   "ord": "Fagtilsyn",
+   "forklaring": "Rådgiverens stikprøvekontrol på byggepladsen af, at arbejdet udføres efter projektet og i den aftalte kvalitet. Fagtilsynet overværer også test og gennemgår entreprenørens kvalitetssikring.",
+   "url": "https://arneelkjaer.dk/ordbog.html#fagtilsyn"
+  },
+  {
+   "id": "faerdigmelding",
+   "ord": "Færdigmelding",
+   "forklaring": "Meddelelse til kommunen om, at et byggeri er udført. Ved mange byggerier en forudsætning for ibrugtagningstilladelse.",
+   "url": "https://arneelkjaer.dk/ordbog.html#faerdigmelding"
+  },
+  {
+   "id": "hovedentreprise",
+   "ord": "Hovedentreprise",
+   "forklaring": "Entrepriseform, hvor én hovedentreprenør udfører hele byggeriet efter bygherrens projekt.",
+   "url": "https://arneelkjaer.dk/ordbog.html#hovedentreprise"
+  },
+  {
+   "id": "hovedprojekt",
+   "ord": "Hovedprojekt",
+   "forklaring": "Det færdige, detaljerede projekt, som bruges til udbud og udførelse.",
+   "url": "https://arneelkjaer.dk/ordbog.html#hovedprojekt"
+  },
+  {
+   "id": "ibrugtagning",
+   "ord": "Ibrugtagningstilladelse",
+   "forklaring": "Kommunens tilladelse til at tage en bygning i brug efter færdigmelding.",
+   "url": "https://arneelkjaer.dk/ordbog.html#ibrugtagning"
+  },
+  {
+   "id": "klimaskaerm",
+   "ord": "Klimaskærm",
+   "forklaring": "Bygningens ydre skal mod vejret: tag, facader, vinduer, døre og gulv mod jord.",
+   "url": "https://arneelkjaer.dk/ordbog.html#klimaskaerm"
+  },
+  {
+   "id": "konstruktionsklasse",
+   "ord": "Konstruktionsklasse",
+   "forklaring": "Inddeling af byggerier i fire klasser efter konstruktionernes kompleksitet. Klasse 3 og 4 kræver certificeret statiker.",
+   "url": "https://arneelkjaer.dk/ordbog.html#konstruktionsklasse"
+  },
+  {
+   "id": "lca",
+   "ord": "LCA",
+   "forklaring": "Livscyklusvurdering. Beregning af en bygnings samlede klimapåvirkning over 50 år.",
+   "url": "https://arneelkjaer.dk/ordbog.html#lca"
+  },
+  {
+   "id": "lokalplan",
+   "ord": "Lokalplan",
+   "forklaring": "Kommunal plan, der fastlægger regler for et område, fx bebyggelsens højde, omfang, anvendelse og udseende.",
+   "url": "https://arneelkjaer.dk/ordbog.html#lokalplan"
+  },
+  {
+   "id": "mangel",
+   "ord": "Mangel",
+   "forklaring": "Når det udførte arbejde ikke svarer til det aftalte, fx i kvalitet eller funktion.",
+   "url": "https://arneelkjaer.dk/ordbog.html#mangel"
+  },
+  {
+   "id": "opp",
+   "ord": "OPP",
+   "forklaring": "Offentlig-privat partnerskab, hvor en privat partner projekterer, bygger, finansierer og driver en bygning.",
+   "url": "https://arneelkjaer.dk/ordbog.html#opp"
+  },
+  {
+   "id": "partnering",
+   "ord": "Partnering",
+   "forklaring": "Samarbejdsform med tidligt samarbejde, fælles mål og åben økonomi mellem byggeriets parter.",
+   "url": "https://arneelkjaer.dk/ordbog.html#partnering"
+  },
+  {
+   "id": "pcb",
+   "ord": "PCB",
+   "forklaring": "Miljøskadeligt stof, der kan findes i fuger, termoruder og maling fra især 1950'erne til 1970'erne.",
+   "url": "https://arneelkjaer.dk/ordbog.html#pcb"
+  },
+  {
+   "id": "projektforslag",
+   "ord": "Projektforslag",
+   "forklaring": "Projektfase, hvor løsningerne fastlægges, og der ofte søges byggetilladelse.",
+   "url": "https://arneelkjaer.dk/ordbog.html#projektforslag"
+  },
+  {
+   "id": "risikoklasse",
+   "ord": "Risikoklasse",
+   "forklaring": "Beskriver bygningens brandrisiko ud fra anvendelse, højde, antal etager og personer.",
+   "url": "https://arneelkjaer.dk/ordbog.html#risikoklasse"
+  },
+  {
+   "id": "statiker",
+   "ord": "Certificeret statiker",
+   "forklaring": "Ingeniør, der er certificeret til at udarbejde eller kontrollere statisk dokumentation i konstruktionsklasse 3 og 4.",
+   "url": "https://arneelkjaer.dk/ordbog.html#statiker"
+  },
+  {
+   "id": "servitut",
+   "ord": "Servitut",
+   "forklaring": "Tinglyst rettighed eller begrænsning på en ejendom, fx byggelinjer, vejret eller forbud mod bestemte anvendelser.",
+   "url": "https://arneelkjaer.dk/ordbog.html#servitut"
+  },
+  {
+   "id": "tdd",
+   "ord": "Teknisk due diligence (TDD)",
+   "forklaring": "Teknisk undersøgelse af en ejendom før køb.",
+   "url": "https://arneelkjaer.dk/ordbog.html#tdd"
+  },
+  {
+   "id": "tilstandsrapport",
+   "ord": "Tilstandsrapport",
+   "forklaring": "Rapport om en privat boligs synlige skader udarbejdet af en beskikket byggesagkyndig ved salg.",
+   "url": "https://arneelkjaer.dk/ordbog.html#tilstandsrapport"
+  },
+  {
+   "id": "totalentreprise",
+   "ord": "Totalentreprise",
+   "forklaring": "Entrepriseform, hvor én totalentreprenør står for både projektering og udførelse.",
+   "url": "https://arneelkjaer.dk/ordbog.html#totalentreprise"
+  },
+  {
+   "id": "totalraadgiver",
+   "ord": "Totalrådgiver",
+   "forklaring": "Rådgiver, der påtager sig hele rådgivningen, fx både arkitekt- og ingeniørdelen.",
+   "url": "https://arneelkjaer.dk/ordbog.html#totalraadgiver"
+  },
+  {
+   "id": "udbud",
+   "ord": "Udbud",
+   "forklaring": "Processen, hvor en opgave sendes ud til tilbudsgivere på et fælles grundlag.",
+   "url": "https://arneelkjaer.dk/ordbog.html#udbud"
+  },
+  {
+   "id": "uvaerdi",
+   "ord": "U-værdi",
+   "forklaring": "Mål for, hvor meget varme der slipper igennem en bygningsdel. Jo lavere U-værdi, jo bedre isolerer den.",
+   "url": "https://arneelkjaer.dk/ordbog.html#uvaerdi"
+  },
+  {
+   "id": "aarseftersyn",
+   "ord": "Årseftersyn",
+   "forklaring": "Gennemgang af byggeriet et og fem år efter aflevering for at finde mangler, der er opstået eller opdaget siden.",
+   "url": "https://arneelkjaer.dk/ordbog.html#aarseftersyn"
+  },
+  {
+   "id": "bygherreraadgivning-t",
+   "ord": "Bygherrerådgivning",
+   "forklaring": "Rådgivning, hvor rådgiveren varetager bygherrens interesser med krav, udbud, styring og kontrol.",
+   "url": "https://arneelkjaer.dk/ordbog.html#bygherreraadgivning-t"
+  },
+  {
+   "id": "csrd",
+   "ord": "CSRD",
+   "forklaring": "EU-direktivet om virksomheders bæredygtighedsrapportering. Store virksomheder skal blandt andet rapportere efter EU-taksonomien.",
+   "url": "https://arneelkjaer.dk/ordbog.html#csrd"
+  },
+  {
+   "id": "dnsh",
+   "ord": "DNSH",
+   "forklaring": "Do No Significant Harm, \"ingen væsentlig skade\". Krav i EU-taksonomien om, at en aktivitet ikke må skade de øvrige miljømål.",
+   "url": "https://arneelkjaer.dk/ordbog.html#dnsh"
+  },
+  {
+   "id": "energiramme",
+   "ord": "Energiramme",
+   "forklaring": "Bygningsreglementets grænse for, hvor meget energi en ny bygning må bruge til drift pr. m² pr. år.",
+   "url": "https://arneelkjaer.dk/ordbog.html#energiramme"
+  },
+  {
+   "id": "esg",
+   "ord": "ESG",
+   "forklaring": "Environmental, Social og Governance. Samlet betegnelse for miljø, sociale forhold og selskabsledelse i vurderingen af virksomheder og investeringer.",
+   "url": "https://arneelkjaer.dk/ordbog.html#esg"
+  },
+  {
+   "id": "eu-taksonomi",
+   "ord": "EU-taksonomi",
+   "forklaring": "EU-klassificeringssystem, der definerer, hvornår en aktivitet er miljømæssigt bæredygtig.",
+   "url": "https://arneelkjaer.dk/ordbog.html#eu-taksonomi"
+  },
+  {
+   "id": "geoteknik",
+   "ord": "Geoteknisk undersøgelse",
+   "forklaring": "Boringer og analyser af jordbunden, der viser, hvordan en bygning skal funderes.",
+   "url": "https://arneelkjaer.dk/ordbog.html#geoteknik"
+  },
+  {
+   "id": "jordforurening",
+   "ord": "Jordforurening",
+   "forklaring": "Forurening af jorden, fx med olie eller tungmetaller. Kortlagte grunde registreres af regionen og kan kræve særlig håndtering ved byggeri.",
+   "url": "https://arneelkjaer.dk/ordbog.html#jordforurening"
+  },
+  {
+   "id": "nzeb",
+   "ord": "NZEB",
+   "forklaring": "Nearly Zero-Energy Building, næsten energineutral bygning. EU-standard for nye bygningers energiforbrug, som bruges i EU-taksonomien.",
+   "url": "https://arneelkjaer.dk/ordbog.html#nzeb"
+  },
+  {
+   "id": "vaadrum",
+   "ord": "Vådrum",
+   "forklaring": "Rum med vand på gulv og vægge, fx badeværelser. Skal udføres efter særlige krav til tætning og fald.",
+   "url": "https://arneelkjaer.dk/ordbog.html#vaadrum"
+  },
+  {
+   "id": "well",
+   "ord": "WELL",
+   "forklaring": "Certificeringsordning, der vurderer, hvordan bygninger påvirker brugernes sundhed og trivsel, fx luft, lys og akustik.",
+   "url": "https://arneelkjaer.dk/ordbog.html#well"
+  },
+  {
+   "id": "ydelsesbeskrivelse",
+   "ord": "Ydelsesbeskrivelse",
+   "forklaring": "Branchens beskrivelse af, hvilke opgaver en rådgiver løser i hver fase. Bruges til at aftale omfanget af rådgivningen.",
+   "url": "https://arneelkjaer.dk/ordbog.html#ydelsesbeskrivelse"
+  },
+  {
+   "id": "zonestatus",
+   "ord": "Zonestatus",
+   "forklaring": "Om en grund ligger i byzone, landzone eller sommerhusområde. Afgør, hvilke regler der gælder for byggeri.",
+   "url": "https://arneelkjaer.dk/ordbog.html#zonestatus"
+  },
+  {
+   "id": "aendring",
+   "ord": "Ændringsarbejde",
+   "forklaring": "Arbejde, som bygherren kræver ændret eller tilføjet i forhold til aftalen. Afregnes normalt som ekstraarbejde.",
+   "url": "https://arneelkjaer.dk/ordbog.html#aendring"
+  },
+  {
+   "id": "oekonomisk-overslag",
+   "ord": "Økonomisk overslag",
+   "forklaring": "Et tidligt skøn over byggeriets samlede udgifter, som bliver mere præcist gennem projektets faser.",
+   "url": "https://arneelkjaer.dk/ordbog.html#oekonomisk-overslag"
+  },
+  {
+   "id": "indeklimaklasse",
+   "ord": "Indeklimaklasse",
+   "forklaring": "Kategori I–IV i standarden DS/EN 16798-1, der beskriver, hvor højt et niveau indeklimaet skal have.",
+   "url": "https://arneelkjaer.dk/ordbog.html#indeklimaklasse"
+  },
+  {
+   "id": "lar",
+   "ord": "LAR",
+   "forklaring": "Lokal afledning af regnvand. Regnvandet håndteres, hvor det falder, fx i regnbede og grøfter.",
+   "url": "https://arneelkjaer.dk/ordbog.html#lar"
+  },
+  {
+   "id": "fjernvarme",
+   "ord": "Fjernvarme",
+   "forklaring": "Opvarmning via varmt vand, der produceres centralt og ledes ud til bygningerne i rør.",
+   "url": "https://arneelkjaer.dk/ordbog.html#fjernvarme"
+  },
+  {
+   "id": "varmepumpe",
+   "ord": "Varmepumpe",
+   "forklaring": "Anlæg, der henter varme fra luft, jord eller vand og bruger el til at hæve temperaturen. Erstatter ofte olie- og gasfyr.",
+   "url": "https://arneelkjaer.dk/ordbog.html#varmepumpe"
+  },
+  {
+   "id": "funktionsafproevning",
+   "ord": "Funktionsafprøvning",
+   "forklaring": "Systematisk test af, at en teknisk installation fungerer som projekteret i alle driftssituationer.",
+   "url": "https://arneelkjaer.dk/ordbog.html#funktionsafproevning"
+  },
+  {
+   "id": "performancetest",
+   "ord": "Performancetest",
+   "forklaring": "Bygningsstyrelsens metode med testprotokoller i fem milepæle, knyttet til entreprenørens betaling.",
+   "url": "https://arneelkjaer.dk/ordbog.html#performancetest"
+  },
+  {
+   "id": "systemintegrationstest",
+   "ord": "Systemintegrationstest",
+   "forklaring": "Test af, at forbundne anlæg virker sammen, fx at brandalarmen udløser de rigtige funktioner.",
+   "url": "https://arneelkjaer.dk/ordbog.html#systemintegrationstest"
+  },
+  {
+   "id": "indregulering",
+   "ord": "Indregulering",
+   "forklaring": "Justering af luft- og vandmængder, så anlæggene leverer de projekterede værdier til hvert rum.",
+   "url": "https://arneelkjaer.dk/ordbog.html#indregulering"
+  },
+  {
+   "id": "milepael",
+   "ord": "Milepæl",
+   "forklaring": "Et fast punkt i byggeriet, hvor bestemte test skal være bestået, fx i Bygningsstyrelsens performancetest.",
+   "url": "https://arneelkjaer.dk/ordbog.html#milepael"
+  },
+  {
+   "id": "afvigelseslog",
+   "ord": "Afvigelseslog",
+   "forklaring": "Liste over fundne fejl og mangler, hvor hver afvigelse får en ansvarlig og en frist og følges, til den er lukket.",
+   "url": "https://arneelkjaer.dk/ordbog.html#afvigelseslog"
+  },
+  {
+   "id": "akkrediteret-inspektion",
+   "ord": "Akkrediteret inspektionsorgan",
+   "forklaring": "Uafhængig virksomhed, akkrediteret efter DS/EN ISO/IEC 17020, der kontrollerer brandtekniske installationer i bygninger i risikoklasse 2–4.",
+   "url": "https://arneelkjaer.dk/ordbog.html#akkrediteret-inspektion"
+  },
+  {
+   "id": "bebyggelsesprocent",
+   "ord": "Bebyggelsesprocent",
+   "forklaring": "Etagearealet i procent af grundens areal. Grænsen fastsættes i bygningsreglementet og kan være strammere i lokalplanen.",
+   "url": "https://arneelkjaer.dk/ordbog.html#bebyggelsesprocent"
+  },
+  {
+   "id": "bms",
+   "ord": "BMS",
+   "forklaring": "Building Management System. Engelsk betegnelse for CTS, bygningens centrale styrings- og overvågningssystem.",
+   "url": "https://arneelkjaer.dk/ordbog.html#bms"
+  },
+  {
+   "id": "byg-og-miljoe",
+   "ord": "Byg og Miljø",
+   "forklaring": "Den digitale løsning, hvor der søges byggetilladelse og anmeldes byggeri til kommunen.",
+   "url": "https://arneelkjaer.dk/ordbog.html#byg-og-miljoe"
+  },
+  {
+   "id": "ds3090",
+   "ord": "DS 3090",
+   "forklaring": "Dansk standard, der beskriver commissioning-processen for bygninger: faser, roller og dokumentation.",
+   "url": "https://arneelkjaer.dk/ordbog.html#ds3090"
+  },
+  {
+   "id": "ds16798",
+   "ord": "DS/EN 16798-1",
+   "forklaring": "Europæisk standard for indeklima, der blandt andet inddeler indeklimaet i kategori I–IV.",
+   "url": "https://arneelkjaer.dk/ordbog.html#ds16798"
+  },
+  {
+   "id": "efterklangstid",
+   "ord": "Efterklangstid",
+   "forklaring": "Den tid, det tager for lyd at dø ud i et rum. Lang efterklang gør tale svær at forstå, fx i klasselokaler.",
+   "url": "https://arneelkjaer.dk/ordbog.html#efterklangstid"
+  },
+  {
+   "id": "egenkontrol",
+   "ord": "Egenkontrol",
+   "forklaring": "Entreprenørens egen kontrol og dokumentation af, at arbejdet er udført korrekt og komplet. Første trin før funktionsafprøvning.",
+   "url": "https://arneelkjaer.dk/ordbog.html#egenkontrol"
+  },
+  {
+   "id": "energikonsulent",
+   "ord": "Energikonsulent",
+   "forklaring": "Certificeret fagperson, der udarbejder energimærker for bygninger.",
+   "url": "https://arneelkjaer.dk/ordbog.html#energikonsulent"
+  },
+  {
+   "id": "eurocodes",
+   "ord": "Eurocodes",
+   "forklaring": "Fælles europæiske standarder for beregning og dimensionering af bærende konstruktioner.",
+   "url": "https://arneelkjaer.dk/ordbog.html#eurocodes"
+  },
+  {
+   "id": "faldstamme",
+   "ord": "Faldstamme",
+   "forklaring": "Lodret afløbsrør, der fører spildevand fra etagerne ned til kloakken. Udskiftning er en stor renoveringsopgave i ældre ejendomme.",
+   "url": "https://arneelkjaer.dk/ordbog.html#faldstamme"
+  },
+  {
+   "id": "fremloeb",
+   "ord": "Fremløbstemperatur",
+   "forklaring": "Temperaturen på det vand, der sendes ud i varmeanlægget. Lave fremløbstemperaturer giver bedre effektivitet, især med varmepumper.",
+   "url": "https://arneelkjaer.dk/ordbog.html#fremloeb"
+  },
+  {
+   "id": "fundering",
+   "ord": "Fundering",
+   "forklaring": "Måden, en bygning er grundlagt på, fx med stribefundamenter, punktfundamenter eller pæle, valgt ud fra jordbunden.",
+   "url": "https://arneelkjaer.dk/ordbog.html#fundering"
+  },
+  {
+   "id": "funktionsbeskrivelse",
+   "ord": "Funktionsbeskrivelse",
+   "forklaring": "Beskrivelse af, hvordan anlæg og styring skal fungere i alle driftssituationer. Grundlaget for at teste CTS.",
+   "url": "https://arneelkjaer.dk/ordbog.html#funktionsbeskrivelse"
+  },
+  {
+   "id": "hoejdegraenseplan",
+   "ord": "Højdegrænseplan",
+   "forklaring": "Skrå flade, der udgår fra skel eller vej, og som bebyggelsen ikke må gå igennem.",
+   "url": "https://arneelkjaer.dk/ordbog.html#hoejdegraenseplan"
+  },
+  {
+   "id": "legionella",
+   "ord": "Legionella",
+   "forklaring": "Bakterie, der kan formere sig i lunkent vand i brugsvandsanlæg og give lungebetændelse. Forebygges med tilstrækkeligt høje vandtemperaturer.",
+   "url": "https://arneelkjaer.dk/ordbog.html#legionella"
+  },
+  {
+   "id": "limtrae",
+   "ord": "Limtræ",
+   "forklaring": "Bjælker af træ, der er limet sammen af tynde lameller. Stærkt og formstabilt og bruges fx til store spænd og nye bjælker ved fjernelse af vægge.",
+   "url": "https://arneelkjaer.dk/ordbog.html#limtrae"
+  },
+  {
+   "id": "massivtrae",
+   "ord": "Massivtræ (CLT)",
+   "forklaring": "Krydslimede træplader, der bruges til vægge og dæk. Har et lavere klimaaftryk end beton og bruges også i højere bygninger.",
+   "url": "https://arneelkjaer.dk/ordbog.html#massivtrae"
+  },
+  {
+   "id": "milepaelsbetaling",
+   "ord": "Milepælsbetaling",
+   "forklaring": "Betaling, der først frigives, når testene i en bestemt milepæl er bestået, som i Bygningsstyrelsens performancetest.",
+   "url": "https://arneelkjaer.dk/ordbog.html#milepaelsbetaling"
+  },
+  {
+   "id": "pendling",
+   "ord": "Pendling",
+   "forklaring": "Når en reguleret værdi, fx temperatur eller tryk, svinger frem og tilbage om setpunktet i stedet for at falde til ro. Giver træk, støj og energispild.",
+   "url": "https://arneelkjaer.dk/ordbog.html#pendling"
+  },
+  {
+   "id": "pi-diagram",
+   "ord": "PI-diagram",
+   "forklaring": "Diagram over et anlægs rør, komponenter og målepunkter. Bruges ved projektering, test og drift.",
+   "url": "https://arneelkjaer.dk/ordbog.html#pi-diagram"
+  },
+  {
+   "id": "proevedrift",
+   "ord": "Prøvedrift",
+   "forklaring": "Periode, hvor bygningen drives under virkelige forhold for at vise, at den præsterer som forudsat. Sidste milepæl i performancetesten.",
+   "url": "https://arneelkjaer.dk/ordbog.html#proevedrift"
+  },
+  {
+   "id": "privat-faellesvej",
+   "ord": "Privat fællesvej",
+   "forklaring": "Vej, som grundejerne selv vedligeholder, mens kommunen fører tilsyn som vejmyndighed.",
+   "url": "https://arneelkjaer.dk/ordbog.html#privat-faellesvej"
+  },
+  {
+   "id": "sel",
+   "ord": "SEL-værdi",
+   "forklaring": "Specifikt elforbrug til lufttransport. Viser, hvor energieffektivt et ventilationsanlæg flytter luften. Jo lavere, jo bedre.",
+   "url": "https://arneelkjaer.dk/ordbog.html#sel"
+  },
+  {
+   "id": "separatkloak",
+   "ord": "Separatkloakering",
+   "forklaring": "Kloaksystem, hvor spildevand og regnvand ledes i hver sin ledning, så regnvandet ikke belaster rensningsanlægget.",
+   "url": "https://arneelkjaer.dk/ordbog.html#separatkloak"
+  },
+  {
+   "id": "setpunkt",
+   "ord": "Setpunkt",
+   "forklaring": "Den ønskede værdi, fx en rumtemperatur eller et tryk, som styringen skal holde.",
+   "url": "https://arneelkjaer.dk/ordbog.html#setpunkt"
+  },
+  {
+   "id": "skybrud",
+   "ord": "Skybrud",
+   "forklaring": "Meget kraftig regn på kort tid. DMI definerer skybrud som mere end 15 mm regn på 30 minutter.",
+   "url": "https://arneelkjaer.dk/ordbog.html#skybrud"
+  },
+  {
+   "id": "tilgaengelighed",
+   "ord": "Tilgængelighed",
+   "forklaring": "Krav om, at bygninger kan bruges af alle, også personer med nedsat funktionsevne, fx med niveaufri adgang og elevatorer.",
+   "url": "https://arneelkjaer.dk/ordbog.html#tilgaengelighed"
+  },
+  {
+   "id": "tredjepartskontrol",
+   "ord": "Tredjepartskontrol",
+   "forklaring": "Uafhængig kontrol af den certificerede rådgivers arbejde. Krav i konstruktionsklasse 4 og brandklasse 4.",
+   "url": "https://arneelkjaer.dk/ordbog.html#tredjepartskontrol"
+  },
+  {
+   "id": "udstykning",
+   "ord": "Udstykning",
+   "forklaring": "Opdeling af en grund i flere selvstændige matrikler. Udføres af en landinspektør.",
+   "url": "https://arneelkjaer.dk/ordbog.html#udstykning"
+  },
+  {
+   "id": "varmegenvinding",
+   "ord": "Varmegenvinding",
+   "forklaring": "Genbrug af varmen i udsugningsluften til at forvarme den friske luft, så ventilationen giver mindre varmetab.",
+   "url": "https://arneelkjaer.dk/ordbog.html#varmegenvinding"
+  },
+  {
+   "id": "fat",
+   "ord": "FAT",
+   "forklaring": "Factory Acceptance Test. Test af komponenter og anlæg hos leverandøren, før de leveres til byggepladsen.",
+   "url": "https://arneelkjaer.dk/ordbog.html#fat"
+  },
+  {
+   "id": "sat",
+   "ord": "SAT",
+   "forklaring": "Site Acceptance Test. Kontrol af et anlæg på byggepladsen, når det er monteret og tilsluttet.",
+   "url": "https://arneelkjaer.dk/ordbog.html#sat"
+  },
+  {
+   "id": "sit",
+   "ord": "SIT",
+   "forklaring": "System Integration Test. Test af, at forbundne anlæg virker sammen. Kaldes også systemintegrationstest.",
+   "url": "https://arneelkjaer.dk/ordbog.html#sit"
+  },
+  {
+   "id": "ks",
+   "ord": "Kvalitetssikring (KS)",
+   "forklaring": "De systematiske aktiviteter, der skal sikre, at byggeriet lever op til kravene, fx kontroller efter en KS-plan og dokumentation af dem.",
+   "url": "https://arneelkjaer.dk/ordbog.html#ks"
+  },
+  {
+   "id": "ks-plan",
+   "ord": "KS-plan",
+   "forklaring": "Entreprenørens plan for kvalitetssikringen. Bruges ofte om det samme som kontrolplanen.",
+   "url": "https://arneelkjaer.dk/ordbog.html#ks-plan"
+  },
+  {
+   "id": "klarmelding",
+   "ord": "Klarmelding",
+   "forklaring": "Entreprenørens meddelelse om, at et anlæg er klar til test. En klarmelding for tidligt er en hyppig årsag til, at test ikke bestås.",
+   "url": "https://arneelkjaer.dk/ordbog.html#klarmelding"
+  },
+  {
+   "id": "udbudskontrolplan",
+   "ord": "Udbudskontrolplan",
+   "forklaring": "Rådgiverens beskrivelse af de kontroller, entreprenøren mindst skal udføre. Indgår i udbudsmaterialet.",
+   "url": "https://arneelkjaer.dk/ordbog.html#udbudskontrolplan"
+  },
+  {
+   "id": "kontrolplan",
+   "ord": "Kontrolplan",
+   "forklaring": "Entreprenørens konkrete plan for modtage-, udførelses- og slutkontrol, bygget på udbudskontrolplanen.",
+   "url": "https://arneelkjaer.dk/ordbog.html#kontrolplan"
+  },
+  {
+   "id": "modtagekontrol",
+   "ord": "Modtagekontrol",
+   "forklaring": "Kontrol af materialer og komponenter ved levering, før de bygges ind.",
+   "url": "https://arneelkjaer.dk/ordbog.html#modtagekontrol"
+  },
+  {
+   "id": "udfoerelseskontrol",
+   "ord": "Udførelseskontrol",
+   "forklaring": "Kontrol af arbejdet undervejs, især det, der skjules eller har betydning for de næste fag.",
+   "url": "https://arneelkjaer.dk/ordbog.html#udfoerelseskontrol"
+  },
+  {
+   "id": "slutkontrol",
+   "ord": "Slutkontrol",
+   "forklaring": "Kontrol af det færdige arbejde, for installationer fx trykprøvning, indregulering og funktionsafprøvning.",
+   "url": "https://arneelkjaer.dk/ordbog.html#slutkontrol"
+  },
+  {
+   "id": "projektgennemgang",
+   "ord": "Projektgennemgang",
+   "forklaring": "Møde før arbejdet starter, hvor rådgiver og entreprenør gennemgår projekt, kontrolplan og risici.",
+   "url": "https://arneelkjaer.dk/ordbog.html#projektgennemgang"
+  },
+  {
+   "id": "projekteringskontrol",
+   "ord": "Projekteringskontrol",
+   "forklaring": "Rådgivernes egen kontrol af projektet, fx tværfaglig koordinering og gennemgang af tegninger.",
+   "url": "https://arneelkjaer.dk/ordbog.html#projekteringskontrol"
+  },
+  {
+   "id": "tilsynsplan",
+   "ord": "Tilsynsplan",
+   "forklaring": "Fagtilsynets plan for, hvilke stikprøver og tilsyn der føres på byggepladsen.",
+   "url": "https://arneelkjaer.dk/ordbog.html#tilsynsplan"
+  },
+  {
+   "id": "tilsynsrapport",
+   "ord": "Tilsynsrapport",
+   "forklaring": "Fagtilsynets dokumentation af en kontrol på pladsen med resultat, bemærkninger og eventuelle afvigelser.",
+   "url": "https://arneelkjaer.dk/ordbog.html#tilsynsrapport"
+  },
+  {
+   "id": "kontrolskema",
+   "ord": "Kontrolskema",
+   "forklaring": "Skema, hvor en kontrol registreres med nummer, placering, resultat, fotos og underskrift.",
+   "url": "https://arneelkjaer.dk/ordbog.html#kontrolskema"
+  },
+  {
+   "id": "ks-dokumentation",
+   "ord": "KS-dokumentation",
+   "forklaring": "Den samlede dokumentation for kvalitetssikringen, der overdrages ved aflevering.",
+   "url": "https://arneelkjaer.dk/ordbog.html#ks-dokumentation"
+  },
+  {
+   "id": "vaerdibyg",
+   "ord": "Værdibyg",
+   "forklaring": "Fælles udviklingsprojekt mellem byggeriets organisationer, der udgiver gratis vejledninger om bedre byggeprocesser.",
+   "url": "https://arneelkjaer.dk/ordbog.html#vaerdibyg"
+  },
+  {
+   "id": "bygherreforeningen",
+   "ord": "Bygherreforeningen",
+   "forklaring": "Interesseorganisation for professionelle bygherrer. Er med bag Værdibyg.",
+   "url": "https://arneelkjaer.dk/ordbog.html#bygherreforeningen"
+  },
+  {
+   "id": "foergennemgang",
+   "ord": "Før-gennemgang",
+   "forklaring": "Struktureret gennemgang mellem parterne før den formelle aflevering, så mangler kan udbedres i tide. Anbefales af Værdibyg.",
+   "url": "https://arneelkjaer.dk/ordbog.html#foergennemgang"
+  },
+  {
+   "id": "afleveringsforretning",
+   "ord": "Afleveringsforretning",
+   "forklaring": "Det formelle møde, hvor byggeriet afleveres, og mangler noteres i en mangelliste.",
+   "url": "https://arneelkjaer.dk/ordbog.html#afleveringsforretning"
+  },
+  {
+   "id": "mangelliste",
+   "ord": "Mangelliste",
+   "forklaring": "Liste over de mangler, der er fundet ved afleveringen, med placering, beskrivelse og frist for udbedring.",
+   "url": "https://arneelkjaer.dk/ordbog.html#mangelliste"
+  },
+  {
+   "id": "foerstegangsproduktion",
+   "ord": "Førstegangsproduktion",
+   "forklaring": "Referenceudførelse af et gentaget eller synligt arbejde, som parterne godkender, før resten udføres.",
+   "url": "https://arneelkjaer.dk/ordbog.html#foerstegangsproduktion"
+  },
+  {
+   "id": "tilsynsnotat",
+   "ord": "Tilsynsnotat",
+   "forklaring": "Fagtilsynets notat fra et tilsyn med placering, tidspunkt, vurdering og henvisning til projektets krav.",
+   "url": "https://arneelkjaer.dk/ordbog.html#tilsynsnotat"
+  },
+  {
+   "id": "aendringslog",
+   "ord": "Ændringslog",
+   "forklaring": "Oversigt over aftalte ændringer i projektet, fx fra projektgennemgangen.",
+   "url": "https://arneelkjaer.dk/ordbog.html#aendringslog"
+  },
+  {
+   "id": "praekvalifikation",
+   "ord": "Prækvalifikation",
+   "forklaring": "Udvælgelse af de virksomheder, der får lov at afgive tilbud, før selve udbuddet.",
+   "url": "https://arneelkjaer.dk/ordbog.html#praekvalifikation"
+  },
+  {
+   "id": "ikt",
+   "ord": "IKT",
+   "forklaring": "Informations- og kommunikationsteknologi. Den måde, information skabes, deles og overdrages på i byggeriet.",
+   "url": "https://arneelkjaer.dk/ordbog.html#ikt"
+  },
+  {
+   "id": "strategisk-ikt",
+   "ord": "Strategisk IKT",
+   "forklaring": "Bygherrens IKT på tværs af organisation og portefølje: informationskrav, standarder, klassifikation og datamodel.",
+   "url": "https://arneelkjaer.dk/ordbog.html#strategisk-ikt"
+  },
+  {
+   "id": "ikt-bekendtgoerelsen",
+   "ord": "IKT-bekendtgørelsen",
+   "forklaring": "Regler om brug af IKT i offentligt byggeri over 5 mio. kr. (statsligt) og 20 mio. kr. (kommunalt og regionalt).",
+   "url": "https://arneelkjaer.dk/ordbog.html#ikt-bekendtgoerelsen"
+  },
+  {
+   "id": "ikt-aftale",
+   "ord": "IKT-aftale",
+   "forklaring": "Bilag til kontrakten, der fastlægger IKT-samarbejdet i et projekt.",
+   "url": "https://arneelkjaer.dk/ordbog.html#ikt-aftale"
+  },
+  {
+   "id": "ikt-specifikation",
+   "ord": "IKT-specifikation",
+   "forklaring": "Bilag, der beskriver de konkrete IKT-krav i projektet, fx modeller, klassifikation, formater og digital aflevering.",
+   "url": "https://arneelkjaer.dk/ordbog.html#ikt-specifikation"
+  },
+  {
+   "id": "ikt-koordinator",
+   "ord": "IKT-koordinator",
+   "forklaring": "Den person, der organiserer og dokumenterer IKT-anvendelsen i et projekt og administrerer projektwebben.",
+   "url": "https://arneelkjaer.dk/ordbog.html#ikt-koordinator"
+  },
+  {
+   "id": "ifc",
+   "ord": "IFC",
+   "forklaring": "Åbent filformat til udveksling af bygningsmodeller mellem forskellige programmer.",
+   "url": "https://arneelkjaer.dk/ordbog.html#ifc"
+  },
+  {
+   "id": "ccs",
+   "ord": "CCS",
+   "forklaring": "Cuneco Classification System. Dansk klassifikationssystem for bygningsdele og byggeobjekter.",
+   "url": "https://arneelkjaer.dk/ordbog.html#ccs"
+  },
+  {
+   "id": "iso19650",
+   "ord": "ISO 19650",
+   "forklaring": "International standard for informationsstyring med bygningsmodeller gennem hele bygningens livscyklus.",
+   "url": "https://arneelkjaer.dk/ordbog.html#iso19650"
+  },
+  {
+   "id": "projektweb",
+   "ord": "Projektweb",
+   "forklaring": "Fælles digitalt system, hvor projektets parter deler og arkiverer information.",
+   "url": "https://arneelkjaer.dk/ordbog.html#projektweb"
+  },
+  {
+   "id": "faellesmodel",
+   "ord": "Fællesmodel",
+   "forklaring": "Samling af fagmodellerne i én model, der bruges til koordinering og kollisionskontrol.",
+   "url": "https://arneelkjaer.dk/ordbog.html#faellesmodel"
+  },
+  {
+   "id": "digital-aflevering",
+   "ord": "Digital aflevering",
+   "forklaring": "Aflevering af data om det færdige byggeri i digital form til brug i driften.",
+   "url": "https://arneelkjaer.dk/ordbog.html#digital-aflevering"
+  },
+  {
+   "id": "dkv-plan",
+   "ord": "DKV-plan",
+   "forklaring": "Drift-, kontrol- og vedligeholdelsesplan for bygningens brandsikring. Skal foreligge ved færdigmelding.",
+   "url": "https://arneelkjaer.dk/ordbog.html#dkv-plan"
+  },
+  {
+   "id": "stikproevekontrol",
+   "ord": "Stikprøvekontrol",
+   "forklaring": "Kommunens kontrol af 10 % af de byggesager, hvor der er givet ibrugtagningstilladelse, jf. BR18 § 46.",
+   "url": "https://arneelkjaer.dk/ordbog.html#stikproevekontrol"
+  },
+  {
+   "id": "delvis-ibrugtagning",
+   "ord": "Delvis ibrugtagning",
+   "forklaring": "Ibrugtagning af en del af et byggeri, før resten er færdigt. Kræver aftale med kommunen.",
+   "url": "https://arneelkjaer.dk/ordbog.html#delvis-ibrugtagning"
+  },
+  {
+   "id": "byggeskadeforsikring",
+   "ord": "Byggeskadeforsikring",
+   "forklaring": "Forsikring, der dækker byggeskader i visse typer boligbyggeri. Kravet udfases: det gælder kun byggesager, hvor der er søgt byggetilladelse før 1. januar 2027, og her skal dokumentationen indsendes ved færdigmelding.",
+   "url": "https://arneelkjaer.dk/ordbog.html#byggeskadeforsikring"
+  },
+  {
+   "id": "taethedsproevning",
+   "ord": "Tæthedsprøvning",
+   "forklaring": "Måling af, hvor tæt bygningens klimaskærm er, fx efter DS/EN ISO 9972. Indgår i dokumentationen af energikravene.",
+   "url": "https://arneelkjaer.dk/ordbog.html#taethedsproevning"
+  },
+  {
+   "id": "bbr-meddelelse",
+   "ord": "BBR-meddelelse",
+   "forklaring": "Udskrift af de oplysninger, der er registreret om en ejendom i BBR. Bør tjekkes efter ibrugtagning.",
+   "url": "https://arneelkjaer.dk/ordbog.html#bbr-meddelelse"
+  },
+  {
+   "id": "paragraf-40",
+   "ord": "BR18 § 40",
+   "forklaring": "Bygningsreglementets bestemmelse om afslutning af byggesag: færdigmelding, dokumentation og oplysninger til BBR.",
+   "url": "https://arneelkjaer.dk/ordbog.html#paragraf-40"
+  }
+ ]
+}

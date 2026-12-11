@@ -1,0 +1,13 @@
+{
+ "kilde": "https://arneelkjaer.dk",
+ "genereret": "2026-12-11",
+ "licens": "Fri brug med kildeangivelse (Rådgiverguiden, arneelkjaer.dk)",
+ "endpoints": [
+  "https://arneelkjaer.dk/api/nyheder.json",
+  "https://arneelkjaer.dk/api/ordbog.json",
+  "https://arneelkjaer.dk/api/hurtige-svar.json",
+  "https://arneelkjaer.dk/api/sider.json",
+  "https://arneelkjaer.dk/api/lovforslag.json"
+ ],
+ "beskrivelse": "Åbne JSON-data fra Rådgiverguiden. Opdateres, hver gang sitet bygges."
+}

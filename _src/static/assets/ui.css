@@ -1,0 +1,174 @@
+/* Fælles brugervenlighed for alle sider */
+.ico{width:24px;height:24px;flex:none;vertical-align:middle}
+.ico-sm{width:18px;height:18px}
+.ico-badge{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;
+  background:var(--accent-soft);color:var(--accent-ink);flex:none}
+.ico-badge .ico{width:24px;height:24px}
+
+/* Spring-til-indhold for tastatur og skærmlæsere */
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px;color:#fff}
+
+/* Tydelig fokus ved tastaturnavigation */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* Ankre lander under den faste menu */
+section,article h2{scroll-margin-top:80px}
+
+/* Læse-fremskridt øverst */
+.readbar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);z-index:20;transition:width .1s linear}
+
+/* Til toppen-knap */
+.totop{position:fixed;right:16px;bottom:16px;z-index:20;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 4px 14px rgba(16,24,40,.12);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{border-color:var(--accent);color:var(--accent-ink)}
+
+/* Overskrift med ikon */
+.h-ico{display:flex;align-items:center;gap:12px}
+.h-ico .ico-badge{width:40px;height:40px;border-radius:10px}
+
+/* Info-boks med ikon */
+.callout{display:flex;gap:14px;align-items:flex-start}
+.callout > .ico{color:var(--accent-ink);margin-top:3px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+
+/* ---------- Hovedmenu (alle sider) ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:nowrap}
+.brand{white-space:nowrap}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.menu-btn .mb-close{display:none}
+.menu-btn[aria-expanded="true"] .mb-open{display:none}
+.menu-btn[aria-expanded="true"] .mb-close{display:inline-flex}
+.menu-btn span{display:inline-flex}
+.mainnav ul{list-style:none;margin:0;padding:0}
+.mn-top{display:flex;align-items:center;gap:4px}
+.mn-trigger,.mn-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--muted);font:500 15px "IBM Plex Sans",sans-serif;text-decoration:none;cursor:pointer}
+.mn-trigger:hover,.mn-link:hover,.mn-trigger[aria-expanded="true"]{background:var(--tint);color:var(--ink)}
+.mn-link[aria-current="page"],.mn-trigger.is-active{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+.mn-ico{width:20px;height:20px;color:var(--accent-ink)}
+.chev{width:16px;height:16px;transition:transform .15s}
+.mn-trigger[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.has-panel{position:static}
+.mn-panel{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(16,24,40,.10);padding:24px max(16px,calc((100vw - 1120px)/2 + 16px));grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;max-height:calc(100vh - 80px);overflow-y:auto}
+.mn-panel.open,html:not(.js) .has-panel:focus-within .mn-panel{display:grid}
+.mn-h{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mn-col ul{display:grid;grid-template-columns:1fr;gap:2px}
+.mn-item{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.mn-item:hover{background:var(--tint);color:var(--ink)}
+.mn-item[aria-current="page"]{background:var(--accent-soft)}
+.mn-item strong{display:block;font-size:15px;line-height:1.3}
+.mn-item small{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.mn-item .ico-badge{width:40px;height:40px;border-radius:10px}
+
+@media (max-width:1000px){ .mn-panel{gap:12px 16px} .mn-item small{display:none} }
+
+@media (max-width:860px){
+  .menu-btn{display:inline-flex}
+  .mainnav{display:none;position:fixed;left:0;right:0;top:61px;bottom:0;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 16px 32px;border-top:1px solid var(--line)}
+  .mainnav.open{display:block}
+  html:not(.js) .mainnav{display:block;position:static;padding:0 0 12px;border:0}
+  html:not(.js) .topbar .wrap{flex-wrap:wrap}
+  .mn-top{flex-direction:column;align-items:stretch;gap:0}
+  .mn-top > li{border-bottom:1px solid var(--line)}
+  .mn-trigger{display:none}
+  .mn-panel{display:block;position:static;box-shadow:none;border:0;padding:8px 0}
+  .mn-col{margin-bottom:12px}
+  .mn-col ul{grid-template-columns:1fr}
+  .mn-item{padding:10px 4px;min-height:56px}
+  .mn-link{width:100%;min-height:56px;padding:0 4px;font-size:17px;color:var(--ink);border-radius:0}
+  .mn-link[aria-current="page"]{box-shadow:none;color:var(--accent-ink)}
+  body.menu-open{overflow:hidden}
+}
+
+/* Annonce i sidebar: ligger over den faste indholdsfortegnelse, aldrig i en flydende boks */
+.ad-side{margin:0 0 24px}
+@media (max-width:900px){.ad-side{margin:24px 0}}
+.ad{clear:both}
+
+/* ---------- Layout-rettelser efter skærmtest ---------- */
+/* Lange danske sammensatte ord må brydes på smalle skærme */
+article, main, .nf, .panel, .card, .node, .fnode, .hub a, .smap a, .mn-item, td, th, .ilist, .milestones, .levels, .callout{overflow-wrap:break-word}
+/* Orddeling kun i smalle kolonner, ikke i brødtekst */
+td, th, .mn-item small, .smap small, .levels p, .grid6 .mini{-webkit-hyphens:auto;hyphens:auto}
+/* Gitre må aldrig blive bredere end skærmen */
+.focus{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.nodes,.grid,.related,.hub,.kk{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.smap{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.levels,.grid6,.result{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.lks{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+/* FAQ: hele overskriften er en stor trykflade */
+details{padding:0 18px}
+summary{min-height:48px;padding:12px 0}
+details[open]{padding-bottom:14px}
+details p{margin-top:0}
+/* Små skærme */
+@media (max-width:360px){
+  .wrap{padding-left:12px;padding-right:12px}
+  .layout{padding-left:12px;padding-right:12px}
+  h1{font-size:28px}
+  .fnode{padding:16px;gap:12px}
+  .brand{font-size:17px}
+  .menu-btn{padding:0 10px}
+}
+
+/* Flex-elementer må krympe, så lange ord kan brydes */
+.ilist li > div, .steps2 li > div, .milestones li > div, .mn-item > span, .smap a > span, .fnode > div, .cxtrail a > span:last-child{min-width:0}
+article, main, .nf{overflow-wrap:anywhere}
+.ilist,.steps2,.milestones{grid-template-columns:minmax(0,1fr)}
+.callout > div{min-width:0}
+.mn-link.mn-cta{color:var(--accent-ink);font-weight:600}
+@media (min-width:861px){.mn-link.mn-cta{background:var(--accent-soft)}.mn-link.mn-cta:hover{background:#DCE9FB}}
+@media (min-width:861px) and (max-width:1060px){.mn-link .mn-ico{display:none}.mn-trigger .mn-ico{display:none}.mn-link,.mn-trigger{padding:0 9px}}
+
+/* ---------- Byggesagstjek (forsiden) ---------- */
+.bt{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06);overflow:hidden}
+.bt-head{padding:20px 20px 4px;background:var(--accent-soft)}
+.bt-head h2{margin:0 0 6px;display:flex;align-items:center;gap:12px}
+.bt-head p{margin:0 0 14px;color:var(--ink)}
+.bt-q{padding:8px 20px 4px;display:grid;gap:4px}
+.bt-fs{border:0;padding:12px 0;margin:0;border-bottom:1px solid var(--line);min-width:0}
+.bt-fs legend{display:flex;align-items:center;gap:10px;font-weight:600;padding:0;margin-bottom:10px}
+.bt-fs legend small{font-weight:400;color:var(--muted)}
+.bt-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.bt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:8px}
+.bt-opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px;line-height:1.35;background:#fff}
+.bt-opt:hover{border-color:var(--accent)}
+.bt-opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.bt-opt input{width:18px;height:18px;flex:none;accent-color:var(--accent);margin:0}
+.bt-out{padding:16px 20px 20px;background:var(--tint);border-top:1px solid var(--line)}
+.bt-wait{margin:0;color:var(--muted)}
+.bt-sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:4px}
+.bt-sum strong{font-size:18px;margin-right:4px}
+.bt-tag{display:inline-block;flex:none;font-size:12px;font-weight:600;letter-spacing:.02em;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.bt-tag.krav{background:#FDECEC;color:#9B1C1C}
+.bt-tag.anb{background:#EAF2FD;color:#1559B3}
+.bt-tag.vej{background:#FFF4DB;color:#7A4D00}
+.bt-fase{font-size:16px;margin:18px 0 8px}
+.bt-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bt-list li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.bt-list li > div{min-width:0}
+.bt-list .bt-tag{min-width:78px;text-align:center;margin-top:2px}
+.bt-list strong{display:block;font-size:16px}
+.bt-list p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.bt-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.bt-btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--accent);background:#fff;color:var(--accent-ink);font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.bt-btn:first-child{background:var(--accent);color:#fff}
+.bt-ok{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.bt-note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.bt-by{font-size:13px;color:var(--muted);margin:0 0 12px}
+@media (max-width:480px){.bt-list li{flex-direction:column;gap:6px}.bt-head,.bt-q,.bt-out{padding-left:14px;padding-right:14px}}
+@media print{
+  body.bt-printing *{visibility:hidden}
+  body.bt-printing .bt-out, body.bt-printing .bt-out *{visibility:visible}
+  body.bt-printing .bt-out{position:absolute;left:0;top:0;width:100%;background:#fff;border:0}
+  body.bt-printing .bt-act{display:none}
+}
+
+/* Logo: fælles for alle sider (også sider uden article.css) */
+.brand{font:600 18px/1 "IBM Plex Serif",Georgia,serif;color:var(--ink);text-decoration:none}
+.brand span{color:var(--accent)}

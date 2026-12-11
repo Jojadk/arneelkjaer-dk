@@ -1,0 +1,63 @@
+# Bygger Rådgiverguiden fra TypeScript-kilden i _src/ og committer den færdige HTML til roden,
+# som GitHub Pages udgiver. Kører ved ændringer i _src/, to gange om ugen (status på lovforslag)
+# og manuelt fra fanen Actions.
+name: Byg sitet
+
+on:
+  push:
+    branches: [main]
+    paths: ['_src/**', '.github/workflows/build.yml']
+  schedule:
+    - cron: '17 5 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: _src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: _src/package-lock.json
+      - run: npm ci
+      - name: Hent status på lovforslag fra Folketinget
+        run: npm run fetch
+      - name: Typetjek
+        run: npm run typecheck
+      - name: Byg
+        run: npm run build
+      - name: Commit ændringer
+        id: commit
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Ingen ændringer."
+          else
+            git commit -m "Byg sitet [skip ci]"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      # Pushes fra Actions starter ikke selv en Pages-build, så den bestilles her.
+      - name: Bestil GitHub Pages-build
+        if: steps.commit.outputs.changed == 'true'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Kunne ikke bestille Pages-build"

@@ -1010,9 +1010,7 @@
     <div class="kicker">Opslag</div>
     <h1>Ordbog over byggeord</h1>
     <p class="lead">Byggeriet er fuldt af forkortelser og fagudtryk. Søg, eller vælg et bogstav, og få en kort forklaring på almindeligt dansk.</p>
-    <p class="meta" style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:14px;font-size:14px;color:var(--muted)"><span style="display:inline-flex;gap:6px;align-items:center"><svg class="ico ico-sm" aria-hidden="true"><use href="/assets/icons.svg#i-calendar"/></svg>Opdateret 11. december 2026</span><span style="display:inline-flex;gap:6px;align-items:center"><svg class="ico ico-sm" aria-hidden="true"><use href="/assets/icons.svg#i-users"/></svg>Redaktør: <a href="/om-os/#redaktion">Jonas Nørgaard</a></span></p>
-    
-    
+    <p class="meta" style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center"><span style="display:inline-flex;gap:6px;align-items:center"><svg class="ico ico-sm" aria-hidden="true"><use href="/assets/icons.svg#i-calendar"/></svg>Opdateret 11. december 2026</span><span style="display:inline-flex;gap:6px;align-items:center"><svg class="ico ico-sm" aria-hidden="true"><use href="/assets/icons.svg#i-users"/></svg>Redaktør: <a href="/om-os/#redaktion">Jonas Nørgaard</a></span></p>
   </div>
 </header>
 
@@ -1026,7 +1024,6 @@
 
 <div class="wrap layout">
 <article id="indhold" tabindex="-1">
-
   <div class="gl-search">
     <label for="glq">Søg i ordbogen</label>
     <div class="gl-field">
@@ -1188,30 +1185,6 @@
   </dl>
   <p class="gl-empty" id="glempty" hidden>Ingen ord matcher din søgning.</p>
 
-<script>
-(function(){
-  var items=[].slice.call(document.querySelectorAll('#gl .gl-item'));
-  var coll=new Intl.Collator('da');
-  items.sort(function(a,b){return coll.compare(a.querySelector('dt .t').textContent,b.querySelector('dt .t').textContent);});
-  var gl=document.getElementById('gl'); items.forEach(function(i){gl.appendChild(i);});
-  function first(el){var t=el.querySelector('dt .t').textContent.trim().charAt(0).toUpperCase();return t;}
-  var letters={}; items.forEach(function(i){var l=first(i); if(!letters[l]){letters[l]=i; i.setAttribute('data-first',l);} });
-  var nav=document.getElementById('glletters');
-  'ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ'.split('').forEach(function(l){
-    if(letters[l]){ var a=document.createElement('a'); a.href='#'+letters[l].id; a.textContent=l; a.setAttribute('aria-label','Ord med '+l); nav.appendChild(a); }
-    else { var sp=document.createElement('span'); sp.className='off'; sp.textContent=l; sp.setAttribute('aria-hidden','true'); sp.title='Ingen ord på '+l; nav.appendChild(sp); }
-  });
-  var q=document.getElementById('glq'), cnt=document.getElementById('glcount'), empty=document.getElementById('glempty');
-  function upd(){
-    var v=q.value.trim().toLowerCase(), n=0;
-    items.forEach(function(i){var ok=!v||i.textContent.toLowerCase().indexOf(v)>-1; i.hidden=!ok; if(ok)n++;});
-    cnt.textContent=v? n+' ord fundet':items.length+' ord i ordbogen';
-    empty.hidden=n>0; nav.hidden=!!v;
-  }
-  q.addEventListener('input',upd); upd();
-})();
-</script>
-
 </article>
 
 <aside>
@@ -1228,12 +1201,13 @@
 <footer>
   <div class="wrap">
     <p><strong>Om siden:</strong> arneelkjaer.dk er en uafhængig informationsside om byggerådgivning. Siden har ingen tilknytning til Arne Elkjær A/S og udfører, sælger eller formidler ikke rådgivningsydelser. Indholdet er generel vejledning og ikke professionel rådgivning.</p>
-    <p><strong>Annoncer og cookies:</strong> Siden finansieres af annoncer, bl.a. fra Google AdSense, som kan bruge cookies. Læs mere i vores <a href="/privatlivspolitik.html">privatlivspolitik</a>.</p>
+    <p><strong>Annoncer og cookies:</strong> Siden finansieres af annoncer, bl.a. fra Google AdSense, som kan bruge cookies. Læs mere i vores <a href="/privatlivspolitik.html">privatlivspolitik</a> og om <a href="https://policies.google.com/technologies/ads?hl=da" rel="noopener">Googles brug af annoncecookies</a>.</p>
     <p><strong>Om indholdet:</strong> Indholdet er generel vejledning, redigeret af <a href="/om-os/#redaktion">Jonas Nørgaard</a>, og er korrekturlæst og kvalitetssikret mod kilderne med hjælp fra AI-værktøjer. Tjek altid gældende regler hos myndighederne eller en rådgiver.</p>
     <p>Kontakt: <a class="js-mail" data-show href="#">[aktivér JavaScript for at se e-mail]</a> · <a href="/sitemap.html">Sitemap</a> · <a href="/hurtige-svar.html">Hurtige svar</a> · <a href="/nyt-i-byggeriet.html">Nyt i byggeriet</a> · <a href="/om-os/">Om siden</a> · <a href="/privatlivspolitik.html">Privatlivspolitik</a></p>
   </div>
 </footer>
 
 <script src="/assets/site.js"></script>
+<script src="/assets/pages/ordbog.js"></script>
 </body>
 </html>
