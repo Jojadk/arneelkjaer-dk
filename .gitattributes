@@ -1,0 +1,9 @@
+# Filerne i roden genereres af TypeScript-buildet i _src/ og må ikke rettes i hånden.
+# Markeres som genereret, så GitHub viser repoet som TypeScript og skjuler dem i diffs.
+*.html linguist-generated=true
+assets/*.js linguist-generated=true
+assets/pages/*.js linguist-generated=true
+assets/fonts.css linguist-generated=true
+api/*.json linguist-generated=true
+sitemap.xml linguist-generated=true
+llms.txt linguist-generated=true

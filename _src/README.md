@@ -16,7 +16,7 @@ med `_` over).
 | `data/nav.ts` | Hovedmenu og sitemap-grupper. |
 | `data/site.ts` | Faste oplysninger: domæne, AdSense, redaktør, sidefod. |
 | `data/ft-status.json` | Status på lovforslag (hentes automatisk fra Folketinget). |
-| `content/pages/*.html` | Artiklernes brødtekst. Pladsholdere som `<!--@news-->` udfyldes fra data. |
+| `content/pages/*.ts` | Artiklernes brødtekst som TypeScript-moduler (`html\`…\``). Pladsholdere som `<!--@news-->` udfyldes fra data. |
 | `build/` | Skabelon, komponenter, JSON-LD og selve buildet. |
 | `client/` | Browserkode i TypeScript (menu, værktøjer, måling). Bundles til `/assets/*.js`. |
 | `static/` | CSS, ikoner, `robots.txt`, `ads.txt`, `CNAME`, `llms.txt`. |
@@ -36,8 +36,8 @@ npm run audit       # sikkerhedstjek af pakker
 ## Typiske opgaver
 
 - **Ny nyhed:** tilføj øverst i `NEWS` i `data/news.ts`, ret `STATUS_DATE`, og giv den `short`, hvis den skal på forsiden. Tilføj `bill: { nr: 'L 77', samling: '20261' }` for automatisk status fra Folketinget.
-- **Ret en artikel:** ret teksten i `content/pages/<side>.html`, og sæt `modified` i `data/pages.ts` til dagens dato. Datoen slår igennem i siden, JSON-LD og `sitemap.xml`.
-- **Ny side:** opret `content/pages/<nøgle>.html`, tilføj siden i `data/pages.ts` og evt. i menuen i `data/nav.ts`.
+- **Ret en artikel:** ret teksten i `content/pages/<side>.ts`, og sæt `modified` i `data/pages.ts` til dagens dato. Datoen slår igennem i siden, JSON-LD og `sitemap.xml`.
+- **Ny side:** opret `content/pages/<nøgle>.ts`, tilføj siden i `data/pages.ts` og evt. i menuen i `data/nav.ts`.
 - **Nyt ord i ordbogen:** tilføj i `data/glossary.ts`.
 
 ## JSON-API

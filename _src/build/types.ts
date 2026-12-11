@@ -7,7 +7,7 @@ export type Schema = 'article' | 'website' | 'glossary' | 'none';
 export type Crumb = [label: string, href: string | null];
 
 export interface Page {
-  /** Nøgle = filnavn i content/pages uden .html */
+  /** Nøgle = filnavn i content/pages uden .ts */
   key: string;
   /** Sti relativt til domænets rod, fx "aflevering.html" eller "raadgivning/konstruktioner/". */
   path: string;

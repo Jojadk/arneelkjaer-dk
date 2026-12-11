@@ -8,7 +8,7 @@
 import { build as esbuild } from 'esbuild';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { GLOSSARY } from '../data/glossary';
 import { NEWS, STATUS_DATE, WATCH } from '../data/news';
 import { PAGES } from '../data/pages';
@@ -108,7 +108,8 @@ async function main() {
     seen.add(p.key);
     let body = '';
     if (p.layout !== 'redirect') {
-      body = expand(readFileSync(join(SRC, 'content/pages', p.key + '.html'), 'utf8').replace(/\n$/, ''), ctx);
+      const mod = (await import(pathToFileURL(join(SRC, 'content/pages', p.key + '.ts')).href)) as { default: string };
+      body = expand(mod.default.replace(/\n$/, ''), ctx);
     }
     const style = p.inlineStyle ? readFileSync(join(SRC, 'styles', p.inlineStyle + '.css'), 'utf8') : undefined;
     write(outFile(p), secureLinks(render({ page: p, body, jsonld: jsonld(p, body), style })));

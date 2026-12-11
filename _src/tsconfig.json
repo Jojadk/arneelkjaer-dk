@@ -12,5 +12,5 @@
     "types": ["node"],
     "noEmit": true
   },
-  "include": ["build", "data", "client", "scripts"]
+  "include": ["build", "data", "client", "scripts", "content"]
 }
