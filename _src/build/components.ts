@@ -4,12 +4,14 @@ import { NAV_GROUPS, SITEMAP_EXTRA } from '../data/nav';
 import { NEWS, STATUS_DATE, WATCH } from '../data/news';
 import { QA } from '../data/qa';
 import { adBox } from './layout';
-import type { BillStatus, NewsItem, Page } from './types';
+import { SITE, issueUrl } from '../data/site';
+import type { BillStatus, NewsItem, Page, Suggestion } from './types';
 import { badge, dkDate, dkDateShort, esc } from './util';
 
 export interface Ctx {
   pages: Page[];
   bills: Record<string, BillStatus>;
+  suggestions: Suggestion[];
 }
 
 export const billKey = (b: { nr: string; samling: string }) => `${b.samling}:${b.nr.replace(/\s+/g, '').toUpperCase()}`;
@@ -87,6 +89,49 @@ export function sitemapPage(ctx: Ctx): string {
   }).join('\n\n');
 }
 
+/** Ét læserforslag som listepunkt. Samme markup laves i browseren af client/pages/forslag.ts. */
+export function suggestionItem(x: Suggestion): string {
+  const type = x.type === 'rettelse' ? 'Rettelse' : 'Emne';
+  const status = x.status === 'lavet' ? '<span class="sg-st lavet">Lavet</span>' : '<span class="sg-st aaben">Under overvejelse</span>';
+  const side = x.side ? ` · <a href="${esc(x.side)}">Gå til siden</a>` : '';
+  return `    <li class="sg" data-status="${x.status}" data-type="${x.type}">
+      <a class="sg-vote" href="${esc(x.url)}" rel="noopener" aria-label="${x.votes} stemmer. Stem på GitHub"><span class="sg-n">${x.votes}</span><span>👍</span></a>
+      <div><strong>${esc(x.title)}</strong><p>${type} · ${status} · Oprettet ${dkDate(x.created)}${side} · <a href="${esc(x.url)}" rel="noopener">Se og stem på GitHub</a></p></div>
+    </li>`;
+}
+
+export function suggestions(ctx: Ctx): string {
+  const items = ctx.suggestions.map(suggestionItem).join('\n');
+  return `  <div class="sg-tools" hidden>
+    <div class="sg-filter" role="group" aria-label="Vis">
+      <button type="button" data-f="alle" aria-pressed="true">Alle</button><button type="button" data-f="aaben" aria-pressed="false">Under overvejelse</button><button type="button" data-f="lavet" aria-pressed="false">Lavet</button>
+    </div>
+    <p class="sg-live" aria-live="polite"></p>
+  </div>
+  <ol class="sg-list" data-repo="${SITE.repo}">
+${items}
+  </ol>
+  <p class="sg-empty"${ctx.suggestions.length ? ' hidden' : ''}>Der er ingen godkendte forslag endnu. Bliv den første til at foreslå et emne.</p>`;
+}
+
+/** "Var siden nyttig?" og links til GitHub-formularerne. Vises i bunden af alle artikler. */
+export function feedback(p: Page): string {
+  const side = SITE.origin + '/' + p.path;
+  const src = `https://github.com/${SITE.repo}/blob/main/_src/content/pages/${p.key}.ts`;
+  return `<section class="fb" data-page="${esc(p.path || '/')}" aria-labelledby="fb-h">
+  <p class="fb-h" id="fb-h">Var siden nyttig?</p>
+  <div class="fb-btns"><button type="button" data-v="ja">${'👍'} Ja</button><button type="button" data-v="nej">${'👎'} Nej</button></div>
+  <p class="fb-thanks" hidden aria-live="polite"></p>
+  <ul class="fb-links">
+    <li><a href="${esc(issueUrl('rettelse', side))}" rel="noopener">Foreslå en rettelse</a></li>
+    <li><a href="${esc(issueUrl('forslag', side))}" rel="noopener">Foreslå et nyt emne</a></li>
+    <li><a href="/forslag.html">Se og stem på læsernes forslag</a></li>
+    <li><a href="${src}" rel="noopener">Se sidens kilde</a></li>
+  </ul>
+  <p class="fb-note">Forslag og rettelser oprettes på GitHub og er offentlige. Det kræver en gratis GitHub-konto.</p>
+</section>`;
+}
+
 /** Udfylder pladsholdere i en sides indhold. */
 export function expand(body: string, ctx: Ctx): string {
   const map: Record<string, () => string> = {
@@ -97,6 +142,8 @@ export function expand(body: string, ctx: Ctx): string {
     glossary: () => glossary(),
     qa: () => qa(),
     sitemap: () => sitemapPage(ctx),
+    forslag: () => suggestions(ctx),
+    'forslag-knapper': () => `  <p class="sg-cta"><a class="bt-btn sg-primary" href="${esc(issueUrl('forslag', SITE.origin + '/forslag.html'))}" rel="noopener">Foreslå et emne</a> <a class="bt-btn" href="${esc(issueUrl('rettelse'))}" rel="noopener">Foreslå en rettelse</a></p>`,
   };
   return body.replace(/^([ \t]*)<!--@([a-z-]+)-->/gm, (m, _indent: string, name: string) => {
     const fn = map[name];

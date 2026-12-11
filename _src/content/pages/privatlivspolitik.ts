@@ -13,7 +13,7 @@ export default html`<div class="pp" id="indhold" tabindex="-1">
   <p>Siden har ingen formularer og beder dig ikke om personoplysninger. Tjeklisten på forsiden gemmes kun lokalt i din egen browser og sendes ikke til os.</p>
 
   <h2>Annoncer og cookies</h2>
-  <p>Siden viser annoncer fra Google AdSense. Google og dets partnere kan bruge cookies og lignende teknologier til at vise annoncer, måle deres effekt og, hvis du giver samtykke, tilpasse dem efter dine tidligere besøg på denne og andre websites.</p>
+  <p>Siden viser annoncer, som leveres af Google. Google og dets partnere kan bruge cookies og lignende teknologier til at vise annoncer, måle deres effekt og, hvis du giver samtykke, tilpasse dem efter dine tidligere besøg på denne og andre websites.</p>
   <p>Du bliver spurgt om samtykke, første gang du besøger siden, og du kan til enhver tid ændre dit valg. Du kan også fravælge personligt tilpassede annoncer i <a href="https://adssettings.google.com" rel="noopener">Googles annonceindstillinger</a>. Læs mere om, <a href="https://policies.google.com/technologies/ads?hl=da" rel="noopener">hvordan Google bruger cookies i annoncer</a>.</p>
 
   <h2>Besøgsstatistik</h2>

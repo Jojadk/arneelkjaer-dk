@@ -1,5 +1,6 @@
 /* Fælles funktioner for alle sider */
 import { $, $$ } from './dom';
+import './feedback';
 
 /* E-mail samles først i browseren, så spam-robotter ikke kan læse den i kildekoden */
 const mail = ['forvirring', 'smudsigere4x'].join('-') + String.fromCharCode(64) + ['icloud', 'com'].join('.');

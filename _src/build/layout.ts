@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { CSP, SITE } from '../data/site';
 import { renderNav } from './nav';
 import type { Page } from './types';
+import { feedback } from './components';
 import { attr, dkDate, icon, url } from './util';
 
 export interface RenderInput {
@@ -69,7 +70,7 @@ function head(p: Page, jsonld: string, style?: string): string {
   }
   lines.push('', '<script src="/assets/analytics.js"></script>');
   if (p.adsense !== false) {
-    lines.push('<!-- Google AdSense -->',
+    lines.push('<!-- Annoncer -->',
       `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseClient}"\n     crossorigin="anonymous"></script>`);
   }
   lines.push('', '<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>');
@@ -125,7 +126,7 @@ function footer(): string {
   return `<footer>
   <div class="wrap">
     <p><strong>Om siden:</strong> arneelkjaer.dk er en uafhængig informationsside om byggerådgivning. Siden har ingen tilknytning til Arne Elkjær A/S og udfører, sælger eller formidler ikke rådgivningsydelser. Indholdet er generel vejledning og ikke professionel rådgivning.</p>
-    <p><strong>Annoncer og cookies:</strong> Siden finansieres af annoncer, bl.a. fra Google AdSense, som kan bruge cookies. Læs mere i vores <a href="/privatlivspolitik.html">privatlivspolitik</a> og om <a href="https://policies.google.com/technologies/ads?hl=da" rel="noopener">Googles brug af annoncecookies</a>.</p>
+    <p><strong>Annoncer og cookies:</strong> Siden finansieres af annoncer, som kan bruge cookies. Læs mere i vores <a href="/privatlivspolitik.html">privatlivspolitik</a> og om <a href="https://policies.google.com/technologies/ads?hl=da" rel="noopener">Googles brug af annoncecookies</a>.</p>
     <p><strong>Om indholdet:</strong> Indholdet er generel vejledning, redigeret af <a href="${SITE.editor.href}">${SITE.editor.name}</a>, og er korrekturlæst og kvalitetssikret mod kilderne med hjælp fra AI-værktøjer. Tjek altid gældende regler hos myndighederne eller en rådgiver.</p>
     <p>Kontakt: <a class="js-mail" data-show href="#">[aktivér JavaScript for at se e-mail]</a> · ${links}</p>
   </div>
@@ -163,6 +164,7 @@ export function render({ page: p, body, jsonld, style }: RenderInput): string {
 <div class="wrap layout">
 <article id="indhold" tabindex="-1">
 ${body}
+${p.feedback !== false ? feedback(p) : ''}
 </article>
 
 ${aside(body)}

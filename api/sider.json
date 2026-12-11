@@ -1,6 +1,6 @@
 {
  "kilde": "https://arneelkjaer.dk",
- "genereret": "2026-12-11",
+ "genereret": "2026-12-12",
  "licens": "Fri brug med kildeangivelse (Rådgiverguiden, arneelkjaer.dk)",
  "sider": [
   {
@@ -127,7 +127,7 @@
    "url": "https://arneelkjaer.dk/om-os/",
    "titel": "Om Rådgiverguiden",
    "beskrivelse": "Rådgiverguiden er en uafhængig informationsside om byggerådgivning uden tilknytning til Arne Elkjær A/S. Læs, hvordan indholdet bliver til.",
-   "opdateret": "2026-12-11"
+   "opdateret": "2026-12-12"
   },
   {
    "url": "https://arneelkjaer.dk/ordbog.html",
@@ -144,7 +144,7 @@
   {
    "url": "https://arneelkjaer.dk/privatlivspolitik.html",
    "titel": "Privatlivspolitik – Rådgiverguiden",
-   "beskrivelse": "Sådan behandler Rådgiverguiden data: cookies og samtykke, annoncer fra Google AdSense, besøgsstatistik, hosting på GitHub og dine rettigheder.",
+   "beskrivelse": "Sådan behandler Rådgiverguiden data: cookies og samtykke, annoncer, besøgsstatistik, hosting på GitHub og dine rettigheder.",
    "opdateret": "2026-11-04"
   },
   {
@@ -200,6 +200,12 @@
    "titel": "Hvilken rådgiver skal jeg bruge?",
    "beskrivelse": "Vælg dit byggeprojekt og se, hvilke rådgivere og krav der typisk er relevante: ingeniør, arkitekt, brandrådgiver, bygherrerådgiver og mere.",
    "opdateret": "2026-11-04"
+  },
+  {
+   "url": "https://arneelkjaer.dk/forslag.html",
+   "titel": "Forslag fra læserne",
+   "beskrivelse": "Foreslå nye emner og rettelser til Rådgiverguiden, og stem på andres forslag. Forslagene håndteres åbent på GitHub, og status opdateres automatisk.",
+   "opdateret": "2026-12-12"
   }
  ]
 }

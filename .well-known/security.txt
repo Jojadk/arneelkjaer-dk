@@ -1,5 +1,5 @@
 Contact: https://arneelkjaer.dk/kontakt-os/
-Expires: 2027-12-11T00:00:00Z
+Expires: 2027-12-12T00:00:00Z
 Preferred-Languages: da, en
 Canonical: https://arneelkjaer.dk/.well-known/security.txt
 Policy: https://arneelkjaer.dk/privatlivspolitik.html

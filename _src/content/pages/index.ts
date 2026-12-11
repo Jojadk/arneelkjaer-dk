@@ -20,7 +20,6 @@ export default html`<header class="hero" id="top">
 </header>
 
 <div class="wrap" style="padding-top:24px">
-  <!-- Annonceplads 0 (top): erstat DIT-SLOT-ID med ID fra AdSense -->
   <div class="ad ad-top">
     <div class="ad-label">Annonce</div>
     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2586811473480237"
@@ -99,7 +98,6 @@ export default html`<header class="hero" id="top">
     </div>
   </section>
 
-  <!-- Annonceplads 1: erstat DIT-SLOT-ID med ID fra AdSense -->
   <!--@ad-->
 
   <!-- Forløb -->
@@ -134,7 +132,6 @@ export default html`<header class="hero" id="top">
     <p>Klimahensyn fylder stadig mere i byggeriet. Bygningsreglementet stiller krav om livscyklusvurdering (LCA) af nybyggeri, og mange bygherrer ønsker desuden certificering eller dokumenteret lavt energiforbrug. Rådgivere med speciale i energi og bæredygtighed kan regne på materialevalg, energiforbrug og drift, så projektet både lever op til kravene og bliver billigere at drive.</p>
   </section>
 
-  <!-- Annonceplads 2: erstat DIT-SLOT-ID med ID fra AdSense -->
   <!--@ad-->
 
   <!-- Valg af rådgiver -->

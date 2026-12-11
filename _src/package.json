@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Rådgiverguiden (arneelkjaer.dk): statisk site bygget med TypeScript",
   "scripts": {
-    "fetch": "tsx scripts/fetch-ft.ts",
+    "fetch": "tsx scripts/fetch-ft.ts && tsx scripts/fetch-github.ts",
     "build": "tsx build/build.ts",
     "typecheck": "tsc --noEmit",
     "all": "npm run fetch && npm run typecheck && npm run build",

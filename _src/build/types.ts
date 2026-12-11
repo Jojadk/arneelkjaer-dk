@@ -43,6 +43,8 @@ export interface Page {
   nav?: boolean;
   footer?: boolean;
   adsense?: boolean;
+  /** Vis "Var siden nyttig?" og forslag i bunden (standard: ja for artikler). */
+  feedback?: boolean;
 }
 
 export interface NavItem { href: string; icon: string; label: string; sub: string }
@@ -85,4 +87,19 @@ export interface BillStatus {
   url?: string;
   /** Hvor status kommer fra: "oda.ft.dk" (automatisk) eller "manuel". */
   source?: string;
+}
+
+/** Et læserforslag eller en rettelse fra GitHub (kun issues med label "vist"). */
+export interface Suggestion {
+  number: number;
+  type: 'forslag' | 'rettelse';
+  title: string;
+  status: 'aaben' | 'lavet';
+  votes: number;
+  comments: number;
+  created: string;
+  closed?: string;
+  url: string;
+  /** Den side på arneelkjaer.dk, en rettelse gælder (kun egne adresser). */
+  side?: string;
 }

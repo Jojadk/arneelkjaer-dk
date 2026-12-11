@@ -10,6 +10,9 @@ on:
   push:
     branches: [main]
     paths: ['_src/**', '.github/workflows/build.yml']
+  # Når redaktionen godkender (label "vist") eller lukker et læserforslag, bygges siden igen.
+  issues:
+    types: [labeled, unlabeled, closed, reopened, edited, deleted]
   schedule:
     - cron: '17 5 * * 1,4'
   workflow_dispatch:
@@ -23,11 +26,14 @@ concurrency:
 
 jobs:
   build:
+    # Byg kun ved issue-hændelser, der vedrører godkendte forslag (label "vist").
+    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'vist') || github.event.label.name == 'vist'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write # commit af det byggede site
       pages: write    # bestil Pages-build efter commit
+      issues: read    # læserforslag til /forslag.html
     defaults:
       run:
         working-directory: _src
@@ -42,8 +48,10 @@ jobs:
         run: npm ci
       - name: Sikkerhedstjek af pakker
         run: npm audit --audit-level=moderate
-      - name: Hent status på lovforslag fra Folketinget
+      - name: Hent status på lovforslag (Folketinget) og læserforslag (GitHub)
         run: npm run fetch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Typetjek
         run: npm run typecheck
       - name: Byg

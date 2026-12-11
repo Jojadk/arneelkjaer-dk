@@ -172,3 +172,39 @@ article, main, .nf{overflow-wrap:anywhere}
 /* Logo: fælles for alle sider (også sider uden article.css) */
 .brand{font:600 18px/1 "IBM Plex Serif",Georgia,serif;color:var(--ink);text-decoration:none}
 .brand span{color:var(--accent)}
+
+/* ---------- Feedback i bunden af artikler ---------- */
+.fb{margin:40px 0 8px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--tint)}
+.fb-h{margin:0 0 12px;font:600 20px/1.3 "IBM Plex Serif",Georgia,serif;color:var(--ink)}
+.fb-btns{display:flex;flex-wrap:wrap;gap:8px}
+.fb-btns button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.fb-btns button:hover{border-color:var(--accent);color:var(--accent-ink)}
+.fb-thanks{margin:0;font-weight:500}
+.fb-links{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+.fb-links a{font-weight:500}
+.fb.fb-nej .fb-links li:first-child a{font-weight:700}
+.fb-note{margin:10px 0 0;font-size:13px;color:var(--muted)}
+
+/* ---------- Læserforslag ---------- */
+.sg-cta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.sg-cta .bt-btn{display:inline-flex;align-items:center;text-decoration:none}
+.sg-cta .sg-primary{background:var(--accent);color:#fff}
+.sg-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 10px}
+.sg-tools[hidden]{display:none}
+.sg-filter{display:flex;flex-wrap:wrap;gap:6px}
+.sg-filter button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:500 14px "IBM Plex Sans",sans-serif;cursor:pointer}
+.sg-filter button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.sg-live{margin:0;font-size:13px;color:var(--muted)}
+.sg-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sg{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.sg > div{min-width:0}
+.sg strong{display:block;font-size:16px}
+.sg p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.sg-vote{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:56px;min-height:56px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-size:14px}
+.sg-vote:hover{border-color:var(--accent)}
+.sg-n{font:600 18px/1 "IBM Plex Sans",sans-serif}
+.sg-st{font-weight:600}
+.sg-st.lavet{color:#0E7A3E}
+.sg-st.aaben{color:var(--accent-ink)}
+.sg-empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.fb-btns[hidden],.fb-thanks[hidden]{display:none}

@@ -14,7 +14,7 @@ med `_` over).
 | `data/glossary.ts` | Ordbogen (147 ord). |
 | `data/qa.ts` | Hurtige svar. |
 | `data/nav.ts` | Hovedmenu og sitemap-grupper. |
-| `data/site.ts` | Faste oplysninger: domæne, AdSense, redaktør, sidefod. |
+| `data/site.ts` | Faste oplysninger: domæne, annoncer, redaktør, sidefod. |
 | `data/ft-status.json` | Status på lovforslag (hentes automatisk fra Folketinget). |
 | `content/pages/*.ts` | Artiklernes brødtekst som TypeScript-moduler (`html\`…\``). Pladsholdere som `<!--@news-->` udfyldes fra data. |
 | `build/` | Skabelon, komponenter, JSON-LD og selve buildet. |

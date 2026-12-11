@@ -52,6 +52,7 @@ export const SITEMAP_EXTRA: { title: string; items: { href: string; icon: string
   ] },
   { title: "Om siden", items: [
     { href: "/om-os/", icon: "i-info", label: "Om Rådgiverguiden" },
+    { href: "/forslag.html", icon: "i-bulb", label: "Læserforslag" },
     { href: "/kontakt-os/", icon: "i-megaphone", label: "Kontakt" },
     { href: "/privatlivspolitik.html", icon: "i-shield", label: "Privatlivspolitik" },
     { href: "/sitemap.html", icon: "i-map", label: "Sitemap" },

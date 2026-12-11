@@ -1,0 +1,38 @@
+name: Foreslå et emne
+description: Foreslå en ny guide eller et emne, som Rådgiverguiden bør skrive om.
+title: "Forslag: "
+labels: [forslag]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tak for dit forslag. Redaktionen læser alle forslag. Godkendte forslag vises på
+        [arneelkjaer.dk/forslag.html](https://arneelkjaer.dk/forslag.html), hvor andre kan stemme på dem med 👍.
+        **Forslaget er offentligt**, så skriv ikke personoplysninger eller fortrolige oplysninger.
+  - type: textarea
+    id: beskrivelse
+    attributes:
+      label: Hvad skal guiden handle om?
+      description: Beskriv emnet, og hvilke spørgsmål du gerne vil have svar på.
+    validations:
+      required: true
+  - type: dropdown
+    id: rolle
+    attributes:
+      label: Hvem er du? (valgfrit)
+      options: [Bygherre eller ejer, Rådgiver, Entreprenør eller håndværker, Studerende, Andet]
+    validations:
+      required: false
+  - type: input
+    id: side
+    attributes:
+      label: Hvilken side var du på? (udfyldes automatisk)
+    validations:
+      required: false
+  - type: checkboxes
+    id: offentligt
+    attributes:
+      label: Offentligt
+      options:
+        - label: Jeg ved, at forslaget er offentligt og kan vises på arneelkjaer.dk.
+          required: true
