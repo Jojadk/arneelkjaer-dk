@@ -156,6 +156,8 @@
   .hero-cta{margin:24px 0 0}
   .btn-cta{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;border-radius:12px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
   .btn-cta:hover{background:var(--accent-ink);color:#fff}
+  .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+  .hero-alt{font-weight:600}
   .latest{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
   .latest h2{margin-bottom:8px}
   .latest ul{list-style:none;padding:0;margin:0}
@@ -237,7 +239,7 @@
     <div class="kicker">Uafhængig guide · Byggeri og rådgivning</div>
     <h1>Guide til byggerådgivning</h1>
     <p class="lead">Hvilke rådgivere findes der, hvad laver de, og hvordan foregår et godt rådgiverforløb fra idé til færdigt byggeri? Her er overblikket.</p>
-    <p class="hero-cta"><a class="btn-cta" href="/vaelg-raadgiver.html"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-compass"/></svg>Find ud af, hvilken rådgiver du skal bruge</a></p>
+    <p class="hero-cta"><a class="btn-cta" href="#byggetjek"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-clip-check"/></svg>Lav din tjekliste til byggesagen</a> <a class="hero-alt" href="/vaelg-raadgiver.html">Find den rigtige rådgiver →</a></p>
     <ul class="hero-points">
       <li><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-users"/></svg>6 rådgivertyper forklaret</li>
       <li><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-list"/></svg>Forløbet trin for trin</li>
@@ -260,6 +262,17 @@
 
 <div class="wrap layout">
 <main id="indhold" tabindex="-1">
+
+  <section id="byggetjek">
+    <div class="bt" id="bt">
+      <div class="bt-head">
+        <h2><span class="ico-badge"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#i-clip-check"/></svg></span>Byggesagstjek</h2>
+        <p>Svar på seks spørgsmål om dit byggeri, og få en tjekliste over krav, anbefalinger og regler på vej, fra ansøgning til ibrugtagning. Listen kan printes eller deles med et link.</p>
+      </div>
+      <form class="bt-q" onsubmit="return false" aria-label="Spørgsmål om dit byggeri"></form>
+      <div class="bt-out" aria-live="polite"><noscript><p>Byggesagstjekket kræver JavaScript. Se i stedet <a href="/ibrugtagning.html">færdigmelding og ibrugtagning</a>.</p></noscript></div>
+    </div>
+  </section>
 
   <section id="emner">
     <h2>Artikler i guiden</h2>
@@ -432,6 +445,7 @@
     <div class="panel" style="padding:16px">
       <h3 style="font-size:15px;margin:0 0 4px">På denne side</h3>
       <ul class="toc">
+        <li><a href="#byggetjek">Byggesagstjek</a></li>
         <li><a href="#emner">Artikler</a></li>
         <li><a href="#nyt">Nyt i byggeriet</a></li>
         <li><a href="#hvad">Hvad er byggerådgivning?</a></li>
@@ -459,7 +473,7 @@
   <div class="wrap">
     <p><strong>Om siden:</strong> arneelkjaer.dk er en uafhængig informationsside om byggerådgivning. Siden har ingen tilknytning til Arne Elkjær A/S og udfører, sælger eller formidler ikke rådgivningsydelser. Indholdet er generel vejledning og ikke professionel rådgivning.</p>
     <p><strong>Annoncer og cookies:</strong> Siden finansieres af annoncer, bl.a. fra Google AdSense, som kan bruge cookies. Læs mere i vores <a href="/privatlivspolitik.html">privatlivspolitik</a> og om <a href="https://policies.google.com/technologies/ads?hl=da" rel="noopener">Googles brug af annoncecookies</a>.</p>
-    <p><strong>Om indholdet:</strong> Teksterne er skrevet med hjælp fra kunstig intelligens (AI) ud fra prompts, og siden hostes via GitHub Pages. Fejl kan forekomme, så tjek altid gældende regler hos myndighederne eller en rådgiver.</p>
+    <p><strong>Om indholdet:</strong> Teksterne er skrevet med hjælp fra kunstig intelligens (AI) ud fra prompts, og siden hostes via GitHub Pages. Fejl kan forekomme, så tjek altid gældende regler hos myndighederne eller en rådgiver. Redaktør: <a href="/om-os/#redaktion">Jonas Nørgaard</a>.</p>
     <p>Kontakt: <a class="js-mail" data-show href="#">[aktivér JavaScript for at se e-mail]</a> · <a href="/sitemap.html">Sitemap</a> · <a href="/hurtige-svar.html">Hurtige svar</a> · <a href="/nyt-i-byggeriet.html">Nyt i byggeriet</a> · <a href="/om-os/">Om siden</a> · <a href="/privatlivspolitik.html">Privatlivspolitik</a></p>
   </div>
 </footer>
@@ -530,5 +544,6 @@
 })();
 </script>
 <script src="/assets/site.js"></script>
+<script src="/assets/byggetjek.js" defer></script>
 </body>
 </html>

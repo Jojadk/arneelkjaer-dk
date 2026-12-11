@@ -124,3 +124,47 @@ article, main, .nf{overflow-wrap:anywhere}
 .mn-link.mn-cta{color:var(--accent-ink);font-weight:600}
 @media (min-width:861px){.mn-link.mn-cta{background:var(--accent-soft)}.mn-link.mn-cta:hover{background:#DCE9FB}}
 @media (min-width:861px) and (max-width:1060px){.mn-link .mn-ico{display:none}.mn-trigger .mn-ico{display:none}.mn-link,.mn-trigger{padding:0 9px}}
+
+/* ---------- Byggesagstjek (forsiden) ---------- */
+.bt{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06);overflow:hidden}
+.bt-head{padding:20px 20px 4px;background:var(--accent-soft)}
+.bt-head h2{margin:0 0 6px;display:flex;align-items:center;gap:12px}
+.bt-head p{margin:0 0 14px;color:var(--ink)}
+.bt-q{padding:8px 20px 4px;display:grid;gap:4px}
+.bt-fs{border:0;padding:12px 0;margin:0;border-bottom:1px solid var(--line);min-width:0}
+.bt-fs legend{display:flex;align-items:center;gap:10px;font-weight:600;padding:0;margin-bottom:10px}
+.bt-fs legend small{font-weight:400;color:var(--muted)}
+.bt-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.bt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:8px}
+.bt-opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px;line-height:1.35;background:#fff}
+.bt-opt:hover{border-color:var(--accent)}
+.bt-opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.bt-opt input{width:18px;height:18px;flex:none;accent-color:var(--accent);margin:0}
+.bt-out{padding:16px 20px 20px;background:var(--tint);border-top:1px solid var(--line)}
+.bt-wait{margin:0;color:var(--muted)}
+.bt-sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:4px}
+.bt-sum strong{font-size:18px;margin-right:4px}
+.bt-tag{display:inline-block;flex:none;font-size:12px;font-weight:600;letter-spacing:.02em;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.bt-tag.krav{background:#FDECEC;color:#9B1C1C}
+.bt-tag.anb{background:#EAF2FD;color:#1559B3}
+.bt-tag.vej{background:#FFF4DB;color:#7A4D00}
+.bt-fase{font-size:16px;margin:18px 0 8px}
+.bt-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bt-list li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.bt-list li > div{min-width:0}
+.bt-list .bt-tag{min-width:78px;text-align:center;margin-top:2px}
+.bt-list strong{display:block;font-size:16px}
+.bt-list p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.bt-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.bt-btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--accent);background:#fff;color:var(--accent-ink);font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.bt-btn:first-child{background:var(--accent);color:#fff}
+.bt-ok{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.bt-note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.bt-by{font-size:13px;color:var(--muted);margin:0 0 12px}
+@media (max-width:480px){.bt-list li{flex-direction:column;gap:6px}.bt-head,.bt-q,.bt-out{padding-left:14px;padding-right:14px}}
+@media print{
+  body.bt-printing *{visibility:hidden}
+  body.bt-printing .bt-out, body.bt-printing .bt-out *{visibility:visible}
+  body.bt-printing .bt-out{position:absolute;left:0;top:0;width:100%;background:#fff;border:0}
+  body.bt-printing .bt-act{display:none}
+}

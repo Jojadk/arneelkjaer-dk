@@ -8,6 +8,7 @@ Ved citat: henvis til den konkrete side og nævn "Rådgiverguiden (arneelkjaer.d
 
 ## Hurtige svar og nyheder
 
+- [Byggesagstjek](https://arneelkjaer.dk/#byggetjek): Interaktiv tjekliste over krav, anbefalinger og regler på vej fra ansøgning til ibrugtagning ud fra byggeriets type, bygherre, ansøgningsdato, størrelse og installationer.
 - [Nyt i byggeriet](https://arneelkjaer.dk/nyt-i-byggeriet.html): Seneste lovforslag og regelændringer for byggeriet med dato og kilde. Opdateret 11. december 2026.
 - [Hurtige svar om byggeri og byggerådgivning](https://arneelkjaer.dk/hurtige-svar.html): Korte, præcise svar på de mest stillede spørgsmål om byggerådgivning, BR18, commissioning, kvalitetssikring, energimærke, LCA og BBR.
 
@@ -58,3 +59,5 @@ Ved citat: henvis til den konkrete side og nævn "Rådgiverguiden (arneelkjaer.d
 - [Om Rådgiverguiden](https://arneelkjaer.dk/om-os/): Rådgiverguiden er en uafhængig informationsside om byggerådgivning uden tilknytning til Arne Elkjær A/S. Læs, hvordan indholdet bliver til.
 - [Privatlivspolitik](https://arneelkjaer.dk/privatlivspolitik.html)
 - [XML-sitemap](https://arneelkjaer.dk/sitemap.xml)
+
+Redaktør: Jonas Nørgaard (https://arneelkjaer.dk/om-os/#redaktion)
