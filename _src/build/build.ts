@@ -20,6 +20,34 @@ import { article, breadcrumb, faqFrom, faqPage, ldScript } from './schema';
 import type { BillStatus, Page } from './types';
 import { plain, url } from './util';
 
+/** Skrifttyper hostes selv (ingen kald til Google Fonts). Kun woff2, latin + latin-ext. */
+function buildFonts() {
+  const fonts: [pkg: string, weights: number[]][] = [['ibm-plex-sans', [400, 500, 600]], ['ibm-plex-serif', [600]]];
+  const css: string[] = ['/* IBM Plex (SIL Open Font License 1.1), hostet lokalt. Genereres af build/build.ts */'];
+  for (const [pkg, weights] of fonts) {
+    const dir = join(SRC, 'node_modules/@fontsource', pkg);
+    for (const w of weights) {
+      const src = readFileSync(join(dir, `${w}.css`), 'utf8');
+      for (const block of src.split('@font-face').slice(1)) {
+        const file = /files\/([a-z-]+-(?:latin|latin-ext)-\d+-normal)\.woff2/.exec(block)?.[1];
+        if (!file) continue;
+        cpSync(join(dir, 'files', file + '.woff2'), join(OUT, 'assets/fonts', file + '.woff2'));
+        css.push('@font-face' + block.replace(/src: [^;]+;/, `src: url(/assets/fonts/${file}.woff2) format('woff2');`).trim());
+      }
+    }
+    cpSync(join(dir, 'LICENSE'), join(OUT, 'assets/fonts', `${pkg}-LICENSE.txt`));
+  }
+  write('assets/fonts.css', css.join('\n') + '\n');
+}
+
+/** Sikrer, at links til andre sites ikke kan styre vores vindue (rel="noopener"). */
+function secureLinks(html: string): string {
+  return html.replace(/<a ([^>]*?)href="(https?:\/\/[^"]+)"([^>]*)>/g, (m, pre: string, href: string, post: string) => {
+    if (href.startsWith(SITE.origin) || /\brel="/.test(pre + post)) return m;
+    return `<a ${pre}href="${href}" rel="noopener"${post}>`;
+  });
+}
+
 const SRC = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(SRC, process.env.OUT ?? '..');
 
@@ -83,11 +111,25 @@ async function main() {
       body = expand(readFileSync(join(SRC, 'content/pages', p.key + '.html'), 'utf8').replace(/\n$/, ''), ctx);
     }
     const style = p.inlineStyle ? readFileSync(join(SRC, 'styles', p.inlineStyle + '.css'), 'utf8') : undefined;
-    write(outFile(p), render({ page: p, body, jsonld: jsonld(p, body), style }));
+    write(outFile(p), secureLinks(render({ page: p, body, jsonld: jsonld(p, body), style })));
   }
 
   // 2. Statiske filer (CSS, ikoner, CNAME, ads.txt, robots.txt)
   cpSync(join(SRC, 'static'), OUT, { recursive: true, filter: (s) => !s.endsWith('llms.txt') });
+  buildFonts();
+  // security.txt (RFC 9116): hvor sikkerhedsfejl kan meldes. Udløber efter et år og fornyes ved build.
+  const expires = new Date(BUILT + 'T00:00:00Z');
+  expires.setUTCFullYear(expires.getUTCFullYear() + 1);
+  write('.well-known/security.txt', [
+    `Contact: ${SITE.origin}/kontakt-os/`,
+    `Expires: ${expires.toISOString().replace('.000', '')}`,
+    'Preferred-Languages: da, en',
+    `Canonical: ${SITE.origin}/.well-known/security.txt`,
+    `Policy: ${SITE.origin}/privatlivspolitik.html`,
+    '',
+  ].join('\n'));
+  // GitHub Pages kører Jekyll, som springer mapper med punktum over. .well-known skal med.
+  write('_config.yml', '# Genereres af _src/build/build.ts\ninclude: [".well-known"]\n');
   write('llms.txt', readFileSync(join(SRC, 'static/llms.txt'), 'utf8').replaceAll('{{NEWS_DATE}}', dkLong(STATUS_DATE)));
 
   // 3. Klientscripts: TypeScript → /assets/*.js

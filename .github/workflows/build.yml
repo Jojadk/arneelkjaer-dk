@@ -1,6 +1,9 @@
 # Bygger Rådgiverguiden fra TypeScript-kilden i _src/ og committer den færdige HTML til roden,
 # som GitHub Pages udgiver. Kører ved ændringer i _src/, to gange om ugen (status på lovforslag)
 # og manuelt fra fanen Actions.
+#
+# Sikkerhed: actions er låst til commit-SHA, rettigheder er så snævre som muligt,
+# npm-pakker installeres uden install-scripts (se _src/.npmrc) og auditeres før build.
 name: Byg sitet
 
 on:
@@ -11,9 +14,8 @@ on:
     - cron: '17 5 * * 1,4'
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pages: write
+# Ingen rettigheder som standard; jobbet får kun det, det skal bruge.
+permissions: {}
 
 concurrency:
   group: build
@@ -22,17 +24,24 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # commit af det byggede site
+      pages: write    # bestil Pages-build efter commit
     defaults:
       run:
         working-directory: _src
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: _src/package-lock.json
-      - run: npm ci
+      - name: Installér (uden install-scripts)
+        run: npm ci
+      - name: Sikkerhedstjek af pakker
+        run: npm audit --audit-level=moderate
       - name: Hent status på lovforslag fra Folketinget
         run: npm run fetch
       - name: Typetjek
@@ -60,4 +69,5 @@ jobs:
         working-directory: .
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Kunne ikke bestille Pages-build"
+          REPO: ${{ github.repository }}
+        run: gh api -X POST "repos/$REPO/pages/builds" || echo "Kunne ikke bestille Pages-build"

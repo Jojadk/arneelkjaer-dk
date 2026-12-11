@@ -66,6 +66,7 @@ function init(root: HTMLElement) {
   }
 
   const form = $<HTMLFormElement>('.bt-q', root)!;
+  form.addEventListener('submit', (e) => e.preventDefault());
   const out = $<HTMLDivElement>('.bt-out', root)!;
 
   Q.forEach((q, i) => {

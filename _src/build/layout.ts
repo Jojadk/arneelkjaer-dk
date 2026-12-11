@@ -1,5 +1,6 @@
 /** Den fælles skabelon: én funktion bygger alle sider ud fra sidedata + indhold. */
-import { SITE } from '../data/site';
+import { createHash } from 'node:crypto';
+import { CSP, SITE } from '../data/site';
 import { renderNav } from './nav';
 import type { Page } from './types';
 import { attr, dkDate, icon, url } from './util';
@@ -35,13 +36,25 @@ export function metaLine(p: Page): string {
   return `<p class="meta" style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center">${parts.join('')}</p>`;
 }
 
+const JS_CLASS = "document.documentElement.classList.add('js')";
+
+/** Bygger CSP-strengen og tilføjer hash for de inline-scripts, siden bruger. */
+export function cspFor(inlineScripts: string[]): string {
+  const hashes = inlineScripts.map((s) => `'sha256-${createHash('sha256').update(s).digest('base64')}'`);
+  return Object.entries(CSP)
+    .map(([k, v]) => [k, ...(k === 'script-src' ? [v[0], ...hashes, ...v.slice(1)] : v)].join(' '))
+    .join('; ');
+}
+
 function head(p: Page, jsonld: string, style?: string): string {
   const canonical = url(p.path);
-  const css = (p.css ?? ['article', 'ui']).map((c) => `<link rel="stylesheet" href="/assets/${c}.css">`).join('\n');
+  const css = ['fonts', ...(p.css ?? ['article', 'ui'])].map((c) => `<link rel="stylesheet" href="/assets/${c}.css">`).join('\n');
   const lines = [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    "<script>document.documentElement.classList.add('js')</script>",
+    `<meta http-equiv="Content-Security-Policy" content="${cspFor([JS_CLASS])}">`,
+    `<meta name="referrer" content="${SITE.referrer}">`,
+    `<script>${JS_CLASS}</script>`,
     `<title>${attr(p.title)}</title>`,
   ];
   if (p.description) lines.push(`<meta name="description" content="${attr(p.description)}">`);
@@ -59,10 +72,7 @@ function head(p: Page, jsonld: string, style?: string): string {
     lines.push('<!-- Google AdSense -->',
       `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseClient}"\n     crossorigin="anonymous"></script>`);
   }
-  lines.push('',
-    '<link rel="preconnect" href="https://fonts.googleapis.com">',
-    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
-    `<link href="${SITE.fonts}" rel="stylesheet">`);
+  lines.push('', '<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>');
   if (style) lines.push(`<style>\n${style}</style>`);
   lines.push(css);
   if (jsonld) lines.push('', jsonld);
@@ -133,6 +143,7 @@ export function render({ page: p, body, jsonld, style }: RenderInput): string {
   if (p.layout === 'redirect') {
     return `<!doctype html>
 <html lang="da"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'">
 <title>${attr(p.title)}</title>
 <link rel="canonical" href="${SITE.origin}${p.redirectTo}">
 <meta name="robots" content="noindex">

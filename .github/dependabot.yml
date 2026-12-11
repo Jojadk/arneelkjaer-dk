@@ -1,0 +1,17 @@
+# Dependabot holder npm-pakker og GitHub Actions opdateret og laver pull requests ved sikkerhedsrettelser.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /_src
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      build-tools:
+        patterns: ["*"]
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

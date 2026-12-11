@@ -30,6 +30,7 @@ npm ci              # første gang
 npm run fetch       # hent status på lovforslag (beholder kendt status ved fejl)
 npm run typecheck   # TypeScript-tjek
 npm run build       # byg sitet til repoets rod
+npm run audit       # sikkerhedstjek af pakker
 ```
 
 ## Typiske opgaver
@@ -43,6 +44,17 @@ npm run build       # byg sitet til repoets rod
 
 Buildet laver statiske JSON-filer fra de samme data:
 `/api/index.json`, `/api/nyheder.json`, `/api/ordbog.json`, `/api/hurtige-svar.json`, `/api/sider.json`, `/api/lovforslag.json`.
+
+## Sikkerhed
+
+- **Content Security Policy** sættes som `<meta>` på alle sider (`CSP` i `data/site.ts`). Kun egne scripts og Googles
+  annonce- og statistiktjenester må køre. Brug aldrig inline-scripts eller `onclick=` m.m.; læg koden i `client/`.
+- **Skrifttyper** hostes selv (`@fontsource`-pakkerne kopieres til `/assets/fonts`).
+- **Eksterne links** får automatisk `rel="noopener"`. JSON-LD escapes, så `</script>` ikke kan bryde ud.
+- **security.txt** (RFC 9116) genereres til `/.well-known/security.txt` og fornyes ved hvert build.
+- **Pakker:** låst i `package-lock.json`, installeres uden install-scripts (`.npmrc`) og tjekkes med `npm run audit`.
+- **GitHub:** actions er låst til commit-SHA, workflowet har mindst mulige rettigheder, og Dependabot
+  (`.github/dependabot.yml`) laver pull requests med opdateringer.
 
 ## Automatisk build
 

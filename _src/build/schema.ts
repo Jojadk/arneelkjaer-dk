@@ -57,5 +57,5 @@ export function faqPage(items: { q: string; a: string }[]): Json | null {
 export function ldScript(graph: (Json | null)[]): string {
   const g = graph.filter(Boolean);
   if (!g.length) return '';
-  return `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@graph': g }, null, 1)}\n</script>`;
+  return `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', '@graph': g }, null, 1).replace(/</g, '\\u003c')}\n</script>`;
 }
