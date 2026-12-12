@@ -1,6 +1,6 @@
 /**
  * Henter godkendte læserforslag og rettelser fra GitHub (issues med label "vist").
- * Kun titel, status, stemmer (👍) og dato bruges; brødteksten vises aldrig på sitet.
+ * Kun titel, type, status og dato bruges. Brødtekst, links og afsender vises aldrig på sitet.
  * Bruger GITHUB_TOKEN i Actions; fejler kaldet, beholdes de senest kendte data.
  *
  *   npm run fetch
@@ -8,7 +8,6 @@
 import { existsSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE } from '../data/site';
 import type { Suggestion } from '../build/types';
 
 const FILE = join(dirname(fileURLToPath(import.meta.url)), '../data/github.json');
@@ -43,7 +42,7 @@ async function main() {
   const headers: Record<string, string> = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'raadgiverguiden-build' };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   try {
-    const r = await fetch(`https://api.github.com/repos/${SITE.repo}/issues?labels=vist&state=all&per_page=100`, { headers });
+    const r = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY ?? 'Jojadk/arneelkjaer-dk'}/issues?labels=vist&state=all&per_page=100`, { headers });
     if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
     const issues = (await r.json()) as GhIssue[];
     const list: Suggestion[] = issues
@@ -56,15 +55,12 @@ async function main() {
           type,
           title: cleanTitle(i.title),
           status: i.state === 'closed' ? 'lavet' : 'aaben',
-          votes: i.reactions?.['+1'] ?? 0,
-          comments: i.comments,
           created: i.created_at.slice(0, 10),
           ...(i.closed_at ? { closed: i.closed_at.slice(0, 10) } : {}),
-          url: i.html_url,
           ...(type === 'rettelse' && pageFromBody(i.body) ? { side: pageFromBody(i.body) } : {}),
         } satisfies Suggestion;
       })
-      .sort((a, b) => b.votes - a.votes || b.created.localeCompare(a.created));
+      .sort((a, b) => (a.status === b.status ? 0 : a.status === 'aaben' ? -1 : 1) || b.created.localeCompare(a.created));
     writeFileSync(FILE, JSON.stringify(list, null, 1) + '\n');
     console.log(`Læserforslag: ${list.length} hentet fra GitHub.`);
   } catch (e) {

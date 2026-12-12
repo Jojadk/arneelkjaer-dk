@@ -14,18 +14,9 @@ export const SITE = {
     { href: '/om-os/', label: 'Om siden' },
     { href: '/privatlivspolitik.html', label: 'Privatlivspolitik' },
   ],
-  /** GitHub-repo, der bruges til læserforslag og rettelser. */
-  repo: 'Jojadk/arneelkjaer-dk',
   /** Referrer-politik: sender kun domænet videre til andre sites. */
   referrer: 'strict-origin-when-cross-origin',
 } as const;
-
-/** Links til GitHub-formularerne. `side` forudfyldes med sidens adresse. */
-export function issueUrl(template: 'forslag' | 'rettelse', side?: string): string {
-  const q = new URLSearchParams({ template: template + '.yml' });
-  if (side) q.set('side', side);
-  return `https://github.com/${SITE.repo}/issues/new?${q.toString()}`;
-}
 
 /**
  * Content Security Policy (sættes som <meta> på alle sider, da GitHub Pages ikke tillader egne headers).
@@ -45,7 +36,7 @@ export const CSP: Record<string, string[]> = {
   'style-src': ["'self'", "'unsafe-inline'"],
   'img-src': ["'self'", 'data:', 'https:'],
   'font-src': ["'self'"],
-  'connect-src': ["'self'", 'https://api.github.com', ...GOOGLE_ADS, ...GOOGLE_ANALYTICS],
+  'connect-src': ["'self'", ...GOOGLE_ADS, ...GOOGLE_ANALYTICS],
   'frame-src': [...GOOGLE_ADS],
   'object-src': ["'none'"],
   'base-uri': ["'self'"],

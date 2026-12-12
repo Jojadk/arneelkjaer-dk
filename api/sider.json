@@ -144,8 +144,8 @@
   {
    "url": "https://arneelkjaer.dk/privatlivspolitik.html",
    "titel": "Privatlivspolitik – Rådgiverguiden",
-   "beskrivelse": "Sådan behandler Rådgiverguiden data: cookies og samtykke, annoncer, besøgsstatistik, hosting på GitHub og dine rettigheder.",
-   "opdateret": "2026-11-04"
+   "beskrivelse": "Sådan behandler Rådgiverguiden data: cookies og samtykke, annoncer, besøgsstatistik, hosting og dine rettigheder.",
+   "opdateret": "2026-12-12"
   },
   {
    "url": "https://arneelkjaer.dk/raadgivning/byggemodning/",
@@ -204,7 +204,7 @@
   {
    "url": "https://arneelkjaer.dk/forslag.html",
    "titel": "Forslag fra læserne",
-   "beskrivelse": "Foreslå nye emner og rettelser til Rådgiverguiden, og stem på andres forslag. Forslagene håndteres åbent på GitHub, og status opdateres automatisk.",
+   "beskrivelse": "Foreslå nye emner og rettelser til Rådgiverguiden, og se hvilke forslag redaktionen arbejder på, og hvilke der er lavet.",
    "opdateret": "2026-12-12"
   }
  ]

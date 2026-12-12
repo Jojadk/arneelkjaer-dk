@@ -95,11 +95,8 @@ export interface Suggestion {
   type: 'forslag' | 'rettelse';
   title: string;
   status: 'aaben' | 'lavet';
-  votes: number;
-  comments: number;
   created: string;
   closed?: string;
-  url: string;
   /** Den side på arneelkjaer.dk, en rettelse gælder (kun egne adresser). */
   side?: string;
 }

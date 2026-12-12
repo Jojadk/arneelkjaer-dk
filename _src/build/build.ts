@@ -175,7 +175,7 @@ async function main() {
   api('hurtige-svar', { grupper: QA.map((g) => ({ id: g.id, titel: g.title, svar: g.items.map((i) => ({ id: i.id, spoergsmaal: i.q, svar: plain(i.a), url: `${SITE.origin}/hurtige-svar.html#${i.id}`, guide: i.more ? SITE.origin + i.more.href : null })) })) });
   api('sider', { sider: indexable.map((p) => ({ url: url(p.path), titel: p.h1 ?? p.title, beskrivelse: p.description ?? null, opdateret: p.modified ?? null })) });
   api('lovforslag', { lovforslag: Object.values(ctx.bills) });
-  api('forslag', { kilde_github: `https://github.com/${SITE.repo}/issues?q=label%3Avist`, forslag: suggestions });
+  api('forslag', { forslag: suggestions });
   api('index', {
     endpoints: ['nyheder', 'ordbog', 'hurtige-svar', 'sider', 'lovforslag', 'forslag'].map((n) => `${SITE.origin}/api/${n}.json`),
     beskrivelse: 'Åbne JSON-data fra Rådgiverguiden. Opdateres, hver gang sitet bygges.',

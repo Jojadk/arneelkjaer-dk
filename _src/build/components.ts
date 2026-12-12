@@ -4,7 +4,7 @@ import { NAV_GROUPS, SITEMAP_EXTRA } from '../data/nav';
 import { NEWS, STATUS_DATE, WATCH } from '../data/news';
 import { QA } from '../data/qa';
 import { adBox } from './layout';
-import { SITE, issueUrl } from '../data/site';
+import { SITE } from '../data/site';
 import type { BillStatus, NewsItem, Page, Suggestion } from './types';
 import { badge, dkDate, dkDateShort, esc } from './util';
 
@@ -89,14 +89,14 @@ export function sitemapPage(ctx: Ctx): string {
   }).join('\n\n');
 }
 
-/** Ét læserforslag som listepunkt. Samme markup laves i browseren af client/pages/forslag.ts. */
+/** Ét læserforslag som listepunkt (kun titel, type, status og dato). */
 export function suggestionItem(x: Suggestion): string {
   const type = x.type === 'rettelse' ? 'Rettelse' : 'Emne';
   const status = x.status === 'lavet' ? '<span class="sg-st lavet">Lavet</span>' : '<span class="sg-st aaben">Under overvejelse</span>';
   const side = x.side ? ` · <a href="${esc(x.side)}">Gå til siden</a>` : '';
   return `    <li class="sg" data-status="${x.status}" data-type="${x.type}">
-      <a class="sg-vote" href="${esc(x.url)}" rel="noopener" aria-label="${x.votes} stemmer. Stem på GitHub"><span class="sg-n">${x.votes}</span><span>👍</span></a>
-      <div><strong>${esc(x.title)}</strong><p>${type} · ${status} · Oprettet ${dkDate(x.created)}${side} · <a href="${esc(x.url)}" rel="noopener">Se og stem på GitHub</a></p></div>
+      <span class="sg-ico">${badge(x.type === 'rettelse' ? 'i-clip-check' : 'i-bulb')}</span>
+      <div><strong>${esc(x.title)}</strong><p>${type} · ${status} · Modtaget ${dkDate(x.created)}${side}</p></div>
     </li>`;
 }
 
@@ -106,29 +106,29 @@ export function suggestions(ctx: Ctx): string {
     <div class="sg-filter" role="group" aria-label="Vis">
       <button type="button" data-f="alle" aria-pressed="true">Alle</button><button type="button" data-f="aaben" aria-pressed="false">Under overvejelse</button><button type="button" data-f="lavet" aria-pressed="false">Lavet</button>
     </div>
-    <p class="sg-live" aria-live="polite"></p>
   </div>
-  <ol class="sg-list" data-repo="${SITE.repo}">
+  <ol class="sg-list">
 ${items}
   </ol>
-  <p class="sg-empty"${ctx.suggestions.length ? ' hidden' : ''}>Der er ingen godkendte forslag endnu. Bliv den første til at foreslå et emne.</p>`;
+  <p class="sg-empty"${ctx.suggestions.length ? ' hidden' : ''}>Der er ingen forslag på listen endnu. Bliv den første til at foreslå et emne.</p>`;
 }
 
-/** "Var siden nyttig?" og links til GitHub-formularerne. Vises i bunden af alle artikler. */
+/** "Var siden nyttig?" og forslag/rettelser til redaktionen (e-mail). Vises i bunden af alle artikler. */
 export function feedback(p: Page): string {
   const side = SITE.origin + '/' + p.path;
-  const src = `https://github.com/${SITE.repo}/blob/main/_src/content/pages/${p.key}.ts`;
+  const title = p.h1 ?? p.title;
+  const mail = (subject: string, body: string) =>
+    `<a class="js-mail" href="#" data-subject="${esc(subject)}" data-body="${esc(body)}">`;
   return `<section class="fb" data-page="${esc(p.path || '/')}" aria-labelledby="fb-h">
   <p class="fb-h" id="fb-h">Var siden nyttig?</p>
   <div class="fb-btns"><button type="button" data-v="ja">${'👍'} Ja</button><button type="button" data-v="nej">${'👎'} Nej</button></div>
   <p class="fb-thanks" hidden aria-live="polite"></p>
   <ul class="fb-links">
-    <li><a href="${esc(issueUrl('rettelse', side))}" rel="noopener">Foreslå en rettelse</a></li>
-    <li><a href="${esc(issueUrl('forslag', side))}" rel="noopener">Foreslå et nyt emne</a></li>
-    <li><a href="/forslag.html">Se og stem på læsernes forslag</a></li>
-    <li><a href="${src}" rel="noopener">Se sidens kilde</a></li>
+    <li>${mail('Rettelse: ' + title, `Side: ${side}\n\nHvad er forkert eller forældet?\n\n\nKilde (valgfrit):\n`)}Foreslå en rettelse</a></li>
+    <li>${mail('Forslag til nyt emne', `Jeg kom fra: ${side}\n\nHvad skal guiden handle om?\n`)}Foreslå et nyt emne</a></li>
+    <li><a href="/forslag.html">Se læsernes forslag</a></li>
   </ul>
-  <p class="fb-note">Forslag og rettelser oprettes på GitHub og er offentlige. Det kræver en gratis GitHub-konto.</p>
+  <p class="fb-note">Forslag og rettelser sendes til redaktionen. Godkendte forslag kan blive vist uden navn på siden Læserforslag.</p>
 </section>`;
 }
 
@@ -143,7 +143,7 @@ export function expand(body: string, ctx: Ctx): string {
     qa: () => qa(),
     sitemap: () => sitemapPage(ctx),
     forslag: () => suggestions(ctx),
-    'forslag-knapper': () => `  <p class="sg-cta"><a class="bt-btn sg-primary" href="${esc(issueUrl('forslag', SITE.origin + '/forslag.html'))}" rel="noopener">Foreslå et emne</a> <a class="bt-btn" href="${esc(issueUrl('rettelse'))}" rel="noopener">Foreslå en rettelse</a></p>`,
+    'forslag-knapper': () => `  <p class="sg-cta"><a class="bt-btn sg-primary js-mail" href="#" data-subject="Forslag til nyt emne" data-body="Hvad skal guiden handle om?\n">Foreslå et emne</a> <a class="bt-btn js-mail" href="#" data-subject="Rettelse" data-body="Side:\n\nHvad er forkert eller forældet?\n">Foreslå en rettelse</a></p>`,
   };
   return body.replace(/^([ \t]*)<!--@([a-z-]+)-->/gm, (m, _indent: string, name: string) => {
     const fn = map[name];

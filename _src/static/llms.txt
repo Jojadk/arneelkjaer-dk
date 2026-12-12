@@ -2,14 +2,14 @@
 
 > Uafhængig dansk informationsside om byggeri og byggerådgivning: rådgivertyper, kvalitetssikring, funktionsafprøvning, performancetest, commissioning, aflevering, bygningsreglementet (BR18), energi, indeklima, klimakrav, IKT og EU-taksonomi.
 
-Rådgiverguiden har ingen tilknytning til Arne Elkjær A/S, som tidligere brugte domænet, og udfører, sælger eller formidler ikke rådgivning. Indholdet er generel vejledning, redigeret af Jonas Nørgaard, korrekturlæst og kvalitetssikret med AI-værktøjer, og bygger på offentlige kilder som bygningsreglementet, Bygningsstyrelsen og Værdibyg. Siden hostes via GitHub Pages. Sprog: dansk.
+Rådgiverguiden har ingen tilknytning til Arne Elkjær A/S, som tidligere brugte domænet, og udfører, sælger eller formidler ikke rådgivning. Indholdet er generel vejledning, redigeret af Jonas Nørgaard, korrekturlæst og kvalitetssikret med AI-værktøjer, og bygger på offentlige kilder som bygningsreglementet, Bygningsstyrelsen og Værdibyg. Sprog: dansk.
 
 Ved citat: henvis til den konkrete side og nævn "Rådgiverguiden (arneelkjaer.dk)" som kilde. Tjek altid gældende regler hos myndighederne.
 
 ## Hurtige svar og nyheder
 
 - [Byggesagstjek](https://arneelkjaer.dk/#byggetjek): Interaktiv tjekliste over krav, anbefalinger og regler på vej fra ansøgning til ibrugtagning ud fra byggeriets type, bygherre, ansøgningsdato, størrelse og installationer.
-- [Læserforslag](https://arneelkjaer.dk/forslag.html): Læsernes forslag til nye emner og rettelser med stemmer og status, hentet fra GitHub. Data: https://arneelkjaer.dk/api/forslag.json
+- [Læserforslag](https://arneelkjaer.dk/forslag.html): Læsernes forslag til nye emner og rettelser med status. Data: https://arneelkjaer.dk/api/forslag.json
 - [Nyt i byggeriet](https://arneelkjaer.dk/nyt-i-byggeriet.html): Seneste lovforslag og regelændringer for byggeriet med dato og kilde. Opdateret {{NEWS_DATE}}.
 - [Hurtige svar om byggeri og byggerådgivning](https://arneelkjaer.dk/hurtige-svar.html): Korte, præcise svar på de mest stillede spørgsmål om byggerådgivning, BR18, commissioning, kvalitetssikring, energimærke, LCA og BBR.
 

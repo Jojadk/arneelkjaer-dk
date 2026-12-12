@@ -20,7 +20,7 @@ export default html`<div class="pp" id="indhold" tabindex="-1">
   <p>Vi bruger Google Analytics til at se, hvor mange der besøger siden, hvilke sider der læses, og hvor besøgende kommer fra. Cookies til statistik sættes kun, hvis du giver samtykke. Uden samtykke modtager Google kun anonyme, cookiefri signaler.</p>
 
   <h2>Hosting</h2>
-  <p>Siden hostes på GitHub Pages, som kan registrere tekniske oplysninger som din IP-adresse af sikkerhedshensyn. Se <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHubs privatlivserklæring</a>.</p>
+  <p>Siden hostes hos en ekstern hostingudbyder, som kan registrere tekniske oplysninger som din IP-adresse af sikkerhedshensyn.</p>
   <p>Skrifttyperne ligger på vores eget domæne, så din browser ikke kontakter tredjeparter for at hente dem. Siden har en sikkerhedspolitik (Content Security Policy), der kun tillader scripts fra os selv og fra Googles annonce- og statistiktjenester.</p>
 
   <h2>Om indholdet</h2>

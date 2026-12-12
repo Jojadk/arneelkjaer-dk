@@ -5,8 +5,12 @@ import './feedback';
 /* E-mail samles først i browseren, så spam-robotter ikke kan læse den i kildekoden */
 const mail = ['forvirring', 'smudsigere4x'].join('-') + String.fromCharCode(64) + ['icloud', 'com'].join('.');
 $$<HTMLAnchorElement>('a.js-mail').forEach((a) => {
+  const q: string[] = [];
   const subject = a.getAttribute('data-subject');
-  a.href = 'mai' + 'lto:' + mail + (subject ? '?subject=' + encodeURIComponent(subject) : '');
+  const body = a.getAttribute('data-body');
+  if (subject) q.push('subject=' + encodeURIComponent(subject));
+  if (body) q.push('body=' + encodeURIComponent(body));
+  a.href = 'mai' + 'lto:' + mail + (q.length ? '?' + q.join('&') : '');
   if (a.hasAttribute('data-show')) a.textContent = mail;
 });
 

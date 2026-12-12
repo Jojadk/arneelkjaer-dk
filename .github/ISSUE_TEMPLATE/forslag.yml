@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Tak for dit forslag. Redaktionen læser alle forslag. Godkendte forslag vises på
-        [arneelkjaer.dk/forslag.html](https://arneelkjaer.dk/forslag.html), hvor andre kan stemme på dem med 👍.
+        Til redaktionen: opret forslag modtaget på e-mail her. Giv dem label "vist" for at vise
+        titel og status (uden navn) på arneelkjaer.dk/forslag.html.
         **Forslaget er offentligt**, så skriv ikke personoplysninger eller fortrolige oplysninger.
   - type: textarea
     id: beskrivelse
