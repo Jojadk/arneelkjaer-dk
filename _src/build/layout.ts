@@ -128,7 +128,7 @@ function footer(): string {
     <p><strong>Om siden:</strong> arneelkjaer.dk er en uafhængig informationsside om byggerådgivning. Siden har ingen tilknytning til Arne Elkjær A/S og udfører, sælger eller formidler ikke rådgivningsydelser. Indholdet er generel vejledning og ikke professionel rådgivning.</p>
     <p><strong>Annoncer og cookies:</strong> Siden finansieres af annoncer, som kan bruge cookies. Læs mere i vores <a href="/privatlivspolitik.html">privatlivspolitik</a> og om <a href="https://policies.google.com/technologies/ads?hl=da" rel="noopener">Googles brug af annoncecookies</a>.</p>
     <p><strong>Om indholdet:</strong> Indholdet er generel vejledning, redigeret af <a href="${SITE.editor.href}">${SITE.editor.name}</a>, og er korrekturlæst og kvalitetssikret mod kilderne med hjælp fra AI-værktøjer. Tjek altid gældende regler hos myndighederne eller en rådgiver.</p>
-    <p>Kontakt: <a class="js-mail" data-show href="#">Vis e-mail</a> · ${links}</p>
+    <p>Kontakt: <a href="/kontakt-os/#kontakt">Skriv til redaktionen</a> · ${links}</p>
   </div>
 </footer>`;
 }

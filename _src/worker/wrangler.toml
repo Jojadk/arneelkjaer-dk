@@ -1,0 +1,28 @@
+# Cloudflare Worker for kontaktformularen på arneelkjaer.dk
+name = "raadgiverguiden-kontakt"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# Workeren svarer på kontakt.arneelkjaer.dk (domænet skal ligge i Cloudflare)
+routes = [{ pattern = "kontakt.arneelkjaer.dk", custom_domain = true }]
+
+[vars]
+ALLOWED_ORIGINS = "https://arneelkjaer.dk,https://www.arneelkjaer.dk"
+ALLOWED_COUNTRIES = "DK"
+MAIL_FROM = "kontakt@arneelkjaer.dk"
+
+# Sender mail via Cloudflare Email Routing. Modtageren skal være verificeret i Email Routing.
+[[send_email]]
+name = "MAIL"
+
+# Højst 5 afsendelser pr. minut pr. IP
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+# Hemmeligheder (sættes med `wrangler secret put` eller via GitHub Actions):
+#   MAIL_TO            din e-mail (modtager)
+#   CHALLENGE_SECRET   lang tilfældig streng
+#   TURNSTILE_SECRET   secret key fra Turnstile

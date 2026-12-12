@@ -8,7 +8,7 @@ Se også [security.txt](https://arneelkjaer.dk/.well-known/security.txt).
 
 ## Hvad sitet gør for sikkerheden
 
-- Statisk site på GitHub Pages: ingen server, database, login eller formularer.
+- Statisk site: ingen database eller login. Den eneste serverdel er kontaktformularens Worker (`_src/worker`).
 - Content Security Policy på alle sider: kun egne scripts og Googles annonce- og statistiktjenester.
 - Ingen inline-scripts eller -handlere ud over ét, der er tilladt via hash.
 - Skrifttyper hostes selv; ingen kald til Google Fonts.
@@ -16,7 +16,7 @@ Se også [security.txt](https://arneelkjaer.dk/.well-known/security.txt).
 - Ingen sårbare filtyper udgives (ingen PHP, .env, databaser, backups eller logfiler); repoet er scannet for hemmeligheder.
 - Scannere, der leder efter kendte sårbare stier (WordPress, PHP, .env, .git, phpMyAdmin m.m.), får en tom
   404-afvisning uden links, annoncer eller måling (`_src/client/probe.ts`).
-- Kontakt-e-mailen findes kun krypteret og vises først, når den besøgende har løst et regnestykke (svaret er dekrypteringsnøglen).
+- Ingen e-mailadresse på siden. Kontaktformularen sendes til en Cloudflare Worker, der kun accepterer Danmark, tjekker Turnstile, honeypot, minimumstid og et signeret regnestykke, rate-limiter pr. IP og sender mailen til en adresse, der kun findes som hemmelighed.
 - Build: npm-pakker låst i `package-lock.json`, installeres uden install-scripts og auditeres.
   GitHub Actions er låst til commit-SHA og kører med mindst mulige rettigheder. Dependabot holder alt opdateret.
 

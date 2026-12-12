@@ -2,9 +2,6 @@
 import { $, $$ } from './dom';
 import './feedback';
 
-/* Kontakt-e-mail: krypteret bag et regnestykke (se contact.ts) */
-import './contact';
-
 /*
   AdSense-pladser
   ---------------

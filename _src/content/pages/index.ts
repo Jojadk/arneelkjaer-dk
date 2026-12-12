@@ -216,7 +216,7 @@ export default html`<header class="hero" id="top">
     <div class="advertise">
       <h3>Annoncér på siden</h3>
       <p>Er du rådgivende virksomhed og vil nå bygherrer, der læser om byggerådgivning? Bannerpladser kan købes direkte.</p>
-      <a class="js-mail" data-subject="Annoncering på Rådgiverguiden" href="#">Skriv for priser →</a>
+      <a href="/kontakt-os/?emne=Annoncering#kontakt">Skriv for priser →</a>
     </div>
   </div>
 </aside>

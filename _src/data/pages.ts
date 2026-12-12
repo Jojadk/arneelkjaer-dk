@@ -295,6 +295,7 @@ export const PAGES: Page[] = [
   },
   {
     key: "kontakt-os",
+    pageScript: "kontakt",
     path: "kontakt-os/",
     layout: "article",
     title: "Kontakt Rådgiverguiden",
@@ -304,7 +305,7 @@ export const PAGES: Page[] = [
     lead: "Skriv til os om indholdet, fejl, forslag til nye emner eller annoncering.",
     crumbs: [["Rådgiverguiden", "/"], ["Kontakt", null]],
     published: "2026-11-04",
-    modified: "2026-11-04",
+    modified: "2026-12-12",
     priority: 0.4,
     legacyNote: true,
     schema: "article",

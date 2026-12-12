@@ -8,8 +8,7 @@
     "build": "tsx build/build.ts",
     "typecheck": "tsc --noEmit",
     "all": "npm run fetch && npm run typecheck && npm run build",
-    "audit": "npm audit --audit-level=moderate",
-    "contact": "tsx scripts/contact.ts"
+    "audit": "npm audit --audit-level=moderate"
   },
   "devDependencies": {
     "@fontsource/ibm-plex-sans": "5.3.1",

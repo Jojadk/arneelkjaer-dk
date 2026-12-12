@@ -113,23 +113,51 @@ ${items}
   <p class="sg-empty"${ctx.suggestions.length ? ' hidden' : ''}>Der er ingen forslag på listen endnu. Bliv den første til at foreslå et emne.</p>`;
 }
 
-/** "Var siden nyttig?" og forslag/rettelser til redaktionen (e-mail). Vises i bunden af alle artikler. */
+/** Link til kontaktformularen med forudvalgt emne og side. */
+export function contactLink(subject: string, side?: string): string {
+  const q = new URLSearchParams({ emne: subject });
+  if (side) q.set('side', side);
+  return `/kontakt-os/?${q.toString()}#kontakt`;
+}
+
+/** "Var siden nyttig?" og forslag/rettelser via kontaktformularen. Vises i bunden af alle artikler. */
 export function feedback(p: Page): string {
   const side = SITE.origin + '/' + p.path;
-  const title = p.h1 ?? p.title;
-  const mail = (subject: string, body: string) =>
-    `<a class="js-mail" href="#" data-subject="${esc(subject)}" data-body="${esc(body)}">`;
   return `<section class="fb" data-page="${esc(p.path || '/')}" aria-labelledby="fb-h">
   <p class="fb-h" id="fb-h">Var siden nyttig?</p>
   <div class="fb-btns"><button type="button" data-v="ja">${'👍'} Ja</button><button type="button" data-v="nej">${'👎'} Nej</button></div>
   <p class="fb-thanks" hidden aria-live="polite"></p>
   <ul class="fb-links">
-    <li>${mail('Rettelse: ' + title, `Side: ${side}\n\nHvad er forkert eller forældet?\n\n\nKilde (valgfrit):\n`)}Foreslå en rettelse</a></li>
-    <li>${mail('Forslag til nyt emne', `Jeg kom fra: ${side}\n\nHvad skal guiden handle om?\n`)}Foreslå et nyt emne</a></li>
+    <li><a href="${esc(contactLink('Rettelse', side))}">Foreslå en rettelse</a></li>
+    <li><a href="${esc(contactLink('Forslag til nyt emne', side))}">Foreslå et nyt emne</a></li>
     <li><a href="/forslag.html">Se læsernes forslag</a></li>
   </ul>
-  <p class="fb-note">Forslag og rettelser sendes til redaktionen. Godkendte forslag kan blive vist uden navn på siden Læserforslag.</p>
+  <p class="fb-note">Forslag og rettelser sendes til redaktionen via kontaktformularen. Godkendte forslag kan blive vist uden navn på siden Læserforslag.</p>
 </section>`;
+}
+
+/** Kontaktformularen. Sendes til Workeren (SITE.contactApi), som tjekker bot, land og regnestykke og sender mailen. */
+export function contactForm(): string {
+  const opts = SITE.contactSubjects.map((s) => `<option>${esc(s)}</option>`).join('');
+  return `  <form class="kf" id="kf" novalidate data-api="${SITE.contactApi}" data-sitekey="${SITE.turnstileSiteKey}">
+    <div class="kf-grid">
+      <label>Navn<input name="name" autocomplete="name" required minlength="2" maxlength="100"></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+    </div>
+    <label>Emne<select name="subject">${opts}</select></label>
+    <label>Besked<textarea name="message" rows="7" required minlength="10" maxlength="5000"></textarea></label>
+    <input type="hidden" name="page">
+    <div class="kf-hp" aria-hidden="true"><label>Lad dette felt være tomt<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <fieldset class="kf-check">
+      <legend>Bekræft, at du ikke er en robot</legend>
+      <label><span class="kf-q">Henter regnestykke …</span><input name="answer" inputmode="numeric" autocomplete="off" maxlength="3" pattern="[0-9]{1,3}" required placeholder="Svar med tal"></label>
+      <div class="kf-ts"></div>
+    </fieldset>
+    <p class="kf-note">Beskeden sendes til redaktionen. Formularen kan kun bruges fra Danmark. Vi bruger dine oplysninger til at svare dig og gemmer dem ikke på siden. Læs mere i <a href="/privatlivspolitik.html#kontaktformular">privatlivspolitikken</a>.</p>
+    <p><button type="submit" class="bt-btn kf-send">Send besked</button></p>
+    <p class="kf-status" role="status" aria-live="polite"></p>
+  </form>
+  <noscript><p>Kontaktformularen kræver JavaScript.</p></noscript>`;
 }
 
 /** Udfylder pladsholdere i en sides indhold. */
@@ -143,7 +171,8 @@ export function expand(body: string, ctx: Ctx): string {
     qa: () => qa(),
     sitemap: () => sitemapPage(ctx),
     forslag: () => suggestions(ctx),
-    'forslag-knapper': () => `  <p class="sg-cta"><a class="bt-btn sg-primary js-mail" href="#" data-subject="Forslag til nyt emne" data-body="Hvad skal guiden handle om?\n">Foreslå et emne</a> <a class="bt-btn js-mail" href="#" data-subject="Rettelse" data-body="Side:\n\nHvad er forkert eller forældet?\n">Foreslå en rettelse</a></p>`,
+    'forslag-knapper': () => `  <p class="sg-cta"><a class="bt-btn sg-primary" href="${esc(contactLink('Forslag til nyt emne'))}">Foreslå et emne</a> <a class="bt-btn" href="${esc(contactLink('Rettelse'))}">Foreslå en rettelse</a></p>`,
+    kontaktform: () => contactForm(),
   };
   return body.replace(/^([ \t]*)<!--@([a-z-]+)-->/gm, (m, _indent: string, name: string) => {
     const fn = map[name];

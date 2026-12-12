@@ -1,0 +1,20 @@
+{
+  "name": "raadgiverguiden-kontakt",
+  "private": true,
+  "type": "module",
+  "description": "Kontaktformularens server (Cloudflare Worker): regnestykke, bot-tjek, kun Danmark, sender mail til redaktionen",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx test/worker.test.ts",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261210.1",
+    "tsx": "4.21.0",
+    "typescript": "7.0.2",
+    "wrangler": "4.173.1"
+  },
+  "overrides": {
+    "esbuild": "0.28.2"
+  }
+}

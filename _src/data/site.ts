@@ -14,6 +14,12 @@ export const SITE = {
     { href: '/om-os/', label: 'Om siden' },
     { href: '/privatlivspolitik.html', label: 'Privatlivspolitik' },
   ],
+  /** Kontaktformularens server (Cloudflare Worker, se worker/). */
+  contactApi: 'https://kontakt.arneelkjaer.dk',
+  /** Offentlig site key fra Cloudflare Turnstile. Tom = formularen viser, at den ikke er sat op endnu. */
+  turnstileSiteKey: '',
+  /** Emner i formularen. Skal svare til SUBJECTS i worker/src/handler.ts. */
+  contactSubjects: ['Spørgsmål til indholdet', 'Rettelse', 'Forslag til nyt emne', 'Annoncering', 'Andet'],
   /** Referrer-politik: sender kun domænet videre til andre sites. */
   referrer: 'strict-origin-when-cross-origin',
 } as const;
@@ -32,12 +38,12 @@ const GOOGLE_ANALYTICS = ['https://www.googletagmanager.com', 'https://*.google-
 
 export const CSP: Record<string, string[]> = {
   'default-src': ["'self'"],
-  'script-src': ["'self'", ...GOOGLE_ADS, ...GOOGLE_ANALYTICS],
+  'script-src': ["'self'", 'https://challenges.cloudflare.com', ...GOOGLE_ADS, ...GOOGLE_ANALYTICS],
   'style-src': ["'self'", "'unsafe-inline'"],
   'img-src': ["'self'", 'data:', 'https:'],
   'font-src': ["'self'"],
-  'connect-src': ["'self'", ...GOOGLE_ADS, ...GOOGLE_ANALYTICS],
-  'frame-src': [...GOOGLE_ADS],
+  'connect-src': ["'self'", 'https://kontakt.arneelkjaer.dk', ...GOOGLE_ADS, ...GOOGLE_ANALYTICS],
+  'frame-src': ['https://challenges.cloudflare.com', ...GOOGLE_ADS],
   'object-src': ["'none'"],
   'base-uri': ["'self'"],
   'form-action': ["'self'"],
