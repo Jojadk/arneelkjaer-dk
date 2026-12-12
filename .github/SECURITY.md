@@ -16,7 +16,7 @@ Se også [security.txt](https://arneelkjaer.dk/.well-known/security.txt).
 - Ingen sårbare filtyper udgives (ingen PHP, .env, databaser, backups eller logfiler); repoet er scannet for hemmeligheder.
 - Scannere, der leder efter kendte sårbare stier (WordPress, PHP, .env, .git, phpMyAdmin m.m.), får en tom
   404-afvisning uden links, annoncer eller måling (`_src/client/probe.ts`).
-- E-mailadressen samles først i browseren, så den ikke kan høstes fra kildekoden.
+- Kontakt-e-mailen findes kun krypteret og vises først, når den besøgende har løst et regnestykke (svaret er dekrypteringsnøglen).
 - Build: npm-pakker låst i `package-lock.json`, installeres uden install-scripts og auditeres.
   GitHub Actions er låst til commit-SHA og kører med mindst mulige rettigheder. Dependabot holder alt opdateret.
 

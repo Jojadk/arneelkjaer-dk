@@ -209,3 +209,19 @@ article, main, .nf{overflow-wrap:anywhere}
 .sg-st.aaben{color:var(--accent-ink)}
 .sg-empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
 .fb-btns[hidden],.fb-thanks[hidden]{display:none}
+
+/* ---------- Kontakt: regnestykke før e-mailen vises ---------- */
+.ct{width:min(420px,calc(100vw - 32px));padding:24px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 24px 48px rgba(16,24,40,.18)}
+.ct::backdrop{background:rgba(16,24,40,.45)}
+.ct-close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;color:var(--muted);cursor:pointer;border-radius:10px}
+.ct-close:hover{background:var(--tint);color:var(--ink)}
+.ct-h{margin:0 40px 6px 0;font:600 20px/1.3 "IBM Plex Serif",Georgia,serif}
+.ct-help{margin:0 0 16px;font-size:14px;color:var(--muted)}
+.ct-label{display:block;margin-bottom:8px;font-weight:600;font-size:17px}
+.ct input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font:500 18px "IBM Plex Sans",sans-serif;box-sizing:border-box}
+.ct input:focus{outline:3px solid var(--accent);outline-offset:1px}
+.ct-msg{min-height:22px;margin:8px 0;font-size:14px;color:#9B1C1C}
+.ct-row{display:flex;flex-wrap:wrap;gap:8px}
+.ct-row .bt-btn{display:inline-flex;align-items:center;text-decoration:none}
+.ct-ok{background:var(--accent)!important;color:#fff!important}
+.ct-addr{margin:8px 0 16px;padding:12px 14px;border-radius:10px;background:var(--accent-soft);font:600 16px "IBM Plex Sans",sans-serif;overflow-wrap:anywhere}

@@ -5,7 +5,7 @@ export default html`  <div class="callout"><svg class="ico" aria-hidden="true"><
 
   <h2 id="kontakt">Kontakt Rådgiverguiden</h2>
   <p>Har du spørgsmål til indholdet, fundet en fejl eller forslag til nye emner? Så skriv til os:</p>
-  <p class="contact-mail"><a class="js-mail" data-show href="#">[aktivér JavaScript for at se e-mail]</a></p>
+  <p class="contact-mail"><a class="js-mail" data-show href="#">Vis e-mail</a></p>
   <p>Vi kan ikke give konkret rådgivning om dit byggeprojekt. Har du brug for det, så kontakt en rådgivende ingeniør, en arkitekt eller din kommune.</p>
 
   <h2 id="annoncering">Annoncering</h2>

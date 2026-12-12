@@ -31,6 +31,7 @@ npm run fetch       # hent status på lovforslag (beholder kendt status ved fejl
 npm run typecheck   # TypeScript-tjek
 npm run build       # byg sitet til repoets rod
 npm run audit       # sikkerhedstjek af pakker
+CONTACT_EMAIL=ny@adresse.dk npm run contact   # skift kontakt-e-mail (krypteres)
 ```
 
 ## Typiske opgaver
@@ -49,6 +50,7 @@ Buildet laver statiske JSON-filer fra de samme data:
 
 - **Content Security Policy** sættes som `<meta>` på alle sider (`CSP` i `data/site.ts`). Kun egne scripts og Googles
   annonce- og statistiktjenester må køre. Brug aldrig inline-scripts eller `onclick=` m.m.; læg koden i `client/`.
+- **Kontakt-e-mail** findes kun krypteret (`data/contact.json`). Den låses op i browseren, når den besøgende løser et regnestykke skrevet med ord; svaret er nøglen (PBKDF2 600.000 iterationer + AES-GCM). Skift adresse med `npm run contact`.
 - **Skrifttyper** hostes selv (`@fontsource`-pakkerne kopieres til `/assets/fonts`).
 - **Eksterne links** får automatisk `rel="noopener"`. JSON-LD escapes, så `</script>` ikke kan bryde ud.
 - **security.txt** (RFC 9116) genereres til `/.well-known/security.txt` og fornyes ved hvert build.
