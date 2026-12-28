@@ -174,7 +174,7 @@ async function main() {
   api('ordbog', { antal: GLOSSARY.length, ord: GLOSSARY.map((g) => ({ id: g.id, ord: g.term, forklaring: plain(g.def.replace(/\s*<a [^>]*>Læs mere<\/a>/, '')), url: `${SITE.origin}/ordbog.html#${g.id}` })) });
   api('hurtige-svar', { grupper: QA.map((g) => ({ id: g.id, titel: g.title, svar: g.items.map((i) => ({ id: i.id, spoergsmaal: i.q, svar: plain(i.a), url: `${SITE.origin}/hurtige-svar.html#${i.id}`, guide: i.more ? SITE.origin + i.more.href : null })) })) });
   api('sider', { sider: indexable.map((p) => ({ url: url(p.path), titel: p.h1 ?? p.title, beskrivelse: p.description ?? null, opdateret: p.modified ?? null })) });
-  api('lovforslag', { lovforslag: Object.values(ctx.bills) });
+  api('lovforslag', { lovforslag: Object.values(ctx.bills).map(({ url: _u, ...b }) => b) });
   api('forslag', { forslag: suggestions });
   api('index', {
     endpoints: ['nyheder', 'ordbog', 'hurtige-svar', 'sider', 'lovforslag', 'forslag'].map((n) => `${SITE.origin}/api/${n}.json`),

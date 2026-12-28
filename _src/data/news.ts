@@ -2,20 +2,53 @@
 // "bill" kobler en nyhed til et lovforslag, så status kan hentes automatisk fra Folketinget (scripts/fetch-ft.ts).
 import type { NewsItem, WatchItem } from '../build/types';
 
-export const STATUS_DATE = "2026-12-11";
+export const STATUS_DATE = "2026-12-28";
 
 export const WATCH: WatchItem[] = [
-  { icon: "i-shield", title: "Byggeskadeforsikringen udfases 1. januar 2027", text: "Loven er vedtaget. Søger du byggetilladelse fra 1. januar 2027, er der ikke længere krav om byggeskadeforsikring. Sager søgt før den dato følger de gamle regler. Følg med i, om der kommer en arbejdsgruppe om forbrugerbeskyttelse ved nybyggeri. <a href=\"#2026-12-l77-vedtaget\">Læs mere</a>", bill: { nr: "L 77", samling: "20261" } },
-  { icon: "i-wave", title: "L 22: Skærpede krav om klimatilpasning", text: "Lovforslaget er på vej gennem Folketinget, og udvalget har afgivet betænkning. Det ventes at træde i kraft 1. januar 2027 og stiller krav om sikring mod oversvømmelse og erosion, før der kan lokalplanlægges i fareområder. <a href=\"#2026-10-l22\">Læs mere</a>", bill: { nr: "L 22", samling: "20261" } },
-  { icon: "i-paragraph", title: "Lovforslagene om EU's bygningsdirektiv", text: "Ændringen af byggeloven (ladepunkter, bygningsautomatik, solenergi og cykelparkering) og lovforslaget om energimærkning, minimumskrav og renoveringspas stod i lovprogrammet til fremsættelse i anden halvdel af november. Vi har ikke kunnet finde dem fremsat pr. 11. december 2026, så de er stadig udkast." },
+  { icon: "i-shield", title: "Byggeskadeforsikringen udfases 1. januar 2027", text: "Loven er vedtaget og stadfæstet. Søger du byggetilladelse fra 1. januar 2027, er der ikke længere krav om byggeskadeforsikring. Sager søgt før den dato følger de gamle regler. <a href=\"#2026-12-l77-vedtaget\">Læs mere</a>", bill: { nr: "L 77", samling: "20261" } },
+  { icon: "i-wave", title: "Skærpede krav om klimatilpasning fra 1. januar 2027", text: "L 22 er vedtaget. Fra 1. januar 2027 skal kommunen tage stilling til fareområder for oversvømmelse og erosion, før der vedtages en lokalplan, og i landzone kan byggestart og ibrugtagning gøres betinget af sikring. <a href=\"#2026-12-l22-vedtaget\">Læs mere</a>", bill: { nr: "L 22", samling: "20261" } },
+  { icon: "i-paragraph", title: "Lovforslagene om EU's bygningsdirektiv", text: "Ændringen af byggeloven (ladepunkter, bygningsautomatik, solenergi og cykelparkering) og lovforslaget om energimærkning, minimumskrav og renoveringspas stod i lovprogrammet til fremsættelse i anden halvdel af november. Vi har ikke kunnet finde dem fremsat pr. 28. december 2026, så de er stadig udkast." },
   { icon: "i-book", title: "Statusrapport om det nye bygningsreglement", text: "En statusrapport om det helhedsorienterede bygningsreglement er planlagt til udgangen af 2026 og skal danne grundlag for den politiske beslutning om det videre ambitionsniveau." },
 ];
 
 export const NEWS: NewsItem[] = [
   {
+    id: "2026-12-status",
+    date: "2026-12-28",
+    title: "Bygningsdirektivet: lovforslagene er stadig ikke fremsat",
+    short: "Bygningsdirektivet: lovforslagene er stadig ikke fremsat",
+    body: `<p>Ifølge lovprogrammet skulle ændringen af byggeloven og lovforslaget om energibesparelser i bygninger fremsættes i anden halvdel af november 2026. Pr. 28. december kan vi stadig ikke finde dem på listen over fremsatte lovforslag, og de forventes nu tidligst i det nye år. Indholdet kendes fra høringsudkastene fra december 2025, men det kan ændre sig, før forslagene fremsættes. Vi opdaterer, når de kommer.</p>`,
+    guides: [{ label: "Energimærke", href: "/energimaerke.html#lovforslag" }, { label: "Bygningsreglementet", href: "/bygningsreglementet.html#aendringer" }],
+    sources: [
+      { label: "Lovforslag i folketingsåret 2026-27" },
+      { label: "Statsministeriet, lovprogram 2026/27" },
+    ],
+  },
+  {
+    id: "2026-12-l22-vedtaget",
+    date: "2026-12-17",
+    title: "Vedtaget: Skærpede krav om klimatilpasning gælder fra 1. januar 2027",
+    short: "Vedtaget: Skærpede krav om klimatilpasning fra 1. januar 2027",
+    bill: { nr: "L 22", samling: "20261" },
+    body: `<p>Folketinget vedtog L 22 ved 3. behandling. Loven træder i kraft 1. januar 2027 og ændrer planloven, naturbeskyttelsesloven og byggeloven. For byggeriet betyder det:</p>
+<ul>
+  <li><strong>Fareområder:</strong> Før en lokalplan vedtages i et område på statens kort over potentielle fareområder, skal kommunen tage stilling til, om området skal udpeges som fareområde for oversvømmelse eller erosion.</li>
+  <li><strong>Sikringsniveau:</strong> I udpegede fareområder fastsætter kommuneplanen, hvor godt nyt byggeri skal sikres.</li>
+  <li><strong>Betinget byggeri i landzone:</strong> Byggestart og ibrugtagning kan gøres betinget af, at sikringen er etableret, og kommunen kan kræve sikkerhedsstillelse efter byggeloven.</li>
+  <li><strong>Overgang:</strong> Planforslag, der er offentliggjort før 1. januar 2027, følger de gamle regler.</li>
+</ul>
+<p>Plan- og Landdistriktsstyrelsen har varslet webinarer og en vejledning om de nye regler. Planlægger du byggeri lavt, kystnært eller ved vandløb, så spørg kommunen tidligt, om grunden ligger i et potentielt fareområde.</p>`,
+    guides: [{ label: "Byggemodning", href: "/raadgivning/byggemodning/" }, { label: "Færdigmelding og ibrugtagning", href: "/ibrugtagning.html" }],
+    sources: [
+      { label: "Folketinget, L 22 (2026-27), vedtaget 17. december 2026" },
+      { label: "Folketingstidende, lovforslag som vedtaget" },
+      { label: "Plan- og Landdistriktsstyrelsen, 9. december 2026" },
+    ],
+  },
+  {
     id: "2026-12-l77-vedtaget",
     date: "2026-12-03",
-    title: "Vedtaget: Byggeskadeforsikringen er ikke lovpligtig fra 1. januar 2027",
+    title: "Vedtaget og stadfæstet: Byggeskadeforsikringen er ikke lovpligtig fra 1. januar 2027",
     short: "Vedtaget: Byggeskadeforsikringen er ikke lovpligtig fra 1. januar 2027",
     bill: { nr: "L 77", samling: "20261" },
     body: `<p>Folketinget vedtog L 77. Byggelovens regler om obligatorisk byggeskadeforsikring ophæves fra 1. januar 2027. Det har betydning for, hvad du skal sende med ved færdigmelding:</p>
@@ -27,19 +60,7 @@ export const NEWS: NewsItem[] = [
 <p>Bygherrer, der bygger boliger til salg eller udlejning, bør tage stilling til, om køberne skal tilbydes en frivillig forsikring, og hvordan 1- og 5-årsgennemgangene i så fald skal håndteres. DI Byggeri har foreslået en arbejdsgruppe om alternativer, der kan beskytte forbrugerne.</p>`,
     guides: [{ label: "Færdigmelding og ibrugtagning", href: "/ibrugtagning.html#paragraf-40" }, { label: "Ordbog: Byggeskadeforsikring", href: "/ordbog.html#byggeskadeforsikring" }],
     sources: [
-      { label: "DI Byggeri, 8. december 2026", url: "https://www.danskindustri.dk/brancher/di-byggeri/nyheder/arkiv/nyheder/2026/12/farvel-til-obligatorisk-byggeskadeforsikring-i-2027" },
-    ],
-  },
-  {
-    id: "2026-12-status",
-    date: "2026-12-06",
-    title: "Bygningsdirektivet: lovforslagene er endnu ikke fremsat",
-    short: "Bygningsdirektivet: lovforslagene er endnu ikke fremsat",
-    body: `<p>Ifølge lovprogrammet skulle ændringen af byggeloven og lovforslaget om energibesparelser i bygninger fremsættes i anden halvdel af november 2026. Pr. 11. december kan vi ikke finde dem på listen over fremsatte lovforslag. Indholdet kendes fra høringsudkastene fra december 2025, men det kan ændre sig, før forslagene fremsættes. Vi opdaterer, når de kommer.</p>`,
-    guides: [{ label: "Energimærke", href: "/energimaerke.html#lovforslag" }, { label: "Bygningsreglementet", href: "/bygningsreglementet.html#aendringer" }],
-    sources: [
-      { label: "Lovforslag i folketingsåret 2026-27", url: "https://ftdoks.dk/sager/2026-27/lovforslag" },
-      { label: "Statsministeriet, lovprogram 2026/27", url: "https://stm.dk/media/bnzpe5j3/lovgivning-folketingsaaret-2026-2027.pdf" },
+      { label: "DI Byggeri, 8. december 2026" },
     ],
   },
   {
@@ -51,8 +72,8 @@ export const NEWS: NewsItem[] = [
 <p>Overgangsregler: Byggesager, hvor der er søgt byggetilladelse før 1. januar 2027, følger de gamle regler og skal stadig dokumentere forsikringen ved færdigmelding. Eksisterende policer løber videre på deres vilkår. Forslaget var i høring fra 1. september 2026 og blev <a href="#2026-12-l77-vedtaget">vedtaget 3. december 2026</a>.</p>`,
     guides: [{ label: "Færdigmelding og ibrugtagning", href: "/ibrugtagning.html#paragraf-40" }],
     sources: [
-      { label: "DLA Piper, Nyt fra Entrepriseret, november 2026", url: "https://denmark.dlapiper.com/da/nyhed/nyt-fra-entrepriseret-november-2026" },
-      { label: "Lovguiden, 1. september 2026", url: "https://www.lovguiden.dk/det-offentlige/aeldreministeriet/2026-09-01-byggeskadeforsikringen-udfases-fra-2027-i-nyt-lovforslag" },
+      { label: "DLA Piper, Nyt fra Entrepriseret, november 2026" },
+      { label: "Lovguiden, 1. september 2026" },
     ],
   },
   {
@@ -65,9 +86,9 @@ export const NEWS: NewsItem[] = [
 <p>Forslaget var til 1. behandling 12. november 2026 og er sendt i udvalg. En ny vejledning om klimatilpasning i kommune- og lokalplaner var i høring til 18. november 2026. Planforslag, der er offentliggjort før 1. januar 2027, er ikke omfattet.</p>`,
     guides: [{ label: "Byggemodning", href: "/raadgivning/byggemodning/" }],
     sources: [
-      { label: "Lovguiden, 21. oktober 2026", url: "https://www.lovguiden.dk/dokument/hoeringsportalen/21-10-2026-ny-vejledning-om-klimatilpasning-i-kommune-og-lokalplaner-understoetter-de-skaerpede-planlovsregler-om-fareomraader-og-sikringsniveauer-fra-1-januar-2027" },
-      { label: "PlanAssist, L 22", url: "https://planassist.dk/l22/" },
-      { label: "Folketinget, L 22", url: "https://www.ft.dk/samling/20261/lovforslag/l22/index.htm" },
+      { label: "Lovguiden, 21. oktober 2026" },
+      { label: "PlanAssist, L 22" },
+      { label: "Folketinget, L 22" },
     ],
   },
   {
@@ -82,7 +103,7 @@ export const NEWS: NewsItem[] = [
 </ul>`,
     guides: [{ label: "Energimærke", href: "/energimaerke.html#lovforslag" }, { label: "Færdigmelding og ibrugtagning", href: "/ibrugtagning.html#paragraf-40" }, { label: "Bygningsreglementet", href: "/bygningsreglementet.html#aendringer" }],
     sources: [
-      { label: "Statsministeriet, Lovgivning folketingsåret 2026/27", url: "https://stm.dk/media/bnzpe5j3/lovgivning-folketingsaaret-2026-2027.pdf" },
+      { label: "Statsministeriet, Lovgivning folketingsåret 2026/27" },
     ],
   },
   {
@@ -91,7 +112,7 @@ export const NEWS: NewsItem[] = [
     title: "Bygningsdirektivet bliver forsinket i Danmark",
     body: `<p>EU-fristen for at gennemføre det reviderede bygningsdirektiv var 29. maj 2026. Vedtagelsen af de nye regler blev udskudt, da der blev udskrevet folketingsvalg, og de tilhørende ændringer af bygningsreglementet er forsinket med dem. Kravene, blandt andet om nulemissionsbygninger, bygningsautomatik, solenergi og en ny metode til at beregne energiforbruget, ventes indfaset fra 2027 til 2031 med forskellige frister for offentlige og private bygherrer.</p>`,
     sources: [
-      { label: "Byens Ejendom, 27. maj 2026", url: "https://byensejendom.dk/article/indforer-nyt-bygningsreglement-br27---5-milliarder-43981" },
+      { label: "Byens Ejendom, 27. maj 2026" },
     ],
   },
   {
@@ -100,7 +121,7 @@ export const NEWS: NewsItem[] = [
     title: "Høring om ændringer af BR18 efter bygningsdirektivet",
     body: `<p>Social- og Boligstyrelsen sendte et udkast til ændring af bygningsreglementet i høring. Udkastet omfatter blandt andet krav til nulemissionsbygninger, bygningsautomatik og solenergi. Høringsfristen var 17. marts 2026.</p>`,
     sources: [
-      { label: "Høringsportalen", url: "https://hoeringsportalen.dk/Hearing/Details/71068" },
+      { label: "Høringsportalen" },
     ],
   },
   {
@@ -110,7 +131,7 @@ export const NEWS: NewsItem[] = [
     body: `<p>EU's forenklingspakke Omnibus I blev endeligt godkendt. Rapporteringskravene efter CSRD og dermed EU-taksonomien gælder nu for virksomheder med over 1.000 ansatte og over 450 mio. euro i omsætning, og de virksomheder, der skulle i gang senere, skal først rapportere i 2028 for regnskabsåret 2027.</p>`,
     guides: [{ label: "EU-taksonomien", href: "/eu-taksonomi.html#hvem" }],
     sources: [
-      { label: "Novisto", url: "https://novisto.com/resources/blogs/eu-simplified-csrd-omnibus-final-approval-2026" },
+      { label: "Novisto" },
     ],
   },
   {
@@ -119,8 +140,8 @@ export const NEWS: NewsItem[] = [
     title: "Lovforslag om bygningsdirektivet i høring",
     body: `<p>To lovforslag blev sendt i høring: en ændring af byggeloven om ladestandere, bygningsautomatik, solenergi, cykelparkering og nulemissionsbygninger (15. december) og et lovforslag om energimærkning og renovering (8. december). Høringsudkastet om energi indeholdt blandt andet minimumskrav til erhvervsbygninger på 190 kWh/m²/år inden 2030 og 168 kWh/m²/år inden 2033, så de dårligste bygninger skal renoveres først.</p>`,
     sources: [
-      { label: "Lovguiden (byggeloven)", url: "https://www.lovguiden.dk/dokument/hoeringsportalen/15-12-2025-hoering-over-lovforslag-om-aendring-af-byggeloven-vedroerende-implementering-af-bygningsdirektivet-med-krav-til-ladestandere-solenergi-og-cykelparkering" },
-      { label: "Lovguiden (energimærkning)", url: "https://www.lovguiden.dk/afgorelse/08-12-2025-lovforslag-om-implementering-af-bygningsdirektivet-og-energieffektivitetsdirektivet-med-nye-krav-til-energimaerkning-og-renovering" },
+      { label: "Lovguiden (byggeloven)" },
+      { label: "Lovguiden (energimærkning)" },
     ],
   },
   {
@@ -130,7 +151,7 @@ export const NEWS: NewsItem[] = [
     body: `<p>Grænseværdierne for nybyggeriets klimaaftryk blev skærpet og udvidet til de fleste nye bygninger over 150 m², og der kom en særskilt grænse for byggeprocessen. Den næste skærpelse for enfamiliehuse, rækkehuse og sommerhuse er planlagt i 2027.</p>`,
     guides: [{ label: "Klimakrav og LCA", href: "/klimakrav-lca.html#graensevaerdier" }],
     sources: [
-      { label: "DLA Piper", url: "https://denmark.dlapiper.com/da/nyhed/aendringer-til-klimakrav-ved-nybyggeri" },
+      { label: "DLA Piper" },
     ],
   },
   {
@@ -139,7 +160,7 @@ export const NEWS: NewsItem[] = [
     title: "Lempede energikrav ved transformation",
     body: `<p>Energikravene ved transformation af eksisterende bygninger, fx fra kontor til bolig, blev lempet, så de svarer til kravene ved større renoveringer. Ændringen er en del af arbejdet med et helhedsorienteret bygningsreglement.</p>`,
     sources: [
-      { label: "Social- og Boligstyrelsen", url: "https://www.sbst.dk/byggeri/helhedsorienteret-bygningsreglement/strategi-for-helhedsorienteret-bygningsreglement/status-paa-strategi-for-helhedsorienteret-bygningsreglement" },
+      { label: "Social- og Boligstyrelsen" },
     ],
   },
 ];

@@ -21,7 +21,7 @@ function billBadge(ctx: Ctx, b?: { nr: string; samling: string }): string {
   const s = ctx.bills[billKey(b)];
   if (!s?.status) return '';
   const when = s.updated ? ` (${dkDate(s.updated)})` : '';
-  const link = s.url ? ` <a href="${esc(s.url)}" rel="noopener">Se sagen på ft.dk</a>` : '';
+  const link = ' Kilde: Folketinget.';
   return `<p class="news-status"><strong>${esc(b.nr)} i Folketinget:</strong> ${esc(s.status)}${when}.${link}</p>`;
 }
 
@@ -37,7 +37,7 @@ function newsItem(ctx: Ctx, n: NewsItem): string {
   const guides = n.guides?.length
     ? `\n      <p class="news-links">${n.guides.length > 1 ? 'Berørte guider' : 'Berørt guide'}: ${n.guides.map((g) => `<a href="${g.href}">${esc(g.label)}</a>`).join(' · ')}</p>`
     : '';
-  const src = `\n      <p class="news-src">${n.sources.length > 1 ? 'Kilder' : 'Kilde'}: ${n.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a>`).join(' · ')}</p>`;
+  const src = `\n      <p class="news-src">${n.sources.length > 1 ? 'Kilder' : 'Kilde'}: ${n.sources.map((s) => esc(s.label)).join(' · ')}</p>`;
   const status = billBadge(ctx, n.bill);
   return `    <li id="${n.id}">
       <time datetime="${n.date}">${dkDate(n.date)}</time>

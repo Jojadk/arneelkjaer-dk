@@ -64,7 +64,8 @@ export interface NewsItem {
   /** HTML-afsnit og -lister. */
   body: string;
   guides?: { label: string; href: string }[];
-  sources: { label: string; url: string }[];
+  /** Kildeangivelser som tekst (vises ikke som links). */
+  sources: { label: string }[];
   /** Lovforslag i Folketinget, fx { nr: "L 77", samling: "20261" }, så status kan hentes automatisk. */
   bill?: { nr: string; samling: string };
 }

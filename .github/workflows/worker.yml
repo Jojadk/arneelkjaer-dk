@@ -2,7 +2,8 @@
 # Kræver disse repository secrets (Settings → Secrets and variables → Actions):
 #   CLOUDFLARE_API_TOKEN   API-token med rettigheden "Edit Cloudflare Workers"
 #   CLOUDFLARE_ACCOUNT_ID  Cloudflare-kontoens ID
-#   MAIL_TO                redaktionens e-mail (skal være verificeret i Cloudflare Email Routing)
+#   MAIL_TO                redaktionens e-mail (samme som Resend-kontoen)
+#   RESEND_API_KEY         API-nøgle fra resend.com (eller udelad og brug Cloudflare Email Routing)
 #   TURNSTILE_SECRET       secret key fra Cloudflare Turnstile
 #   CHALLENGE_SECRET       lang tilfældig streng (fx 64 tegn)
 name: Kontakt-server
@@ -58,9 +59,11 @@ jobs:
           wranglerVersion: '4.173.1'
           secrets: |
             MAIL_TO
+            RESEND_API_KEY
             TURNSTILE_SECRET
             CHALLENGE_SECRET
         env:
           MAIL_TO: ${{ secrets.MAIL_TO }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           TURNSTILE_SECRET: ${{ secrets.TURNSTILE_SECRET }}
           CHALLENGE_SECRET: ${{ secrets.CHALLENGE_SECRET }}

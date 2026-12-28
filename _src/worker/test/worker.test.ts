@@ -139,6 +139,30 @@ r = await handle(req('POST', '/send', { body: base }), env2, deps);
 assert.equal(r.status, 429);
 ok('rate limit giver 429');
 
+// 14. Resend: samme besked sendes via Resends API, med afsenderen som svaradresse
+const calls: { url: string; body: Record<string, unknown> }[] = [];
+const depsR = { ...deps, fetch: (async (u: string | URL | Request, init?: RequestInit) => {
+  if (String(u).includes('resend.com')) { calls.push({ url: String(u), body: JSON.parse(String(init!.body)) }); return new Response('{"id":"x"}', { status: 200 }); }
+  return new Response(JSON.stringify({ success: true }));
+}) as typeof fetch };
+const envR: Env = { ...env, MAIL: undefined, RESEND_API_KEY: 're_test', MAIL_FROM: 'onboarding@resend.dev' };
+const c4 = await challenge();
+clock += 5000;
+r = await handle(req('POST', '/send', { body: { ...base, token: c4.token, answer: String(solve(c4.q)) } }), envR, depsR);
+assert.equal(r.status, 200);
+assert.equal(calls.length, 1);
+assert.deepEqual(calls[0].body.to, ['redaktion@example.dk']);
+assert.equal(calls[0].body.reply_to, 'Test Person <test@example.dk>');
+assert.match(String(calls[0].body.text), /BR18 § 40/);
+ok('mail via Resend: modtager, svaradresse og tekst er korrekte');
+
+// 15. Ingen mailudbyder sat op: pæn fejl, ingen afsendelse
+const c5 = await challenge();
+clock += 5000;
+r = await handle(req('POST', '/send', { body: { ...base, token: c5.token, answer: String(solve(c5.q)) } }), { ...env, MAIL: undefined }, deps);
+assert.equal(r.status, 502);
+ok('mangler mailopsætning: pæn fejl (502), intet sendes');
+
 assert.ok(buildMime({ from: 'a@b.dk', to: 'c@d.dk', replyTo: 'e@f.dk', replyName: 'Æ', subject: 'Ø', text: 'Å', now: clock }).includes('=?UTF-8?B?'));
 console.log(results.join('\n'));
 console.log(`\n${results.length} tests bestået. Sendte mails: ${sent.length}`);

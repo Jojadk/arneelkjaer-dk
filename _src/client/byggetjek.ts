@@ -42,7 +42,7 @@ const Q: Question[] = [
 
 const TAG: Record<Tag, string> = { krav: 'Krav', anb: 'Anbefalet', vej: 'På vej' };
 const FASE = ['', 'Før ansøgning og projektering', 'Under byggeriet', 'Aflevering og færdigmelding', 'Efter ibrugtagning'];
-const RULES_DATE = '11. december 2026';
+const RULES_DATE = '28. december 2026';
 
 const root = document.getElementById('bt');
 if (root) init(root);
@@ -116,8 +116,8 @@ function init(root: HTMLElement) {
     const add = (fase: Item['fase'], tag: Tag, t: string, d: string, href: string) => L.push({ fase, tag, t, d, href });
 
     // 1. Før ansøgning
-    if (s.vand !== 'nej') add(1, 'vej', 'Tjek om grunden ligger i et potentielt fareområde',
-      'Lovforslag L 22 lægger op til, at kommunen fra 1. januar 2027 skal tage stilling til fareområder for oversvømmelse og erosion, før der vedtages en lokalplan, og kan stille krav om sikring. Se statens kort over potentielle fareområder.' + billNote('L 22'), '/nyt-i-byggeriet.html#2026-10-l22');
+    if (s.vand !== 'nej') add(1, 'krav', 'Tjek om grunden ligger i et potentielt fareområde',
+      'Fra 1. januar 2027 skal kommunen tage stilling til fareområder for oversvømmelse og erosion, før der vedtages en lokalplan, og i landzone kan byggestart og ibrugtagning gøres betinget af sikring. Spørg kommunen tidligt, og se statens kort over potentielle fareområder.' + billNote('L 22'), '/nyt-i-byggeriet.html#2026-12-l22-vedtaget');
     if (prof) add(1, 'anb', 'Overvej en bygherrerådgiver',
       'Ved større eller professionelle byggerier hjælper en bygherrerådgiver med byggeprogram, udbud, kontrolplaner og opfølgning.', '/raadgivning/bygherreraadgivning/');
     add(1, 'krav', 'Fastlæg konstruktionsklasse og brandklasse',

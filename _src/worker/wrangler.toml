@@ -1,20 +1,18 @@
 # Cloudflare Worker for kontaktformularen på arneelkjaer.dk
+#
+# Standardopsætning (enkel): Workeren kører på din gratis workers.dev-adresse, og mail sendes via Resend.
+# Domænet behøver IKKE flyttes til Cloudflare.
 name = "raadgiverguiden-kontakt"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
-workers_dev = false
-
-# Workeren svarer på kontakt.arneelkjaer.dk (domænet skal ligge i Cloudflare)
-routes = [{ pattern = "kontakt.arneelkjaer.dk", custom_domain = true }]
+workers_dev = true
 
 [vars]
 ALLOWED_ORIGINS = "https://arneelkjaer.dk,https://www.arneelkjaer.dk"
 ALLOWED_COUNTRIES = "DK"
-MAIL_FROM = "kontakt@arneelkjaer.dk"
-
-# Sender mail via Cloudflare Email Routing. Modtageren skal være verificeret i Email Routing.
-[[send_email]]
-name = "MAIL"
+# Med Resends gratis testafsender kan der kun sendes til den e-mail, Resend-kontoen er oprettet med.
+# Verificerer du domænet i Resend, kan du skifte til fx kontakt@arneelkjaer.dk.
+MAIL_FROM = "onboarding@resend.dev"
 
 # Højst 5 afsendelser pr. minut pr. IP
 [[ratelimits]]
@@ -22,7 +20,14 @@ name = "LIMITER"
 namespace_id = "1001"
 simple = { limit = 5, period = 60 }
 
-# Hemmeligheder (sættes med `wrangler secret put` eller via GitHub Actions):
-#   MAIL_TO            din e-mail (modtager)
+# Hemmeligheder (sættes via GitHub Actions, se .github/workflows/worker.yml):
+#   MAIL_TO            din e-mail (modtager; samme som din Resend-konto)
+#   RESEND_API_KEY     API-nøgle fra Resend
 #   CHALLENGE_SECRET   lang tilfældig streng
 #   TURNSTILE_SECRET   secret key fra Turnstile
+#
+# Alternativ: ligger domænet i Cloudflare med Email Routing, kan du i stedet bruge:
+#   routes = [{ pattern = "kontakt.arneelkjaer.dk", custom_domain = true }]
+#   [[send_email]]
+#   name = "MAIL"
+# og sætte MAIL_FROM = "kontakt@arneelkjaer.dk" (RESEND_API_KEY udelades).

@@ -1,6 +1,6 @@
 {
  "kilde": "https://arneelkjaer.dk",
- "genereret": "2026-12-17",
+ "genereret": "2026-12-28",
  "licens": "Fri brug med kildeangivelse (Rådgiverguiden, arneelkjaer.dk)",
  "endpoints": [
   "https://arneelkjaer.dk/api/nyheder.json",

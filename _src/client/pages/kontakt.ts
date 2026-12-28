@@ -83,7 +83,7 @@ function init(form: HTMLFormElement) {
     document.head.appendChild(s);
   }
 
-  if (!sitekey) {
+  if (!sitekey || !api) {
     disable('Kontaktformularen er ved at blive sat op og kan ikke bruges endnu.');
     return;
   }

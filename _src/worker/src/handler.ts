@@ -11,6 +11,7 @@
  *   4. Honeypot-felt og minimumstid (tidspunktet ligger i det signerede token og kan ikke forfalskes)
  *
  * Modtagerens e-mail ligger kun som hemmelighed (MAIL_TO) i Workeren.
+ * Mail sendes via Resend (RESEND_API_KEY) eller Cloudflare Email Routing (send_email-binding MAIL).
  */
 
 export interface Env {
@@ -26,7 +27,10 @@ export interface Env {
   ALLOWED_ORIGINS: string;
   /** Tilladte lande (ISO-koder), kommasepareret. Standard: DK */
   ALLOWED_COUNTRIES?: string;
-  MAIL: { send(message: unknown): Promise<void> };
+  /** Mail via Resend (enkleste opsætning, ingen domæneflytning). Sættes som secret. */
+  RESEND_API_KEY?: string;
+  /** Mail via Cloudflare Email Routing (kræver domænet i Cloudflare). */
+  MAIL?: { send(message: unknown): Promise<void> };
   LIMITER?: { limit(opts: { key: string }): Promise<{ success: boolean }> };
 }
 
@@ -216,9 +220,21 @@ export async function handle(req: Request, env: Env, deps: Deps): Promise<Respon
       'Svar direkte på denne mail for at svare afsenderen.',
     ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
 
-    const mime = buildMime({ from: env.MAIL_FROM, to: env.MAIL_TO, replyTo: email, replyName: name, subject: `[Rådgiverguiden] ${subject}`, text, now });
+    const fullSubject = `[Rådgiverguiden] ${subject}`;
     try {
-      await env.MAIL.send(deps.makeMessage(env.MAIL_FROM, env.MAIL_TO, mime));
+      if (env.RESEND_API_KEY) {
+        const res = await deps.fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ from: `Rådgiverguiden <${env.MAIL_FROM}>`, to: [env.MAIL_TO], reply_to: `${name} <${email}>`, subject: fullSubject, text }),
+        });
+        if (!res.ok) throw new Error('resend ' + res.status);
+      } else if (env.MAIL) {
+        const mime = buildMime({ from: env.MAIL_FROM, to: env.MAIL_TO, replyTo: email, replyName: name, subject: fullSubject, text, now });
+        await env.MAIL.send(deps.makeMessage(env.MAIL_FROM, env.MAIL_TO, mime));
+      } else {
+        throw new Error('ingen mailudbyder');
+      }
     } catch {
       return json({ ok: false, error: 'send', message: 'Beskeden kunne ikke sendes lige nu. Prøv igen senere.' }, 502, okOrigin);
     }
