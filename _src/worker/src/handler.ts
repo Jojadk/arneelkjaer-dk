@@ -11,8 +11,10 @@
  *   4. Honeypot-felt og minimumstid (tidspunktet ligger i det signerede token og kan ikke forfalskes)
  *
  * Modtagerens e-mail ligger kun som hemmelighed (MAIL_TO) i Workeren.
- * Mail sendes via Resend (RESEND_API_KEY) eller Cloudflare Email Routing (send_email-binding MAIL).
+ * Mail sendes via GitHub (krypteret videresendelse, se payload.ts og _src/mailer), Resend eller Cloudflare Email Routing.
  */
+
+import { seal } from './payload';
 
 export interface Env {
   /** Modtager (verificeret i Cloudflare Email Routing). Sættes som secret. */
@@ -27,7 +29,15 @@ export interface Env {
   ALLOWED_ORIGINS: string;
   /** Tilladte lande (ISO-koder), kommasepareret. Standard: DK */
   ALLOWED_COUNTRIES?: string;
-  /** Mail via Resend (enkleste opsætning, ingen domæneflytning). Sættes som secret. */
+  /**
+   * Mail via GitHub (standard): beskeden krypteres med PAYLOAD_KEY og sendes til GitHub (repository_dispatch),
+   * hvor workflowet "Send kontaktmail" sender den via SMTP. Begge sættes som secrets.
+   */
+  GH_DISPATCH_TOKEN?: string;
+  PAYLOAD_KEY?: string;
+  /** GitHub-repo, der modtager beskeden. */
+  GH_REPO?: string;
+  /** Mail via Resend (alternativ). Sættes som secret. */
   RESEND_API_KEY?: string;
   /** Mail via Cloudflare Email Routing (kræver domænet i Cloudflare). */
   MAIL?: { send(message: unknown): Promise<void> };
@@ -222,7 +232,21 @@ export async function handle(req: Request, env: Env, deps: Deps): Promise<Respon
 
     const fullSubject = `[Rådgiverguiden] ${subject}`;
     try {
-      if (env.RESEND_API_KEY) {
+      if (env.GH_DISPATCH_TOKEN && env.PAYLOAD_KEY && env.GH_REPO) {
+        const sealed = await seal(env.PAYLOAD_KEY, { name, email, subject, message, page: pageOk, country, ts: now });
+        const res = await deps.fetch(`https://api.github.com/repos/${env.GH_REPO}/dispatches`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`,
+            Accept: 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28',
+            'User-Agent': 'raadgiverguiden-kontakt',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ event_type: 'kontakt', client_payload: sealed }),
+        });
+        if (res.status !== 204) throw new Error('github ' + res.status);
+      } else if (env.RESEND_API_KEY) {
         const res = await deps.fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },

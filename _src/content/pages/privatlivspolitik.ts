@@ -20,7 +20,7 @@ export default html`<div class="pp" id="indhold" tabindex="-1">
   <p>Vi bruger Google Analytics til at se, hvor mange der besøger siden, hvilke sider der læses, og hvor besøgende kommer fra. Cookies til statistik sættes kun, hvis du giver samtykke. Uden samtykke modtager Google kun anonyme, cookiefri signaler.</p>
 
   <h2 id="kontaktformular">Kontaktformular</h2>
-  <p>Skriver du via kontaktformularen, sendes dit navn, din e-mail, emnet og beskeden som en e-mail til redaktionen, så vi kan svare dig. Oplysningerne gemmes ikke på siden. Formularen håndteres af Cloudflare, som ud fra din IP-adresse tjekker, at forespørgslen kommer fra Danmark og ikke fra en robot (Cloudflare Turnstile). Vi sletter henvendelser, når de er besvaret og ikke længere er nødvendige.</p>
+  <p>Skriver du via kontaktformularen, sendes dit navn, din e-mail, emnet og beskeden som en e-mail til redaktionen, så vi kan svare dig. Oplysningerne gemmes ikke på siden. Formularen håndteres af Cloudflare, som ud fra din IP-adresse tjekker, at forespørgslen kommer fra Danmark og ikke fra en robot (Cloudflare Turnstile). Beskeden krypteres derefter og videresendes via vores driftsplatform, som sender den som e-mail til redaktionen. Vi sletter henvendelser, når de er besvaret og ikke længere er nødvendige.</p>
 
   <h2>Hosting</h2>
   <p>Siden hostes hos en ekstern hostingudbyder, som kan registrere tekniske oplysninger som din IP-adresse af sikkerhedshensyn.</p>

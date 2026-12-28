@@ -16,7 +16,7 @@ Se også [security.txt](https://arneelkjaer.dk/.well-known/security.txt).
 - Ingen sårbare filtyper udgives (ingen PHP, .env, databaser, backups eller logfiler); repoet er scannet for hemmeligheder.
 - Scannere, der leder efter kendte sårbare stier (WordPress, PHP, .env, .git, phpMyAdmin m.m.), får en tom
   404-afvisning uden links, annoncer eller måling (`_src/client/probe.ts`).
-- Ingen e-mailadresse på siden. Kontaktformularen sendes til en Cloudflare Worker, der kun accepterer Danmark, tjekker Turnstile, honeypot, minimumstid og et signeret regnestykke, rate-limiter pr. IP og sender mailen til en adresse, der kun findes som hemmelighed.
+- Ingen e-mailadresse på siden. Kontaktformularen sendes til en Cloudflare Worker, der kun accepterer Danmark, tjekker Turnstile, honeypot, minimumstid og et signeret regnestykke, rate-limiter pr. IP, krypterer beskeden og sender den til GitHub Actions, som sender mailen via SMTP. Logs i det offentlige repo viser aldrig beskedens indhold.
 - Build: npm-pakker låst i `package-lock.json`, installeres uden install-scripts og auditeres.
   GitHub Actions er låst til commit-SHA og kører med mindst mulige rettigheder. Dependabot holder alt opdateret.
 

@@ -1,0 +1,23 @@
+{
+  "name": "raadgiverguiden-mailer",
+  "private": true,
+  "type": "module",
+  "description": "Sender kontaktformularens beskeder som e-mail fra GitHub Actions (SMTP)",
+  "scripts": {
+    "send": "tsx src/send.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx test/mailer.test.ts"
+  },
+  "dependencies": {
+    "nodemailer": "11.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/nodemailer": "8.0.2",
+    "tsx": "4.21.0",
+    "typescript": "7.0.2"
+  },
+  "overrides": {
+    "esbuild": "0.28.2"
+  }
+}

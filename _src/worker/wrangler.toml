@@ -1,7 +1,8 @@
 # Cloudflare Worker for kontaktformularen på arneelkjaer.dk
 #
-# Standardopsætning (enkel): Workeren kører på din gratis workers.dev-adresse, og mail sendes via Resend.
-# Domænet behøver IKKE flyttes til Cloudflare.
+# Standardopsætning: Workeren kører på din gratis workers.dev-adresse (domænet behøver IKKE flyttes).
+# Godkendte beskeder krypteres og sendes til GitHub, hvor workflowet "Send kontaktmail" sender mailen
+# via din egen mailkonto (SMTP).
 name = "raadgiverguiden-kontakt"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
@@ -10,8 +11,8 @@ workers_dev = true
 [vars]
 ALLOWED_ORIGINS = "https://arneelkjaer.dk,https://www.arneelkjaer.dk"
 ALLOWED_COUNTRIES = "DK"
-# Med Resends gratis testafsender kan der kun sendes til den e-mail, Resend-kontoen er oprettet med.
-# Verificerer du domænet i Resend, kan du skifte til fx kontakt@arneelkjaer.dk.
+GH_REPO = "Jojadk/arneelkjaer-dk"
+# Bruges kun ved Resend eller Email Routing (alternativerne nederst).
 MAIL_FROM = "onboarding@resend.dev"
 
 # Højst 5 afsendelser pr. minut pr. IP
@@ -21,12 +22,15 @@ namespace_id = "1001"
 simple = { limit = 5, period = 60 }
 
 # Hemmeligheder (sættes via GitHub Actions, se .github/workflows/worker.yml):
-#   MAIL_TO            din e-mail (modtager; samme som din Resend-konto)
-#   RESEND_API_KEY     API-nøgle fra Resend
-#   CHALLENGE_SECRET   lang tilfældig streng
+#   GH_DISPATCH_TOKEN  GitHub-token, der kun må sende beskeder til dette repo (fine-grained, Contents: read/write)
+#   PAYLOAD_KEY        lang tilfældig tekst; samme værdi bruges af GitHub-maileren
+#   CHALLENGE_SECRET   laves automatisk ved udgivelse
 #   TURNSTILE_SECRET   secret key fra Turnstile
+#   MAIL_TO            bruges kun ved Resend eller Email Routing
 #
-# Alternativ: ligger domænet i Cloudflare med Email Routing, kan du i stedet bruge:
+# Alternativ 1, Resend: sæt RESEND_API_KEY (og udelad GH_DISPATCH_TOKEN).
+#
+# Alternativ 2: ligger domænet i Cloudflare med Email Routing, kan du i stedet bruge:
 #   routes = [{ pattern = "kontakt.arneelkjaer.dk", custom_domain = true }]
 #   [[send_email]]
 #   name = "MAIL"

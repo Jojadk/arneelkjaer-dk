@@ -397,7 +397,7 @@ export const PAGES: Page[] = [
     layout: "raw",
     title: "Privatlivspolitik – Rådgiverguiden",
     description: "Sådan behandler Rådgiverguiden data: cookies og samtykke, annoncer, besøgsstatistik, hosting og dine rettigheder.",
-    modified: "2026-12-12",
+    modified: "2026-12-28",
     priority: 0.4,
     css: ["ui"],
     inlineStyle: "privatlivspolitik",

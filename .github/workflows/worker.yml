@@ -1,17 +1,17 @@
-# Tester og udgiver kontaktformularens server (Cloudflare Worker) fra _src/worker/.
+# Tester kontaktformularens server (_src/worker) og GitHub-maileren (_src/mailer) og udgiver serveren til Cloudflare.
 # Kræver disse repository secrets (Settings → Secrets and variables → Actions):
 #   CLOUDFLARE_API_TOKEN   API-token med rettigheden "Edit Cloudflare Workers"
 #   CLOUDFLARE_ACCOUNT_ID  Cloudflare-kontoens ID
-#   MAIL_TO                redaktionens e-mail (samme som Resend-kontoen)
-#   RESEND_API_KEY         API-nøgle fra resend.com (eller udelad og brug Cloudflare Email Routing)
 #   TURNSTILE_SECRET       secret key fra Cloudflare Turnstile
+#   GH_DISPATCH_TOKEN      fine-grained GitHub-token, kun dette repo, rettighed "Contents: Read and write"
+#   PAYLOAD_KEY            lang tilfældig tekst (samme bruges af "Send kontaktmail")
 #   CHALLENGE_SECRET       valgfri: laves automatisk ved hver udgivelse, hvis den ikke er sat
 name: Kontakt-server
 
 on:
   push:
     branches: [main]
-    paths: ['_src/worker/**', '.github/workflows/worker.yml']
+    paths: ['_src/worker/**', '_src/mailer/**', '.github/workflows/worker.yml']
   workflow_dispatch:
 
 permissions:
@@ -34,7 +34,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: _src/worker/package-lock.json
+          cache-dependency-path: |
+            _src/worker/package-lock.json
+            _src/mailer/package-lock.json
       - name: Installér (uden install-scripts)
         run: npm ci
       - name: Sikkerhedstjek af pakker
@@ -43,6 +45,9 @@ jobs:
         run: npm run typecheck
       - name: Test
         run: npm test
+      - name: Test af GitHub-maileren
+        working-directory: _src/mailer
+        run: npm ci && npm run typecheck && npm test
       - name: Er Cloudflare sat op?
         id: cf
         env:
@@ -69,12 +74,12 @@ jobs:
           workingDirectory: _src/worker
           wranglerVersion: '4.173.1'
           secrets: |
-            MAIL_TO
-            RESEND_API_KEY
+            GH_DISPATCH_TOKEN
+            PAYLOAD_KEY
             TURNSTILE_SECRET
             CHALLENGE_SECRET
         env:
-          MAIL_TO: ${{ secrets.MAIL_TO }}
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+          PAYLOAD_KEY: ${{ secrets.PAYLOAD_KEY }}
           TURNSTILE_SECRET: ${{ secrets.TURNSTILE_SECRET }}
           CHALLENGE_SECRET: ${{ steps.key.outputs.value }}

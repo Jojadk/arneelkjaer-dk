@@ -1,0 +1,48 @@
+# Sender en besked fra kontaktformularen som e-mail.
+# Startes af kontakt-serveren (Cloudflare) via repository_dispatch med en krypteret besked.
+# Repoet er offentligt: loggen viser aldrig navn, e-mail eller besked, kun emnet.
+#
+# Secrets (Settings → Secrets and variables → Actions):
+#   PAYLOAD_KEY   samme lange tilfældige tekst som i kontakt-serveren
+#   SMTP_USER     din mailadresse til at sende fra (iCloud: din @icloud.com-adresse)
+#   SMTP_PASS     app-specifik adgangskode til mailkontoen (ikke din normale adgangskode)
+#   MAIL_TO       valgfri: modtager (standard: SMTP_USER)
+#   SMTP_HOST     valgfri: standard smtp.mail.me.com (iCloud). Gmail: smtp.gmail.com
+#   SMTP_PORT     valgfri: standard 587
+name: Send kontaktmail
+
+on:
+  repository_dispatch:
+    types: [kontakt]
+
+permissions: {}
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            _src/mailer
+            _src/worker/src
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: _src/mailer/package-lock.json
+      - name: Installér (uden install-scripts)
+        working-directory: _src/mailer
+        run: npm ci
+      - name: Send mail
+        working-directory: _src/mailer
+        run: npm run --silent send
+        env:
+          PAYLOAD_KEY: ${{ secrets.PAYLOAD_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}

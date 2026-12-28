@@ -1,6 +1,7 @@
 /** Test af kontakt-Workeren uden Cloudflare: Turnstile og mail simuleres. */
 import assert from 'node:assert/strict';
 import { buildMime, handle, type Env } from '../src/handler';
+import { open } from '../src/payload';
 
 const sent: { from: string; to: string; raw: string }[] = [];
 let turnstileOk = true;
@@ -162,6 +163,28 @@ clock += 5000;
 r = await handle(req('POST', '/send', { body: { ...base, token: c5.token, answer: String(solve(c5.q)) } }), { ...env, MAIL: undefined }, deps);
 assert.equal(r.status, 502);
 ok('mangler mailopsætning: pæn fejl (502), intet sendes');
+
+// 16. GitHub: beskeden sendes krypteret til GitHub (repository_dispatch) og kan kun læses med nøglen
+const gh: { url: string; auth: string; body: { event_type: string; client_payload: { v: 1; iv: string; data: string } } }[] = [];
+const depsG = { ...deps, fetch: (async (u: string | URL | Request, init?: RequestInit) => {
+  if (String(u).includes('api.github.com')) { gh.push({ url: String(u), auth: String((init!.headers as Record<string, string>).Authorization), body: JSON.parse(String(init!.body)) }); return new Response(null, { status: 204 }); }
+  return new Response(JSON.stringify({ success: true }));
+}) as typeof fetch };
+const envG: Env = { ...env, MAIL: undefined, GH_DISPATCH_TOKEN: 'ghp_test', PAYLOAD_KEY: 'nøgle-'.repeat(8), GH_REPO: 'Jojadk/arneelkjaer-dk' };
+const c6 = await challenge();
+clock += 5000;
+r = await handle(req('POST', '/send', { body: { ...base, token: c6.token, answer: String(solve(c6.q)) } }), envG, depsG);
+assert.equal(r.status, 200);
+assert.equal(gh.length, 1);
+assert.equal(gh[0].url, 'https://api.github.com/repos/Jojadk/arneelkjaer-dk/dispatches');
+assert.equal(gh[0].body.event_type, 'kontakt');
+const ghRaw = JSON.stringify(gh[0].body);
+assert.ok(!ghRaw.includes("test@example.dk") && !ghRaw.includes("BR18"), 'klartekst må ikke sendes til GitHub');
+const opened = await open(envG.PAYLOAD_KEY!, gh[0].body.client_payload);
+assert.equal(opened.email, 'test@example.dk');
+assert.equal(opened.country, 'DK');
+await assert.rejects(open('forkert-nøgle', gh[0].body.client_payload));
+ok('GitHub: beskeden sendes krypteret og kan kun åbnes med den rigtige nøgle');
 
 assert.ok(buildMime({ from: 'a@b.dk', to: 'c@d.dk', replyTo: 'e@f.dk', replyName: 'Æ', subject: 'Ø', text: 'Å', now: clock }).includes('=?UTF-8?B?'));
 console.log(results.join('\n'));
